@@ -6,26 +6,22 @@
   <title>GenoLead — L'ADN de votre acquisition</title>
   <meta name="description" content="GenoLead conçoit des systèmes d'acquisition sur Meta, TikTok et LinkedIn pour générer des conversations et rendez-vous qualifiés sur WhatsApp Business." />
 
-  <!-- SEO multilingue & canonique -->
   <link rel="canonical" href="https://genolead.org/" />
   <link rel="alternate" hreflang="fr" href="https://genolead.org/?lang=fr" />
   <link rel="alternate" hreflang="en" href="https://genolead.org/?lang=en" />
   <link rel="alternate" hreflang="ar" href="https://genolead.org/?lang=ar" />
   <link rel="alternate" hreflang="x-default" href="https://genolead.org/" />
 
-  <!-- Petit logo pour onglet, mobile et moteurs de recherche -->
   <link rel="icon" type="image/jpeg" sizes="512x512" href="logo-genolead.jpg" />
   <link rel="shortcut icon" type="image/jpeg" href="logo-genolead.jpg" />
   <link rel="apple-touch-icon" href="logo-genolead.jpg" />
 
-  <!-- Open Graph -->
   <meta property="og:title" content="GenoLead — L'ADN de votre acquisition" />
   <meta property="og:description" content="Systèmes d'acquisition sur Meta, TikTok et LinkedIn avec conversion directe sur WhatsApp Business." />
   <meta property="og:image" content="https://genolead.org/logo-genolead.jpg" />
   <meta property="og:url" content="https://genolead.org" />
   <meta property="og:type" content="website" />
 
-  <!-- Données structurées Organization -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -48,7 +44,6 @@
       --bg-surface: #0c1526;
       --bg-surface-elevated: #111f36;
       --cobalt: #2563eb;
-      --cobalt-bright: #3b82f6;
       --cyan: #06b6d4;
       --cyan-soft: #22d3ee;
       --text-primary: #f8fafc;
@@ -104,7 +99,7 @@
       position: sticky;
       top: 0;
       z-index: 60;
-      background: rgba(6, 11, 20, 0.78);
+      background: rgba(6, 11, 20, 0.82);
       backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--border-subtle);
     }
@@ -125,4 +120,859 @@
       border-radius: 12px;
       object-fit: cover;
       border: 1px solid var(--border-glow);
-      box-shadow: 0 0 20px rgba(6, 18
+      box-shadow: 0 0 20px rgba(6, 182, 212, 0.22);
+    }
+
+    .brand-text { display: flex; flex-direction: column; line-height: 1.15; }
+    .brand-name { font-size: 1.25rem; font-weight: 800; color: #ffffff; }
+    .brand-sub {
+      font-size: 0.72rem;
+      color: var(--cyan-soft);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 24px;
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+    .nav-links a:hover { color: #ffffff; }
+    @media (min-width: 860px) { .nav-links { display: flex; } }
+
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .lang-switcher {
+      display: inline-flex;
+      align-items: center;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .lang-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 5px 8px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+
+    .lang-btn.is-active {
+      background: rgba(34, 211, 238, 0.16);
+      color: var(--cyan-soft);
+    }
+
+    .btn-grad {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: #ffffff;
+      background: linear-gradient(135deg, var(--cobalt) 0%, var(--cyan) 100%);
+      box-shadow: 0 10px 28px -6px rgba(6, 182, 212, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .btn-grad:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 34px -6px rgba(6, 182, 212, 0.6);
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 20px;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--text-primary);
+      background: rgba(17, 31, 54, 0.65);
+      border: 1px solid var(--border-subtle);
+      cursor: pointer;
+    }
+
+    .hero { padding: 72px 0 64px; }
+    .hero-grid { display: grid; grid-template-columns: 1fr; gap: 44px; align-items: center; }
+    @media (min-width: 960px) { .hero-grid { grid-template-columns: 1.25fr 0.75fr; gap: 48px; } }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--cyan-soft);
+      background: rgba(6, 182, 212, 0.08);
+      border: 1px solid rgba(34, 211, 238, 0.25);
+      margin-bottom: 22px;
+    }
+
+    .eyebrow-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--cyan-soft);
+      box-shadow: 0 0 10px var(--cyan-soft);
+    }
+
+    .hero h1 { font-size: clamp(2.1rem, 4.5vw, 3.55rem); font-weight: 800; line-height: 1.12; margin-bottom: 20px; color: #ffffff; }
+    .hero h1 .gradient-word {
+      background: linear-gradient(95deg, #60a5fa 0%, var(--cyan-soft) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-lead { font-size: 1.05rem; color: var(--text-secondary); max-width: 600px; margin-bottom: 28px; }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 28px; }
+
+    .search-panel { max-width: 600px; }
+    .search-shell {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 8px 8px 12px;
+      border-radius: 14px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-glow);
+    }
+    .search-shell img { width: 30px; height: 30px; border-radius: 8px; object-fit: cover; flex-shrink: 0; }
+    .search-shell input { flex: 1; min-width: 0; background: transparent; border: none; outline: none; color: #ffffff; font-size: 0.93rem; }
+    .search-shell input::placeholder { color: var(--text-tertiary); }
+    .search-submit {
+      padding: 9px 16px;
+      border-radius: 10px;
+      border: none;
+      background: linear-gradient(135deg, var(--cobalt), var(--cyan));
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .search-dropdown {
+      margin-top: 10px;
+      border-radius: 14px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      padding: 8px;
+      display: none;
+    }
+    .search-dropdown.open { display: block; }
+    .search-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 12px; border-radius: 10px; }
+    .search-row:hover { background: var(--bg-surface-elevated); }
+    .search-row strong { display: block; font-size: 0.92rem; color: #ffffff; }
+    .search-row span { font-size: 0.82rem; color: var(--text-secondary); }
+    .search-badge { font-size: 0.74rem; font-weight: 600; color: var(--cyan-soft); background: rgba(6, 182, 212, 0.12); padding: 4px 9px; border-radius: 999px; white-space: nowrap; }
+
+    .showcase-card {
+      border-radius: var(--radius-lg);
+      background: linear-gradient(165deg, rgba(17, 31, 54, 0.92), rgba(10, 18, 33, 0.96));
+      border: 1px solid var(--border-glow);
+      padding: 28px;
+    }
+    .showcase-visual {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #070e1a;
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 26px;
+      margin-bottom: 22px;
+    }
+    .showcase-visual img { width: 148px; height: 148px; border-radius: 24px; object-fit: cover; }
+    .showcase-meta-title { font-size: 1.05rem; font-weight: 700; color: #ffffff; margin-bottom: 6px; }
+    .showcase-meta-desc { font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 18px; }
+    .channel-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip { font-size: 0.78rem; font-weight: 500; color: #cbd5e1; background: rgba(255, 255, 255, 0.04); border: 1px solid var(--border-subtle); padding: 6px 12px; border-radius: 8px; }
+
+    .section { padding: 72px 0; border-top: 1px solid var(--border-subtle); }
+    .section-head { max-width: 640px; margin-bottom: 44px; }
+    .section-kicker { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--cyan-soft); margin-bottom: 10px; }
+    .section-head h2 { font-size: clamp(1.75rem, 3.2vw, 2.5rem); font-weight: 800; color: #ffffff; margin-bottom: 12px; }
+    .section-head p { color: var(--text-secondary); font-size: 1rem; }
+
+    .process-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+    .process-card { background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 28px; }
+    .step-badge { display: inline-block; font-size: 0.78rem; font-weight: 700; color: var(--cyan-soft); background: rgba(37, 99, 235, 0.18); border: 1px solid rgba(59, 130, 246, 0.35); padding: 4px 10px; border-radius: 8px; margin-bottom: 16px; }
+    .process-card h3 { font-size: 1.18rem; font-weight: 700; color: #ffffff; margin-bottom: 10px; }
+    .process-card p { color: var(--text-secondary); font-size: 0.94rem; }
+
+    .sectors-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+    .sector-card { background: linear-gradient(180deg, var(--bg-surface) 0%, rgba(12, 21, 38, 0.55) 100%); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 24px; }
+    .sector-card h3 { font-size: 1.08rem; font-weight: 700; color: #ffffff; margin-bottom: 8px; }
+    .sector-card p { font-size: 0.9rem; color: var(--text-secondary); }
+
+    .cta-box {
+      border-radius: var(--radius-lg);
+      padding: 48px 32px;
+      background: radial-gradient(circle at 15% 50%, rgba(37, 99, 235, 0.28), transparent 55%), radial-gradient(circle at 85% 50%, rgba(6, 182, 212, 0.22), transparent 55%), var(--bg-surface);
+      border: 1px solid var(--border-glow);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    @media (min-width: 820px) { .cta-box { flex-direction: row; align-items: center; padding: 52px 44px; } }
+    .cta-box h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 800; color: #ffffff; margin-bottom: 8px; }
+    .cta-box p { color: var(--text-secondary); max-width: 540px; font-size: 0.98rem; }
+
+    footer { border-top: 1px solid var(--border-subtle); padding: 30px 0; color: var(--text-tertiary); font-size: 0.86rem; }
+    .footer-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+
+    #glSuperAdminBackdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 7, 14, 0.84);
+      backdrop-filter: blur(10px);
+      z-index: 9999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    #glSuperAdminBackdrop.is-open { display: flex; }
+    #glSuperAdminPanel {
+      width: 100%;
+      max-width: 640px;
+      background: #0c1526;
+      border: 1px solid var(--border-glow);
+      border-radius: 18px;
+      padding: 24px;
+      color: #f8fafc;
+    }
+    .gl-sa-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--border-subtle); }
+    .gl-sa-title { font-weight: 700; color: var(--cyan-soft); }
+    .gl-sa-field { margin-bottom: 14px; }
+    .gl-sa-field label { display: block; font-size: 0.82rem; color: var(--text-secondary); margin-bottom: 6px; }
+    .gl-sa-field input, .gl-sa-field select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #060b14;
+      color: #ffffff;
+      border: 1px solid var(--border-subtle);
+    }
+    .gl-sa-status { margin-top: 10px; font-size: 0.84rem; color: var(--cyan-soft); min-height: 20px; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <img src="logo-genolead.jpg" alt="GenoLead" />
+        <div class="brand-text">
+          <span class="brand-name">GenoLead</span>
+          <span class="brand-sub" data-i18n="brandSub">L'ADN de votre acquisition</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Navigation principale">
+        <a href="#methode" data-i18n="navMethod">Méthode</a>
+        <a href="#secteurs" data-i18n="navSectors">Secteurs</a>
+        <a href="#contact" data-i18n="navContact">Contact</a>
+      </nav>
+
+      <div class="nav-controls">
+        <div class="lang-switcher" role="group" aria-label="Sélecteur de langue">
+          <button type="button" class="lang-btn is-active" data-lang-switch="fr" aria-pressed="true">FR</button>
+          <button type="button" class="lang-btn" data-lang-switch="en" aria-pressed="false">EN</button>
+          <button type="button" class="lang-btn" data-lang-switch="ar" aria-pressed="false">AR</button>
+        </div>
+
+        <a class="btn-grad" data-wa-type="default" href="https://wa.me/212690659117?text=Bonjour%20GenoLead%2C%20je%20souhaite%20d%C3%A9velopper%20mon%20acquisition%20client." target="_blank" rel="noopener">
+          <span data-i18n="ctaWhatsApp">Discuter sur WhatsApp</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            <span data-i18n="heroEyebrow">L'ADN de votre acquisition</span>
+          </div>
+          <h1>
+            <span data-i18n="heroTitlePrefix">Transformez votre audience sociale en</span>
+            <span class="gradient-word" data-i18n="heroTitleHighlight">clients sur WhatsApp</span>.
+          </h1>
+          <p class="hero-lead" data-i18n="heroLead">
+            GenoLead conçoit et pilote des campagnes ciblées sur Meta, TikTok et LinkedIn pour générer des prises de contact, réservations et rendez-vous qualifiés directement sur votre WhatsApp Business.
+          </p>
+
+          <div class="hero-cta">
+            <a class="btn-grad" data-wa-type="diagnostic" href="https://wa.me/212690659117?text=Bonjour%20GenoLead%2C%20je%20veux%20un%20diagnostic%20d%27acquisition%20pour%20mon%20activit%C3%A9." target="_blank" rel="noopener">
+              <span data-i18n="heroCtaPrimary">Lancer mon diagnostic gratuit</span>
+            </a>
+            <a class="btn-ghost" href="#methode" data-i18n="heroCtaSecondary">Voir le fonctionnement</a>
+          </div>
+
+          <div class="search-panel">
+            <form class="search-shell" id="genoleadSearchForm" onsubmit="return false;">
+              <img src="logo-genolead.jpg" alt="Icône recherche GenoLead" />
+              <input
+                type="search"
+                id="genoleadSearchInput"
+                data-i18n-placeholder="searchPlaceholder"
+                placeholder="Rechercher : restaurant, billard, clinique, B2B, Meta, TikTok..."
+                aria-label="Rechercher un secteur ou un canal"
+              />
+              <button type="submit" class="search-submit" id="genoleadSearchBtn" data-i18n="searchBtn">Rechercher</button>
+            </form>
+            <div class="search-dropdown" id="genoleadSearchResults"></div>
+          </div>
+        </div>
+
+        <aside class="showcase-card" aria-label="Présentation GenoLead">
+          <div class="showcase-visual">
+            <img src="logo-genolead.jpg" alt="Emblème 3D GenoLead" />
+          </div>
+          <div class="showcase-meta-title" data-i18n="showcaseTitle">Acquisition orientée conversation</div>
+          <p class="showcase-meta-desc" data-i18n="showcaseDesc">
+            Du ciblage publicitaire jusqu'au message qualifié sur WhatsApp Business, sans perte d'attention.
+          </p>
+          <div class="channel-chips">
+            <span class="chip">Meta Ads</span>
+            <span class="chip">TikTok Ads</span>
+            <span class="chip">LinkedIn</span>
+            <span class="chip">WhatsApp Business</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="methode" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker" data-i18n="methodKicker">Méthode</div>
+          <h2 data-i18n="methodTitle">Une architecture simple et mesurable</h2>
+          <p data-i18n="methodLead">Chaque étape relie votre visibilité sociale à une conversation exploitable sur WhatsApp.</p>
+        </div>
+
+        <div class="process-grid">
+          <article class="process-card">
+            <span class="step-badge" data-i18n="step1Badge">01 · Ciblage & Création</span>
+            <h3 data-i18n="step1Title">Messages et visuels ciblés</h3>
+            <p data-i18n="step1Desc">Déploiement de campagnes sur Meta, TikTok ou LinkedIn adaptées à votre zone et à votre offre.</p>
+          </article>
+
+          <article class="process-card">
+            <span class="step-badge" data-i18n="step2Badge">02 · Parcours direct</span>
+            <h3 data-i18n="step2Title">Zéro friction sur mobile</h3>
+            <p data-i18n="step2Desc">Un parcours clair et rapide qui amène le prospect à l'action sans formulaire interminable.</p>
+          </article>
+
+          <article class="process-card">
+            <span class="step-badge" data-i18n="step3Badge">03 · Conversion WhatsApp</span>
+            <h3 data-i18n="step3Title">Prise de contact immédiate</h3>
+            <p data-i18n="step3Desc">Ouverture directe d'une discussion WhatsApp avec contexte prêt pour confirmer table ou rendez-vous.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="secteurs" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker" data-i18n="sectorsKicker">Secteurs</div>
+          <h2 data-i18n="sectorsTitle">Adapté aux activités locales et B2B</h2>
+          <p data-i18n="sectorsLead">Des angles d'acquisition calibrés selon le comportement réel de vos clients.</p>
+        </div>
+
+        <div class="sectors-grid">
+          <article class="sector-card" data-sector-key="restaurants_restobars">
+            <h3 data-i18n="sectorRestoTitle">Restaurants & Resto-bars</h3>
+            <p data-i18n="sectorRestoDesc">Remplissage des services, offres du moment et réservations de tables au niveau local.</p>
+          </article>
+
+          <article class="sector-card" data-sector-key="billiard_leisure">
+            <h3 data-i18n="sectorBilliardTitle">Salles de billard & Loisirs</h3>
+            <p data-i18n="sectorBilliardDesc">Attirer des joueurs et groupes réguliers via des contenus courts et ciblés.</p>
+          </article>
+
+          <article class="sector-card" data-sector-key="clinics_dental">
+            <h3 data-i18n="sectorClinicTitle">Cliniques & Cabinets dentaires</h3>
+            <p data-i18n="sectorClinicDesc">Générer des demandes de rendez-vous claires et faciliter le suivi sur WhatsApp Business.</p>
+          </article>
+
+          <article class="sector-card" data-sector-key="b2b_services">
+            <h3 data-i18n="sectorB2bTitle">Entreprises & Services B2B</h3>
+            <p data-i18n="sectorB2bDesc">Capter des décideurs et prospects qualifiés via LinkedIn et campagnes ciblées.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="cta-box">
+          <div>
+            <h2 data-i18n="ctaBannerTitle">Prêt à lancer votre acquisition avec GenoLead ?</h2>
+            <p data-i18n="ctaBannerDesc">Échangeons directement sur WhatsApp pour cadrer votre cible, vos canaux et vos prochains prospects.</p>
+          </div>
+          <a class="btn-grad" data-wa-type="default" href="https://wa.me/212690659117?text=Bonjour%20GenoLead%2C%20je%20souhaite%20d%C3%A9velopper%20mon%20acquisition%20client." target="_blank" rel="noopener">
+            <span data-i18n="ctaBannerBtn">Contacter sur WhatsApp</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span data-i18n="footerCopyright">© 2026 GenoLead — L'ADN de votre acquisition.</span>
+      <span>genolead.org</span>
+    </div>
+  </footer>
+
+  <div id="glSuperAdminBackdrop" aria-hidden="true">
+    <div id="glSuperAdminPanel" role="dialog" aria-label="GenoLead Super Admin">
+      <div class="gl-sa-head">
+        <span class="gl-sa-title">GenoLead · Super Admin</span>
+        <button type="button" class="btn-ghost" id="glSaCloseBtn">Close</button>
+      </div>
+
+      <form id="glSaAuthForm">
+        <div class="gl-sa-field">
+          <label for="glSaEndpointInput">Supabase Edge Function URL (Server RBAC)</label>
+          <input type="url" id="glSaEndpointInput" placeholder="https://<project>.supabase.co/functions/v1/admin-api" />
+        </div>
+        <div class="gl-sa-field">
+          <label for="glSaEmailInput">Super Admin Email</label>
+          <input type="email" id="glSaEmailInput" autocomplete="username" required />
+        </div>
+        <div class="gl-sa-field">
+          <label for="glSaPassInput">Password</label>
+          <input type="password" id="glSaPassInput" autocomplete="current-password" required />
+        </div>
+        <button type="submit" class="btn-grad">Authenticate</button>
+        <div class="gl-sa-status" id="glSaAuthMsg"></div>
+      </form>
+
+      <div id="glSaConsoleView" style="display: none;">
+        <div class="gl-sa-field">
+          <label for="glSaCfgPhone">WhatsApp Business Number</label>
+          <input type="text" id="glSaCfgPhone" />
+        </div>
+        <div class="gl-sa-field">
+          <label for="glSaCfgLang">Default Language</label>
+          <select id="glSaCfgLang">
+            <option value="fr">Français (FR)</option>
+            <option value="en">English (EN)</option>
+            <option value="ar">العربية (AR · RTL)</option>
+          </select>
+        </div>
+        <div class="gl-sa-field">
+          <label>Active Sectors</label>
+          <div>
+            <label><input type="checkbox" data-admin-sector="restaurants_restobars" checked /> Restaurants & Resto-bars</label><br />
+            <label><input type="checkbox" data-admin-sector="billiard_leisure" checked /> Salles de billard & Loisirs</label><br />
+            <label><input type="checkbox" data-admin-sector="clinics_dental" checked /> Cliniques & Cabinets dentaires</label><br />
+            <label><input type="checkbox" data-admin-sector="b2b_services" checked /> Entreprises & Services B2B</label>
+          </div>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button type="button" class="btn-grad" id="glSaSaveCfgBtn">Save Configuration</button>
+          <button type="button" class="btn-ghost" id="glSaLockBtn">Sign Out & Lock</button>
+        </div>
+        <div class="gl-sa-status" id="glSaConsoleMsg"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const TRANSLATIONS = {
+        fr: {
+          lang: "fr", dir: "ltr",
+          pageTitle: "GenoLead — L'ADN de votre acquisition",
+          pageDescription: "GenoLead conçoit des systèmes d'acquisition sur Meta, TikTok et LinkedIn pour générer des conversations et rendez-vous qualifiés sur WhatsApp Business.",
+          brandSub: "L'ADN de votre acquisition",
+          navMethod: "Méthode", navSectors: "Secteurs", navContact: "Contact",
+          ctaWhatsApp: "Discuter sur WhatsApp",
+          heroEyebrow: "L'ADN de votre acquisition",
+          heroTitlePrefix: "Transformez votre audience sociale en",
+          heroTitleHighlight: "clients sur WhatsApp",
+          heroLead: "GenoLead conçoit et pilote des campagnes ciblées sur Meta, TikTok et LinkedIn pour générer des prises de contact, réservations et rendez-vous qualifiés directement sur votre WhatsApp Business.",
+          heroCtaPrimary: "Lancer mon diagnostic gratuit",
+          heroCtaSecondary: "Voir le fonctionnement",
+          searchPlaceholder: "Rechercher : restaurant, billard, clinique, B2B, Meta, TikTok...",
+          searchBtn: "Rechercher",
+          showcaseTitle: "Acquisition orientée conversation",
+          showcaseDesc: "Du ciblage publicitaire jusqu'au message qualifié sur WhatsApp Business, sans perte d'attention.",
+          methodKicker: "Méthode", methodTitle: "Une architecture simple et mesurable",
+          methodLead: "Chaque étape relie votre visibilité sociale à une conversation exploitable sur WhatsApp.",
+          step1Badge: "01 · Ciblage & Création", step1Title: "Messages et visuels ciblés",
+          step1Desc: "Déploiement de campagnes sur Meta, TikTok ou LinkedIn adaptées à votre zone et à votre offre.",
+          step2Badge: "02 · Parcours direct", step2Title: "Zéro friction sur mobile",
+          step2Desc: "Un parcours clair et rapide qui amène le prospect à l'action sans formulaire interminable.",
+          step3Badge: "03 · Conversion WhatsApp", step3Title: "Prise de contact immédiate",
+          step3Desc: "Ouverture directe d'une discussion WhatsApp avec contexte prêt pour confirmer table ou rendez-vous.",
+          sectorsKicker: "Secteurs", sectorsTitle: "Adapté aux activités locales et B2B",
+          sectorsLead: "Des angles d'acquisition calibrés selon le comportement réel de vos clients.",
+          sectorRestoTitle: "Restaurants & Resto-bars", sectorRestoDesc: "Remplissage des services, offres du moment et réservations de tables au niveau local.",
+          sectorBilliardTitle: "Salles de billard & Loisirs", sectorBilliardDesc: "Attirer des joueurs et groupes réguliers via des contenus courts et ciblés.",
+          sectorClinicTitle: "Cliniques & Cabinets dentaires", sectorClinicDesc: "Générer des demandes de rendez-vous claires et faciliter le suivi sur WhatsApp Business.",
+          sectorB2bTitle: "Entreprises & Services B2B", sectorB2bDesc: "Capter des décideurs et prospects qualifiés via LinkedIn et campagnes ciblées.",
+          ctaBannerTitle: "Prêt à lancer votre acquisition avec GenoLead ?",
+          ctaBannerDesc: "Échangeons directement sur WhatsApp pour cadrer votre cible, vos canaux et vos prochains prospects.",
+          ctaBannerBtn: "Contacter sur WhatsApp",
+          footerCopyright: "© 2026 GenoLead — L'ADN de votre acquisition.",
+          waDefaultMsg: "Bonjour GenoLead, je souhaite développer mon acquisition client.",
+          waDiagnosticMsg: "Bonjour GenoLead, je veux un diagnostic d'acquisition pour mon activité."
+        },
+        en: {
+          lang: "en", dir: "ltr",
+          pageTitle: "GenoLead — The DNA of Your Acquisition",
+          pageDescription: "GenoLead builds acquisition systems across Meta, TikTok, and LinkedIn to drive qualified conversations and bookings directly to WhatsApp Business.",
+          brandSub: "The DNA of Your Acquisition",
+          navMethod: "Method", navSectors: "Sectors", navContact: "Contact",
+          ctaWhatsApp: "Chat on WhatsApp",
+          heroEyebrow: "The DNA of Your Acquisition",
+          heroTitlePrefix: "Turn social attention into",
+          heroTitleHighlight: "WhatsApp customers",
+          heroLead: "GenoLead plans and runs targeted campaigns across Meta, TikTok, and LinkedIn to generate qualified inquiries, table bookings, and appointments directly inside WhatsApp Business.",
+          heroCtaPrimary: "Start Free Acquisition Audit",
+          heroCtaSecondary: "See How It Works",
+          searchPlaceholder: "Search: restaurant, billiard, clinic, B2B, Meta, TikTok...",
+          searchBtn: "Search",
+          showcaseTitle: "Conversation-First Acquisition",
+          showcaseDesc: "From targeted social ads to a qualified WhatsApp Business thread with zero drop-off.",
+          methodKicker: "Method", methodTitle: "Simple, measurable execution",
+          methodLead: "Every step connects social visibility to an actionable conversation on WhatsApp.",
+          step1Badge: "01 · Targeting & Creative", step1Title: "Focused messaging & creatives",
+          step1Desc: "Campaigns on Meta, TikTok, or LinkedIn calibrated to your local market and core offer.",
+          step2Badge: "02 · Direct Flow", step2Title: "Zero mobile friction",
+          step2Desc: "A fast, clear journey that moves high-intent visitors to action without bloated forms.",
+          step3Badge: "03 · WhatsApp Conversion", step3Title: "Instant conversation handoff",
+          step3Desc: "Opens a pre-filled WhatsApp chat so your team can confirm bookings or appointments fast.",
+          sectorsKicker: "Sectors", sectorsTitle: "Built for local venues & B2B",
+          sectorsLead: "Acquisition angles tailored to real customer decision behavior.",
+          sectorRestoTitle: "Restaurants & Resto-bars", sectorRestoDesc: "Fill seating across services, specials, and local table reservations.",
+          sectorBilliardTitle: "Billiard Halls & Leisure", sectorBilliardDesc: "Drive repeat players and group sessions with short-form social campaigns.",
+          sectorClinicTitle: "Clinics & Dental Cabinets", sectorClinicDesc: "Generate clear appointment requests and streamline patient follow-up on WhatsApp.",
+          sectorB2bTitle: "Businesses & B2B Services", sectorB2bDesc: "Reach decision-makers and qualified B2B leads through LinkedIn and targeted ads.",
+          ctaBannerTitle: "Ready to scale acquisition with GenoLead?",
+          ctaBannerDesc: "Start a direct WhatsApp conversation to align on your audience, channels, and lead flow.",
+          ctaBannerBtn: "Message on WhatsApp",
+          footerCopyright: "© 2026 GenoLead — The DNA of Your Acquisition.",
+          waDefaultMsg: "Hello GenoLead, I would like to grow my customer acquisition.",
+          waDiagnosticMsg: "Hello GenoLead, I want a free acquisition audit for my business."
+        },
+        ar: {
+          lang: "ar", dir: "rtl",
+          pageTitle: "جينوليد — الحمض النووي لاكتساب العملاء",
+          pageDescription: "تصمم جينوليد منظومات اكتساب العملاء عبر ميتا وتيك توك ولينكدإن لتحويل الاهتمام إلى محادثات وحجوزات مباشرة على واتساب بيزنس.",
+          brandSub: "الحمض النووي لاكتساب العملاء",
+          navMethod: "المنهجية", navSectors: "القطاعات", navContact: "تواصل معنا",
+          ctaWhatsApp: "تحدث عبر واتساب",
+          heroEyebrow: "الحمض النووي لاكتساب العملاء",
+          heroTitlePrefix: "حوّل جمهورك الاجتماعي إلى",
+          heroTitleHighlight: "عملاء على واتساب",
+          heroLead: "تقوم جينوليد بإطلاق وإدارة حملات مستهدفة على ميتا وتيك توك ولينكدإن لتحويل الزيارات إلى طلبات وحجوزات ومواعيد مؤكدة مباشرة عبر واتساب بيزنس.",
+          heroCtaPrimary: "ابدأ التشخيص المجاني",
+          heroCtaSecondary: "اكتشف آلية العمل",
+          searchPlaceholder: "ابحث: مطعم، بلياردو، عيادة، B2B، ميتا، تيك توك...",
+          searchBtn: "بحث",
+          showcaseTitle: "اكتساب يركز على المحادثة",
+          showcaseDesc: "من الإعلان المستهدف إلى محادثة جاهزة على واتساب بيزنس دون فقدان العملاء.",
+          methodKicker: "المنهجية", methodTitle: "بنية واضحة وقابلة للقياس",
+          methodLead: "كل خطوة تربط حضورك الرقمي بمحادثة فعلية وسريعة على واتساب.",
+          step1Badge: "01 · الاستهداف والمحتوى", step1Title: "رسائل وتصاميم دقيقة",
+          step1Desc: "حملات على ميتا وتيك توك ولينكدإن مصممة حسب منطقتك وعرضك التجاري.",
+          step2Badge: "02 · مسار مباشر", step2Title: "بدون تعقيد على الهاتف",
+          step2Desc: "تجربة سريعة وواضحة تقود العميل نحو الخطوة التالية دون نماذج طويلة.",
+          step3Badge: "03 · التحويل عبر واتساب", step3Title: "تواصل فوري وجاهز",
+          step3Desc: "فتح محادثة واتساب برسالة تمهيدية لتأكيد الحجز أو الموعد بسرعة.",
+          sectorsKicker: "القطاعات", sectorsTitle: "مناسب للأنشطة المحلية وقطاع الأعمال",
+          sectorsLead: "زوايا اكتساب مصممة وفق سلوك عملائك الفعلي.",
+          sectorRestoTitle: "المطاعم والريستو-بار", sectorRestoDesc: "زيادة حجوزات الطاولات والعروض اليومية واستقطاب الزبائن المحليين.",
+          sectorBilliardTitle: "صالات البلياردو والترفيه", sectorBilliardDesc: "استقطاب اللاعبين والمجموعات بانتظام عبر محتوى قصير ومستهدف.",
+          sectorClinicTitle: "العيادات وطب الأسنان", sectorClinicDesc: "تنظيم طلبات المواعيد والمتابعة مع المرضى عبر واتساب بيزنس.",
+          sectorB2bTitle: "الشركات وخدمات B2B", sectorB2bDesc: "الوصول إلى أصحاب القرار والعملاء المحتملين عبر لينكدإن والحملات الموجهة.",
+          ctaBannerTitle: "هل أنت جاهز لتنظيم تدفق عملائك مع جينوليد؟",
+          ctaBannerDesc: "تواصل مباشرة عبر واتساب لتحديد الجمهور المستهدف والقنوات الأنسب لنشاطك.",
+          ctaBannerBtn: "راسلنا على واتساب",
+          footerCopyright: "© 2026 GenoLead — الحمض النووي لاكتساب العملاء.",
+          waDefaultMsg: "مرحباً جينوليد، أرغب في تطوير اكتساب العملاء لنشاطي.",
+          waDiagnosticMsg: "مرحباً جينوليد، أريد تشخيصاً مجانياً لاكتساب العملاء لنشاطي."
+        }
+      };
+
+      const LANG_KEY = "genolead_lang_v1";
+      const state = {
+        defaultWhatsapp: "212690659117",
+        defaultLang: "fr",
+        visibleSectors: {
+          restaurants_restobars: true,
+          billiard_leisure: true,
+          clinics_dental: true,
+          b2b_services: true
+        }
+      };
+
+      function detectLang() {
+        try {
+          const saved = localStorage.getItem(LANG_KEY);
+          if (saved && TRANSLATIONS[saved]) return saved;
+          const qLang = new URLSearchParams(window.location.search).get("lang");
+          if (qLang && TRANSLATIONS[qLang]) {
+            localStorage.setItem(LANG_KEY, qLang);
+            return qLang;
+          }
+        } catch (_) {}
+        try {
+          const list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "fr"];
+          for (let i = 0; i < list.length; i += 1) {
+            const c = String(list[i]).toLowerCase();
+            if (c.indexOf("ar") === 0) return "ar";
+            if (c.indexOf("en") === 0) return "en";
+            if (c.indexOf("fr") === 0) return "fr";
+          }
+        } catch (_) {}
+        return "fr";
+      }
+
+      function applyLang(code) {
+        try {
+          const dict = TRANSLATIONS[code] || TRANSLATIONS.fr;
+          state.defaultLang = dict.lang;
+          try { localStorage.setItem(LANG_KEY, dict.lang); } catch (_) {}
+          document.documentElement.lang = dict.lang;
+          document.documentElement.dir = dict.dir;
+          document.title = dict.pageTitle;
+
+          const descMeta = document.querySelector('meta[name="description"]');
+          if (descMeta) descMeta.setAttribute("content", dict.pageDescription);
+
+          document.querySelectorAll("[data-i18n]").forEach((el) => {
+            const k = el.getAttribute("data-i18n");
+            if (k && Object.prototype.hasOwnProperty.call(dict, k)) el.textContent = dict[k];
+          });
+
+          document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+            const k = el.getAttribute("data-i18n-placeholder");
+            if (k && Object.prototype.hasOwnProperty.call(dict, k)) el.setAttribute("placeholder", dict[k]);
+          });
+
+          document.querySelectorAll("[data-wa-type]").forEach((a) => {
+            const msg = a.getAttribute("data-wa-type") === "diagnostic" ? dict.waDiagnosticMsg : dict.waDefaultMsg;
+            a.setAttribute("href", "https://wa.me/" + state.defaultWhatsapp + "?text=" + encodeURIComponent(msg));
+          });
+
+          document.querySelectorAll("[data-lang-switch]").forEach((btn) => {
+            const active = btn.getAttribute("data-lang-switch") === dict.lang;
+            btn.classList.toggle("is-active", active);
+            btn.setAttribute("aria-pressed", String(active));
+          });
+        } catch (_) {}
+      }
+
+      function applySectors() {
+        try {
+          document.querySelectorAll("[data-sector-key]").forEach((card) => {
+            const k = card.getAttribute("data-sector-key");
+            if (k && Object.prototype.hasOwnProperty.call(state.visibleSectors, k)) {
+              card.style.display = state.visibleSectors[k] ? "" : "none";
+            }
+          });
+        } catch (_) {}
+      }
+
+      const searchItems = [
+        { title: "Restaurants & Resto-bars", desc: "Réservations de tables et remplissage local.", tag: "Secteur", href: "#secteurs" },
+        { title: "Salles de billard & Loisirs", desc: "Acquisition de joueurs et groupes sur mobile.", tag: "Secteur", href: "#secteurs" },
+        { title: "Cliniques & Cabinets dentaires", desc: "Prise de rendez-vous et suivi WhatsApp Business.", tag: "Secteur", href: "#secteurs" },
+        { title: "Entreprises & Services B2B", desc: "Demandes commerciales qualifiées sur LinkedIn.", tag: "Secteur", href: "#secteurs" },
+        { title: "Meta Ads (Instagram & Facebook)", desc: "Ciblage local et créations orientées conversion.", tag: "Canal", href: "#methode" },
+        { title: "TikTok Ads", desc: "Formats vidéo courts pour capter l'attention.", tag: "Canal", href: "#methode" },
+        { title: "LinkedIn B2B", desc: "Approche ciblée professionnels et entreprises.", tag: "Canal", href: "#methode" },
+        { title: "WhatsApp Business", desc: "Conversion directe avec message pré-rempli.", tag: "Conversion", href: "#contact" }
+      ];
+
+      const sInput = document.getElementById("genoleadSearchInput");
+      const sBtn = document.getElementById("genoleadSearchBtn");
+      const sDrop = document.getElementById("genoleadSearchResults");
+
+      function runSearch() {
+        try {
+          if (!sInput || !sDrop) return;
+          const q = (sInput.value || "").trim().toLowerCase();
+          if (!q) {
+            sDrop.classList.remove("open");
+            sDrop.innerHTML = "";
+            return;
+          }
+          const matches = searchItems.filter((it) =>
+            it.title.toLowerCase().indexOf(q) !== -1 ||
+            it.desc.toLowerCase().indexOf(q) !== -1 ||
+            it.tag.toLowerCase().indexOf(q) !== -1
+          );
+          sDrop.classList.add("open");
+          if (!matches.length) {
+            sDrop.innerHTML = '<div class="search-row"><div><strong>Aucun résultat</strong><span>Essayez restaurant, billard, clinique, B2B, Meta, TikTok ou WhatsApp.</span></div></div>';
+            return;
+          }
+          sDrop.innerHTML = matches.map((m) =>
+            '<a class="search-row" href="' + m.href + '"><div><strong>' + m.title + '</strong><span>' + m.desc + '</span></div><span class="search-badge">' + m.tag + '</span></a>'
+          ).join("");
+        } catch (_) {}
+      }
+
+      if (sInput) sInput.addEventListener("input", runSearch);
+      if (sBtn) sBtn.addEventListener("click", runSearch);
+
+      document.querySelectorAll("[data-lang-switch]").forEach((btn) => {
+        btn.addEventListener("click", () => applyLang(btn.getAttribute("data-lang-switch") || "fr"));
+      });
+
+      const backdrop = document.getElementById("glSuperAdminBackdrop");
+      const authForm = document.getElementById("glSaAuthForm");
+      const consoleView = document.getElementById("glSaConsoleView");
+      let adminSession = null;
+
+      function openAdmin() {
+        if (!backdrop) return;
+        backdrop.classList.add("is-open");
+        backdrop.setAttribute("aria-hidden", "false");
+        if (adminSession && adminSession.profile && adminSession.profile.role === "super_admin" && adminSession.profile.status === "active") {
+          if (authForm) authForm.style.display = "none";
+          if (consoleView) consoleView.style.display = "block";
+          const pEl = document.getElementById("glSaCfgPhone");
+          const lEl = document.getElementById("glSaCfgLang");
+          if (pEl) pEl.value = state.defaultWhatsapp;
+          if (lEl) lEl.value = state.defaultLang;
+        } else {
+          if (authForm) authForm.style.display = "block";
+          if (consoleView) consoleView.style.display = "none";
+        }
+      }
+
+      function closeAdmin() {
+        if (!backdrop) return;
+        backdrop.classList.remove("is-open");
+        backdrop.setAttribute("aria-hidden", "true");
+        try {
+          if (window.location.hash === "#genolead-super-admin") {
+            history.replaceState(null, "", window.location.pathname + window.location.search);
+          }
+        } catch (_) {}
+      }
+
+      if (authForm) {
+        authForm.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const endpoint = (document.getElementById("glSaEndpointInput")?.value || "").trim();
+          const email = (document.getElementById("glSaEmailInput")?.value || "").trim();
+          const password = document.getElementById("glSaPassInput")?.value || "";
+          const statusEl = document.getElementById("glSaAuthMsg");
+          if (statusEl) statusEl.textContent = "Verifying server-side role...";
+          try {
+            if (endpoint.indexOf("https://") !== 0) {
+              throw new Error("Enter your HTTPS Supabase Edge Function URL.");
+            }
+            const resp = await fetch(endpoint, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ action: "login_check", email, password })
+            });
+            const data = await resp.json();
+            if (!resp.ok || !data.profile || data.profile.role !== "super_admin" || data.profile.status !== "active") {
+              throw new Error(data.error || "Forbidden: super_admin required.");
+            }
+            adminSession = { token: data.access_token || "", profile: data.profile };
+            authForm.style.display = "none";
+            if (consoleView) consoleView.style.display = "block";
+            if (statusEl) statusEl.textContent = "";
+            const pEl = document.getElementById("glSaCfgPhone");
+            const lEl = document.getElementById("glSaCfgLang");
+            if (pEl) pEl.value = state.defaultWhatsapp;
+            if (lEl) lEl.value = state.defaultLang;
+          } catch (err) {
+            adminSession = null;
+            if (statusEl) statusEl.textContent = err && err.message ? err.message : "Authentication failed.";
+          }
+        });
+      }
+
+      const saveCfgBtn = document.getElementById("glSaSaveCfgBtn");
+      if (saveCfgBtn) {
+        saveCfgBtn.addEventListener("click", () => {
+          if (!adminSession || !adminSession.profile || adminSession.profile.role !== "super_admin") return;
+          const rawPhone = document.getElementById("glSaCfgPhone")?.value || "";
+          state.defaultWhatsapp = rawPhone.replace(/\D/g, "") || "212690659117";
+          const nextLang = document.getElementById("glSaCfgLang")?.value || "fr";
+          document.querySelectorAll("[data-admin-sector]").forEach((cb) => {
+            const key = cb.getAttribute("data-admin-sector");
+            if (key) state.visibleSectors[key] = Boolean(cb.checked);
+          });
+          applySectors();
+          applyLang(nextLang);
+          const msgEl = document.getElementById("glSaConsoleMsg");
+          if (msgEl) msgEl.textContent = "Configuration applied.";
+        });
+      }
+
+      const lockBtn = document.getElementById("glSaLockBtn");
+      if (lockBtn) {
+        lockBtn.addEventListener("click", () => {
+          adminSession = null;
+          closeAdmin();
+        });
+      }
+
+      const closeBtn = document.getElementById("glSaCloseBtn");
+      if (closeBtn) closeBtn.addEventListener("click", closeAdmin);
+
+      document.addEventListener("keydown", (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key && e.key.toLowerCase() === "a") {
+          e.preventDefault();
+          if (backdrop && backdrop.classList.contains("is-open")) closeAdmin();
+          else openAdmin();
+        } else if (e.key === "Escape" && backdrop && backdrop.classList.contains("is-open")) {
+          closeAdmin();
+        }
+      });
+
+      window.addEventListener("hashchange", () => {
+        if (window.location.hash === "#genolead-super-admin") openAdmin();
+      });
+
+      applyLang(detectLang());
+      applySectors();
+      if (window.location.hash === "#genolead-super-admin") openAdmin();
+    })();
+  </script>
+</body>
+</html>
