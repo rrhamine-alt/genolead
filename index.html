@@ -1,24 +1,31 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>GenoLead — L'ADN de votre acquisition</title>
   <meta name="description" content="GenoLead conçoit des systèmes d'acquisition sur Meta, TikTok et LinkedIn pour générer des conversations et rendez-vous qualifiés sur WhatsApp Business." />
 
-  <!-- Petit logo pour l'onglet du navigateur, mobile et moteurs de recherche -->
+  <!-- SEO multilingue & canonique -->
+  <link rel="canonical" href="https://genolead.org/" />
+  <link rel="alternate" hreflang="fr" href="https://genolead.org/?lang=fr" />
+  <link rel="alternate" hreflang="en" href="https://genolead.org/?lang=en" />
+  <link rel="alternate" hreflang="ar" href="https://genolead.org/?lang=ar" />
+  <link rel="alternate" hreflang="x-default" href="https://genolead.org/" />
+
+  <!-- Petit logo pour onglet, mobile et moteurs de recherche -->
   <link rel="icon" type="image/jpeg" sizes="512x512" href="logo-genolead.jpg" />
   <link rel="shortcut icon" type="image/jpeg" href="logo-genolead.jpg" />
   <link rel="apple-touch-icon" href="logo-genolead.jpg" />
 
-  <!-- Aperçu réseaux sociaux & partage -->
+  <!-- Open Graph -->
   <meta property="og:title" content="GenoLead — L'ADN de votre acquisition" />
   <meta property="og:description" content="Systèmes d'acquisition sur Meta, TikTok et LinkedIn avec conversion directe sur WhatsApp Business." />
   <meta property="og:image" content="https://genolead.org/logo-genolead.jpg" />
   <meta property="og:url" content="https://genolead.org" />
   <meta property="og:type" content="website" />
 
-  <!-- Données structurées Organization avec logo pour les moteurs de recherche -->
+  <!-- Données structurées Organization -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -26,13 +33,14 @@
     "name": "GenoLead",
     "url": "https://genolead.org",
     "logo": "https://genolead.org/logo-genolead.jpg",
+    "availableLanguage": ["fr", "en", "ar"],
     "description": "Acquisition client sur Meta, TikTok et LinkedIn avec conversion directe sur WhatsApp Business."
   }
   </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
 
   <style>
     :root {
@@ -53,15 +61,8 @@
       --radius-lg: 24px;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
 
     body {
       font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
@@ -74,15 +75,23 @@
       overflow-x: hidden;
     }
 
+    html[dir="rtl"] body { font-family: "Cairo", "Inter", sans-serif; }
+
     h1, h2, h3, h4, .brand-name {
       font-family: "Plus Jakarta Sans", "Inter", sans-serif;
       letter-spacing: -0.025em;
     }
 
-    a {
-      color: inherit;
-      text-decoration: none;
+    html[dir="rtl"] h1,
+    html[dir="rtl"] h2,
+    html[dir="rtl"] h3,
+    html[dir="rtl"] h4,
+    html[dir="rtl"] .brand-name {
+      font-family: "Cairo", "Plus Jakarta Sans", sans-serif;
+      letter-spacing: 0;
     }
+
+    a { color: inherit; text-decoration: none; }
 
     .container {
       width: 100%;
@@ -91,7 +100,6 @@
       padding: 0 24px;
     }
 
-    /* Navigation */
     header {
       position: sticky;
       top: 0;
@@ -106,14 +114,10 @@
       align-items: center;
       justify-content: space-between;
       height: 76px;
-      gap: 20px;
+      gap: 16px;
     }
 
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-    }
+    .brand { display: inline-flex; align-items: center; gap: 12px; }
 
     .brand img {
       width: 42px;
@@ -121,607 +125,4 @@
       border-radius: 12px;
       object-fit: cover;
       border: 1px solid var(--border-glow);
-      box-shadow: 0 0 20px rgba(6, 182, 212, 0.22);
-    }
-
-    .brand-text {
-      display: flex;
-      flex-direction: column;
-      line-height: 1.15;
-    }
-
-    .brand-name {
-      font-size: 1.25rem;
-      font-weight: 800;
-      color: #ffffff;
-    }
-
-    .brand-sub {
-      font-size: 0.72rem;
-      color: var(--cyan-soft);
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      font-weight: 600;
-    }
-
-    .nav-links {
-      display: none;
-      align-items: center;
-      gap: 28px;
-      font-size: 0.92rem;
-      color: var(--text-secondary);
-      font-weight: 500;
-    }
-
-    .nav-links a:hover {
-      color: #ffffff;
-    }
-
-    @media (min-width: 820px) {
-      .nav-links {
-        display: flex;
-      }
-    }
-
-    .btn-grad {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 12px 22px;
-      border-radius: var(--radius-sm);
-      font-weight: 600;
-      font-size: 0.92rem;
-      color: #ffffff;
-      background: linear-gradient(135deg, var(--cobalt) 0%, var(--cyan) 100%);
-      box-shadow: 0 10px 28px -6px rgba(6, 182, 212, 0.45);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      cursor: pointer;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-      white-space: nowrap;
-    }
-
-    .btn-grad:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 14px 34px -6px rgba(6, 182, 212, 0.6);
-    }
-
-    .btn-ghost {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 12px 22px;
-      border-radius: var(--radius-sm);
-      font-weight: 600;
-      font-size: 0.92rem;
-      color: var(--text-primary);
-      background: rgba(17, 31, 54, 0.65);
-      border: 1px solid var(--border-subtle);
-      transition: background 0.2s ease, border-color 0.2s ease;
-    }
-
-    .btn-ghost:hover {
-      background: var(--bg-surface-elevated);
-      border-color: rgba(148, 163, 184, 0.3);
-    }
-
-    /* Hero section */
-    .hero {
-      padding: 72px 0 64px;
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 44px;
-      align-items: center;
-    }
-
-    @media (min-width: 960px) {
-      .hero-grid {
-        grid-template-columns: 1.25fr 0.75fr;
-        gap: 48px;
-      }
-    }
-
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--cyan-soft);
-      background: rgba(6, 182, 212, 0.08);
-      border: 1px solid rgba(34, 211, 238, 0.25);
-      margin-bottom: 22px;
-    }
-
-    .eyebrow-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--cyan-soft);
-      box-shadow: 0 0 10px var(--cyan-soft);
-    }
-
-    .hero h1 {
-      font-size: clamp(2.25rem, 4.6vw, 3.65rem);
-      font-weight: 800;
-      line-height: 1.1;
-      margin-bottom: 20px;
-      color: #ffffff;
-    }
-
-    .hero h1 .gradient-word {
-      background: linear-gradient(95deg, #60a5fa 0%, var(--cyan-soft) 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .hero-lead {
-      font-size: 1.06rem;
-      color: var(--text-secondary);
-      max-width: 600px;
-      margin-bottom: 30px;
-    }
-
-    .hero-cta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-      margin-bottom: 30px;
-    }
-
-    /* Moteur de recherche premium avec petit logo */
-    .search-panel {
-      max-width: 600px;
-    }
-
-    .search-shell {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 8px 8px 8px 12px;
-      border-radius: 14px;
-      background: var(--bg-surface);
-      border: 1px solid var(--border-glow);
-      box-shadow: 0 18px 40px -15px rgba(0, 0, 0, 0.75);
-    }
-
-    .search-shell img {
-      width: 30px;
-      height: 30px;
-      border-radius: 8px;
-      object-fit: cover;
-      flex-shrink: 0;
-    }
-
-    .search-shell input {
-      flex: 1;
-      min-width: 0;
-      background: transparent;
-      border: none;
-      outline: none;
-      color: #ffffff;
-      font-size: 0.93rem;
-    }
-
-    .search-shell input::placeholder {
-      color: var(--text-tertiary);
-    }
-
-    .search-submit {
-      padding: 9px 16px;
-      border-radius: 10px;
-      border: none;
-      background: linear-gradient(135deg, var(--cobalt), var(--cyan));
-      color: #ffffff;
-      font-weight: 600;
-      font-size: 0.85rem;
-      cursor: pointer;
-    }
-
-    .search-dropdown {
-      margin-top: 10px;
-      border-radius: 14px;
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      padding: 8px;
-      display: none;
-    }
-
-    .search-dropdown.open {
-      display: block;
-    }
-
-    .search-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 10px 12px;
-      border-radius: 10px;
-    }
-
-    .search-row:hover {
-      background: var(--bg-surface-elevated);
-    }
-
-    .search-row strong {
-      display: block;
-      font-size: 0.92rem;
-      color: #ffffff;
-    }
-
-    .search-row span {
-      font-size: 0.82rem;
-      color: var(--text-secondary);
-    }
-
-    .search-badge {
-      font-size: 0.74rem;
-      font-weight: 600;
-      color: var(--cyan-soft);
-      background: rgba(6, 182, 212, 0.12);
-      padding: 4px 9px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-
-    /* Carte visuelle signature à droite */
-    .showcase-card {
-      position: relative;
-      border-radius: var(--radius-lg);
-      background: linear-gradient(165deg, rgba(17, 31, 54, 0.92), rgba(10, 18, 33, 0.96));
-      border: 1px solid var(--border-glow);
-      padding: 28px;
-      box-shadow: 0 28px 60px -20px rgba(6, 182, 212, 0.25);
-    }
-
-    .showcase-visual {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: #070e1a;
-      border: 1px solid var(--border-subtle);
-      border-radius: 18px;
-      padding: 26px;
-      margin-bottom: 22px;
-    }
-
-    .showcase-visual img {
-      width: 148px;
-      height: 148px;
-      border-radius: 24px;
-      object-fit: cover;
-      box-shadow: 0 0 36px rgba(34, 211, 238, 0.28);
-    }
-
-    .showcase-meta-title {
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: #ffffff;
-      margin-bottom: 6px;
-    }
-
-    .showcase-meta-desc {
-      font-size: 0.88rem;
-      color: var(--text-secondary);
-      margin-bottom: 18px;
-    }
-
-    .channel-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .chip {
-      font-size: 0.78rem;
-      font-weight: 500;
-      color: #cbd5e1;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border-subtle);
-      padding: 6px 12px;
-      border-radius: 8px;
-    }
-
-    /* Sections */
-    .section {
-      padding: 76px 0;
-      border-top: 1px solid var(--border-subtle);
-    }
-
-    .section-head {
-      max-width: 640px;
-      margin-bottom: 48px;
-    }
-
-    .section-kicker {
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--cyan-soft);
-      margin-bottom: 10px;
-    }
-
-    .section-head h2 {
-      font-size: clamp(1.75rem, 3.2vw, 2.5rem);
-      font-weight: 800;
-      color: #ffffff;
-      margin-bottom: 12px;
-    }
-
-    .section-head p {
-      color: var(--text-secondary);
-      font-size: 1rem;
-    }
-
-    .process-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 24px;
-    }
-
-    .process-card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      padding: 30px;
-      transition: border-color 0.25s ease, transform 0.25s ease;
-    }
-
-    .process-card:hover {
-      border-color: var(--border-glow);
-      transform: translateY(-4px);
-    }
-
-    .step-badge {
-      display: inline-block;
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--cyan-soft);
-      background: rgba(37, 99, 235, 0.18);
-      border: 1px solid rgba(59, 130, 246, 0.35);
-      padding: 4px 10px;
-      border-radius: 8px;
-      margin-bottom: 18px;
-    }
-
-    .process-card h3 {
-      font-size: 1.2rem;
-      font-weight: 700;
-      color: #ffffff;
-      margin-bottom: 10px;
-    }
-
-    .process-card p {
-      color: var(--text-secondary);
-      font-size: 0.94rem;
-    }
-
-    .sectors-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 20px;
-    }
-
-    .sector-card {
-      background: linear-gradient(180deg, var(--bg-surface) 0%, rgba(12, 21, 38, 0.55) 100%);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      padding: 26px;
-      transition: border-color 0.2s ease;
-    }
-
-    .sector-card:hover {
-      border-color: var(--border-glow);
-    }
-
-    .sector-card h3 {
-      font-size: 1.1rem;
-      font-weight: 700;
-      color: #ffffff;
-      margin-bottom: 8px;
-    }
-
-    .sector-card p {
-      font-size: 0.9rem;
-      color: var(--text-secondary);
-    }
-
-    /* CTA final */
-    .cta-box {
-      border-radius: var(--radius-lg);
-      padding: 52px 32px;
-      background:
-        radial-gradient(circle at 15% 50%, rgba(37, 99, 235, 0.28), transparent 55%),
-        radial-gradient(circle at 85% 50%, rgba(6, 182, 212, 0.22), transparent 55%),
-        var(--bg-surface);
-      border: 1px solid var(--border-glow);
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 28px;
-    }
-
-    @media (min-width: 820px) {
-      .cta-box {
-        flex-direction: row;
-        align-items: center;
-        padding: 56px 48px;
-      }
-    }
-
-    .cta-box h2 {
-      font-size: clamp(1.65rem, 3vw, 2.25rem);
-      font-weight: 800;
-      color: #ffffff;
-      margin-bottom: 8px;
-    }
-
-    .cta-box p {
-      color: var(--text-secondary);
-      max-width: 540px;
-      font-size: 0.98rem;
-    }
-
-    footer {
-      border-top: 1px solid var(--border-subtle);
-      padding: 32px 0;
-      color: var(--text-tertiary);
-      font-size: 0.86rem;
-    }
-
-    .footer-inner {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
-  </style>
-</head>
-<body>
-
-  <header>
-    <div class="container nav-inner">
-      <a href="#" class="brand">
-        <img src="logo-genolead.jpg" alt="GenoLead" />
-        <div class="brand-text">
-          <span class="brand-name">GenoLead</span>
-          <span class="brand-sub">L'ADN de votre acquisition</span>
-        </div>
-      </a>
-
-      <nav class="nav-links" aria-label="Navigation principale">
-        <a href="#methode">Méthode</a>
-        <a href="#secteurs">Secteurs</a>
-        <a href="#contact">Contact</a>
-      </nav>
-
-      <a class="btn-grad" href="https://wa.me/212690659117?text=Bonjour%20GenoLead%2C%20je%20souhaite%20d%C3%A9velopper%20mon%20acquisition%20client." target="_blank" rel="noopener">
-        Discuter sur WhatsApp
-      </a>
-    </div>
-  </header>
-
-  <main>
-    <section class="hero">
-      <div class="container hero-grid">
-        <div>
-          <div class="eyebrow">
-            <span class="eyebrow-dot"></span>
-            L'ADN de votre acquisition
-          </div>
-          <h1>
-            Transformez votre audience sociale en <span class="gradient-word">clients sur WhatsApp</span>.
-          </h1>
-          <p class="hero-lead">
-            GenoLead conçoit et pilote des campagnes ciblées sur Meta, TikTok et LinkedIn pour générer des prises de contact, réservations et rendez-vous qualifiés directement sur votre WhatsApp Business.
-          </p>
-
-          <div class="hero-cta">
-            <a class="btn-grad" href="https://wa.me/212690659117?text=Bonjour%20GenoLead%2C%20je%20veux%20un%20diagnostic%20d%27acquisition%20pour%20mon%20activit%C3%A9." target="_blank" rel="noopener">
-              Lancer mon diagnostic gratuit
-            </a>
-            <a class="btn-ghost" href="#methode">Voir le fonctionnement</a>
-          </div>
-
-          <!-- Moteur de recherche avec petit logo GenoLead -->
-          <div class="search-panel">
-            <form class="search-shell" id="genoleadSearchForm" onsubmit="return false;">
-              <img src="logo-genolead.jpg" alt="Logo GenoLead dans la recherche" />
-              <input
-                type="search"
-                id="genoleadSearchInput"
-                placeholder="Rechercher : restaurant, billard, clinique, B2B, Meta, TikTok..."
-                aria-label="Rechercher un secteur ou un canal"
-              />
-              <button type="submit" class="search-submit" id="genoleadSearchBtn">Rechercher</button>
-            </form>
-            <div class="search-dropdown" id="genoleadSearchResults"></div>
-          </div>
-        </div>
-
-        <aside class="showcase-card" aria-label="Identité GenoLead">
-          <div class="showcase-visual">
-            <img src="logo-genolead.jpg" alt="Emblème 3D GenoLead" />
-          </div>
-          <div class="showcase-meta-title">Acquisition orientée conversation</div>
-          <p class="showcase-meta-desc">
-            Du ciblage publicitaire jusqu'au message qualifié sur WhatsApp Business, sans perte d'attention.
-          </p>
-          <div class="channel-chips">
-            <span class="chip">Meta Ads</span>
-            <span class="chip">TikTok Ads</span>
-            <span class="chip">LinkedIn</span>
-            <span class="chip">WhatsApp Business</span>
-          </div>
-        </aside>
-      </div>
-    </section>
-
-    <section id="methode" class="section">
-      <div class="container">
-        <div class="section-head">
-          <div class="section-kicker">Méthode</div>
-          <h2>Une architecture simple et mesurable</h2>
-          <p>Chaque étape relie votre visibilité sociale à une conversation exploitable sur WhatsApp.</p>
-        </div>
-
-        <div class="process-grid">
-          <article class="process-card">
-            <span class="step-badge">01 · Ciblage & Création</span>
-            <h3>Messages et visuels ciblés</h3>
-            <p>Déploiement de campagnes sur Meta, TikTok ou LinkedIn adaptées à votre zone et à votre offre.</p>
-          </article>
-
-          <article class="process-card">
-            <span class="step-badge">02 · Parcours direct</span>
-            <h3>Zéro friction sur mobile</h3>
-            <p>Un parcours clair et rapide qui amène le prospect à l'action sans formulaire interminable.</p>
-          </article>
-
-          <article class="process-card">
-            <span class="step-badge">03 · Conversion WhatsApp</span>
-            <h3>Prise de contact immédiate</h3>
-            <p>Ouverture directe d'une discussion WhatsApp avec contexte prêt pour confirmer table ou rendez-vous.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="secteurs" class="section">
-      <div class="container">
-        <div class="section-head">
-          <div class="section-kicker">Secteurs</div>
-          <h2>Adapté aux activités locales et B2B</h2>
-          <p>Des angles d'acquisition calibrés selon le comportement réel de vos clients.</p>
-        </div>
-
-        <div class="sectors-grid">
-          <article class="sector-card">
-            <h3>Restaurants & Resto-bars</h3>
-            <p>Remplissage des services, offres du moment et réservations de tables au niveau local.</p>
-          </article>
-
-          <article class="sector-card">
-            <h3>Salles de billard & Loisirs</h3>
-            <p>Attirer des joueurs et groupes réguliers via des contenus courts et ciblés.</p>
-          </article>
-
-          <article class="sector-card">
-            <h3>Cliniques & Cabinets dentaires</h3>
-            <p>Générer des demandes de rendez-vous claires et faciliter le suivi sur WhatsApp Business.</p>
-          </article>
-
-          <article class="sector-card">
-            <h3>Entreprises & Services B2B</h3>
-            <p>Capter des décideurs et prospects qualifiés via
+      box-shadow: 0 0 20px rgba(6, 18
