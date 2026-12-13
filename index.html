@@ -2237,5 +2237,348 @@
       if (window.location.hash === "#genolead-super-admin") openAdminModal();
     })();
   </script>
+  <!-- === GENOLEAD SUPER ADMIN BACK-OFFICE === -->
+<style>
+  #glBackofficePanel {
+    margin-top: 16px;
+    border-top: 1px solid #e7e5e4;
+    padding-top: 16px;
+    font-family: inherit;
+  }
+  .gl-bo-tabs {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .gl-bo-tab {
+    padding: 7px 12px;
+    border-radius: 8px;
+    border: 1px solid #d6d3d1;
+    background: #fafaf9;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    color: #1c1917;
+  }
+  .gl-bo-tab.active {
+    background: #e51b23;
+    color: #ffffff;
+    border-color: #e51b23;
+  }
+  .gl-bo-section {
+    display: none;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .gl-bo-section.active {
+    display: flex;
+  }
+  .gl-bo-field label {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #57534e;
+    margin-bottom: 4px;
+  }
+  .gl-bo-field input[type="text"],
+  .gl-bo-field textarea,
+  .gl-bo-field select {
+    width: 100%;
+    padding: 9px 11px;
+    border-radius: 8px;
+    border: 1px solid #d6d3d1;
+    font-size: 13px;
+    background: #fff;
+    color: #1c1917;
+  }
+  .gl-bo-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .gl-bo-img-preview {
+    width: 100%;
+    max-height: 110px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid #e7e5e4;
+    margin-top: 4px;
+  }
+  .gl-bo-save-all {
+    margin-top: 14px;
+    width: 100%;
+    padding: 11px;
+    border: none;
+    border-radius: 10px;
+    background: #1c1917;
+    color: #fff;
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+  }
+  .gl-bo-save-all:hover {
+    background: #e51b23;
+  }
+  body.gl-tpl-noir {
+    background-color: #0c0a09 !important;
+    color: #fafaf9 !important;
+  }
+  body.gl-tpl-editorial {
+    letter-spacing: -0.01em;
+  }
+</style>
+
+<script>
+(function () {
+  const DEFAULT_API = "https://qmmvtqofghhqvvvazgkk.supabase.co/functions/v1/admin-api";
+
+  function applySiteConfig(cfg) {
+    if (!cfg || typeof cfg !== "object") return;
+
+    // 1. Textes & Phrases
+    const h1 = document.querySelector("h1");
+    if (h1 && cfg.heroTitle) h1.textContent = cfg.heroTitle;
+
+    const heroSub = h1 ? h1.parentElement.querySelector("p") : null;
+    if (heroSub && cfg.heroSubtitle) heroSub.textContent = cfg.heroSubtitle;
+
+    const brandTag = document.querySelector("header span, header small");
+    if (brandTag && cfg.topbarText && brandTag.textContent.includes("MAÂRIF")) {
+      brandTag.textContent = cfg.topbarText;
+    }
+
+    // 2. Photos
+    const imgs = document.querySelectorAll("main img, section img");
+    if (cfg.heroImage && imgs[0]) imgs[0].src = cfg.heroImage;
+    if (cfg.sol1Image && imgs[1]) imgs[1].src = cfg.sol1Image;
+    if (cfg.sol2Image && imgs[2]) imgs[2].src = cfg.sol2Image;
+    if (cfg.sol3Image && imgs[3]) imgs[3].src = cfg.sol3Image;
+
+    // 3. Couleurs & Template
+    if (cfg.accentColor) {
+      document.documentElement.style.setProperty("--accent", cfg.accentColor);
+      document.documentElement.style.setProperty("--primary", cfg.accentColor);
+      document.querySelectorAll('button, a[href="#solutions"]').forEach((el) => {
+        const bg = getComputedStyle(el).backgroundColor;
+        if (bg === "rgb(229, 27, 35)" || bg === "rgb(220, 38, 38)") {
+          el.style.backgroundColor = cfg.accentColor;
+        }
+      });
+    }
+    if (cfg.bgColor) {
+      document.body.style.backgroundColor = cfg.bgColor;
+    }
+    document.body.classList.remove("gl-tpl-classic", "gl-tpl-noir", "gl-tpl-editorial");
+    if (cfg.templateStyle) {
+      document.body.classList.add("gl-tpl-" + cfg.templateStyle);
+    }
+
+    // 4. WhatsApp
+    if (cfg.whatsappNumber) {
+      const cleanWa = String(cfg.whatsappNumber).replace(/\D/g, "");
+      document.querySelectorAll('a[href*="wa.me"]').forEach((a) => {
+        a.href = a.href.replace(/wa\.me\/\d+/, "wa.me/" + cleanWa);
+      });
+    }
+  }
+
+  // Charger les réglages publics au démarrage pour tous les visiteurs
+  fetch(DEFAULT_API)
+    .then((r) => r.json())
+    .then((res) => {
+      if (res && res.config) {
+        localStorage.setItem("genolead_live_cfg", JSON.stringify(res.config));
+        applySiteConfig(res.config);
+      }
+    })
+    .catch(() => {
+      const cached = localStorage.getItem("genolead_live_cfg");
+      if (cached) applySiteConfig(JSON.parse(cached));
+    });
+
+  // Injecter le Dashboard complet dans la fenêtre Super Admin
+  function initBackofficeUI() {
+    const controlsEl = document.getElementById("adminControls") ||
+      Array.from(document.querySelectorAll("div")).find((d) =>
+        d.textContent && d.textContent.includes("WHATSAPP TARGET NUMBER") && d.querySelector("input")
+      );
+    if (!controlsEl || document.getElementById("glBackofficePanel")) return;
+
+    const savedCfg = JSON.parse(localStorage.getItem("genolead_live_cfg") || "{}");
+    const panel = document.createElement("div");
+    panel.id = "glBackofficePanel";
+    panel.innerHTML = `
+      <div class="gl-bo-tabs">
+        <button type="button" class="gl-bo-tab active" data-tab="textes">1. Textes & Phrases</button>
+        <button type="button" class="gl-bo-tab" data-tab="photos">2. Photos</button>
+        <button type="button" class="gl-bo-tab" data-tab="design">3. Couleurs & Template</button>
+      </div>
+
+      <div class="gl-bo-section active" data-sec="textes">
+        <div class="gl-bo-field">
+          <label>Titre Principal (Accueil)</label>
+          <input type="text" id="boHeroTitle" value="${(savedCfg.heroTitle || "VOTRE CROISSANCE DIGITALE AU MAROC.").replace(/"/g, "&quot;")}" />
+        </div>
+        <div class="gl-bo-field">
+          <label>Sous-titre d'accroche</label>
+          <textarea id="boHeroSubtitle" rows="2">${savedCfg.heroSubtitle || "Nous concevons des sites web, des codes QR pour menus et tables, et des campagnes marketing orientées ventes."}</textarea>
+        </div>
+        <div class="gl-bo-field">
+          <label>Localisation / Bandeau haut</label>
+          <input type="text" id="boTopbarText" value="${(savedCfg.topbarText || "MAÂRIF, CASABLANCA • MAROC").replace(/"/g, "&quot;")}" />
+        </div>
+      </div>
+
+      <div class="gl-bo-section" data-sec="photos">
+        <div class="gl-bo-field">
+          <label>Photo Principale (Accueil)</label>
+          <input type="file" accept="image/*" data-target="boHeroImgUrl" class="gl-bo-upload" />
+          <input type="text" id="boHeroImgUrl" placeholder="URL de la photo" value="${savedCfg.heroImage || ""}" />
+        </div>
+        <div class="gl-bo-row">
+          <div class="gl-bo-field">
+            <label>Photo Solution 1 (Web)</label>
+            <input type="file" accept="image/*" data-target="boSol1Url" class="gl-bo-upload" />
+            <input type="text" id="boSol1Url" placeholder="URL image 1" value="${savedCfg.sol1Image || ""}" />
+          </div>
+          <div class="gl-bo-field">
+            <label>Photo Solution 2 (QR / Billard)</label>
+            <input type="file" accept="image/*" data-target="boSol2Url" class="gl-bo-upload" />
+            <input type="text" id="boSol2Url" placeholder="URL image 2" value="${savedCfg.sol2Image || ""}" />
+          </div>
+        </div>
+      </div>
+
+      <div class="gl-bo-section" data-sec="design">
+        <div class="gl-bo-row">
+          <div class="gl-bo-field">
+            <label>Couleur Principale (Boutons / Accents)</label>
+            <input type="color" id="boAccentColor" value="${savedCfg.accentColor || "#E51B23"}" style="width:100%;height:38px;border:none;cursor:pointer;" />
+          </div>
+          <div class="gl-bo-field">
+            <label>Couleur de Fond du Site</label>
+            <input type="color" id="boBgColor" value="${savedCfg.bgColor || "#FAF9F6"}" style="width:100%;height:38px;border:none;cursor:pointer;" />
+          </div>
+        </div>
+        <div class="gl-bo-field">
+          <label>Style du Template</label>
+          <select id="boTemplateStyle">
+            <option value="classic" ${savedCfg.templateStyle === "classic" ? "selected" : ""}>Clair & Minimaliste (Par défaut)</option>
+            <option value="noir" ${savedCfg.templateStyle === "noir" ? "selected" : ""}>Noir Cinématique (Dark Mode)</option>
+            <option value="editorial" ${savedCfg.templateStyle === "editorial" ? "selected" : ""}>Éditorial Premium</option>
+          </select>
+        </div>
+      </div>
+
+      <button type="button" class="gl-bo-save-all" id="boSaveAllBtn">PUBLIER SUR GENOLEAD.ORG</button>
+      <div id="boFeedback" style="font-size:12px;font-weight:700;margin-top:8px;color:#16a34a;"></div>
+    `;
+
+    controlsEl.appendChild(panel);
+
+    // Navigation par onglets
+    panel.querySelectorAll(".gl-bo-tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        panel.querySelectorAll(".gl-bo-tab").forEach((b) => b.classList.remove("active"));
+        panel.querySelectorAll(".gl-bo-section").forEach((s) => s.classList.remove("active"));
+        btn.classList.add("active");
+        panel.querySelector(`[data-sec="${btn.dataset.tab}"]`).classList.add("active");
+      });
+    });
+
+    // Upload direct des photos vers Supabase Storage
+    panel.querySelectorAll(".gl-bo-upload").forEach((input) => {
+      input.addEventListener("change", async (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const fb = document.getElementById("boFeedback");
+        fb.style.color = "#57534e";
+        fb.textContent = "Envoi de la photo en cours...";
+
+        const reader = new FileReader();
+        reader.onload = async () => {
+          const emailVal = document.querySelector('input[type="email"]')?.value || "rrhamine@gmail.com";
+          const passVal = document.querySelector('input[type="password"]')?.value || "";
+          const fnUrl = document.querySelector('input[type="url"], input[value*="supabase.co"]')?.value || DEFAULT_API;
+
+          const resp = await fetch(fnUrl, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              action: "upload_image",
+              email: emailVal,
+              password: passVal,
+              fileName: file.name,
+              contentType: file.type,
+              base64: reader.result,
+            }),
+          });
+          const data = await resp.json();
+          if (data.ok && data.url) {
+            document.getElementById(input.dataset.target).value = data.url;
+            fb.style.color = "#16a34a";
+            fb.textContent = "Photo téléchargée ! Cliquez sur Publier pour l'afficher.";
+          } else {
+            fb.style.color = "#dc2626";
+            fb.textContent = "Erreur upload : " + (data.error || "vérifiez le mot de passe");
+          }
+        };
+        reader.readAsDataURL(file);
+      });
+    });
+
+    // Publier tous les réglages (textes, photos, couleurs, template, WhatsApp)
+    document.getElementById("boSaveAllBtn").addEventListener("click", async () => {
+      const fb = document.getElementById("boFeedback");
+      fb.style.color = "#57534e";
+      fb.textContent = "Publication en cours...";
+
+      const waInput = controlsEl.querySelector('input[type="text"], input[type="tel"]');
+      const newConfig = {
+        heroTitle: document.getElementById("boHeroTitle").value.trim(),
+        heroSubtitle: document.getElementById("boHeroSubtitle").value.trim(),
+        topbarText: document.getElementById("boTopbarText").value.trim(),
+        heroImage: document.getElementById("boHeroImgUrl").value.trim(),
+        sol1Image: document.getElementById("boSol1Url").value.trim(),
+        sol2Image: document.getElementById("boSol2Url").value.trim(),
+        accentColor: document.getElementById("boAccentColor").value,
+        bgColor: document.getElementById("boBgColor").value,
+        templateStyle: document.getElementById("boTemplateStyle").value,
+        whatsappNumber: waInput ? waInput.value.trim() : "212690659117",
+      };
+
+      const emailVal = document.querySelector('input[type="email"]')?.value || "rrhamine@gmail.com";
+      const passVal = document.querySelector('input[type="password"]')?.value || "";
+      const fnUrl = document.querySelector('input[type="url"], input[value*="supabase.co"]')?.value || DEFAULT_API;
+
+      const resp = await fetch(fnUrl, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action: "save_settings",
+          email: emailVal,
+          password: passVal,
+          config: newConfig,
+        }),
+      });
+      const data = await resp.json();
+      if (data.ok) {
+        localStorage.setItem("genolead_live_cfg", JSON.stringify(newConfig));
+        applySiteConfig(newConfig);
+        fb.style.color = "#16a34a";
+        fb.textContent = "Modifications publiées en direct sur genolead.org !";
+      } else {
+        fb.style.color = "#dc2626";
+        fb.textContent = "Erreur : " + (data.error || "impossible de sauvegarder");
+      }
+    });
+  }
+
+  setInterval(initBackofficeUI, 600);
+})();
+</script>
 </body>
 </html>
