@@ -1,2584 +1,351 @@
-<!DOCTYPE html>
-<html lang="fr" dir="ltr">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GENOLEAD — L'ADN de votre acquisition | Sites Web, QR Code &amp; Marketing Digital</title>
-  <meta name="description" content="GENOLEAD accompagne les entreprises au Maroc (Maârif, Casablanca) dans la création de sites web et plateformes, codes QR et gestion de files/tables, et campagnes marketing orientées ventes." />
-
-  <link rel="canonical" href="https://genolead.org/" />
-  <link rel="alternate" hreflang="fr" href="https://genolead.org/?lang=fr" />
-  <link rel="alternate" hreflang="en" href="https://genolead.org/?lang=en" />
-  <link rel="alternate" hreflang="ar" href="https://genolead.org/?lang=ar" />
-  <link rel="alternate" hreflang="x-default" href="https://genolead.org/" />
-
-  <meta property="og:title" content="GENOLEAD — L'ADN de votre acquisition" />
-  <meta property="og:description" content="Sites web & plateformes, QR codes & tables/menus, accompagnement social media et campagnes d'acquisition au Maroc." />
-  <meta property="og:url" content="https://genolead.org" />
-  <meta property="og:type" content="website" />
-
-  <!-- Typography: Archivo Black (display/brand), Plus Jakarta Sans (body/UI), Cairo (Arabic RTL) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Cairo:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-
-  <style>
-    /* ==========================================================================
-       1. DESIGN TOKENS — PULSEN FIT LIGHT EDITORIAL PALETTE
-       Background: #F6F4EF | Cards: #FFFFFF & #EDE9E0 | Ink: #111113
-       Accents: Crimson Red (#E51B23) & Amber Gold (#F59E0B) — Zero Blue/Green
-       ========================================================================== */
-    :root {
-      --bg-canvas: #f6f4ef;
-      --bg-white: #ffffff;
-      --bg-stone: #ede9e0;
-      --bg-dark: #111113;
-      --bg-dark-card: #1a1a1e;
-      --ink-primary: #111113;
-      --ink-secondary: #4a4a52;
-      --ink-muted: #6e6e78;
-      --crimson: #e51b23;
-      --crimson-dark: #be1219;
-      --charcoal: #171717;
-      --amber: #f59e0b;
-      --amber-dark: #d97706;
-      --border-light: #e2ddd3;
-      --border-dark: rgba(255, 255, 255, 0.13);
-      --font-display: "Archivo Black", Impact, sans-serif;
-      --font-body: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-arabic: "Cairo", var(--font-body);
-      --radius-sm: 8px;
-      --radius-md: 14px;
-      --radius-lg: 20px;
-      --shadow-card: 0 12px 28px -14px rgba(17, 17, 19, 0.12);
-      --shadow-3d: 0 14px 28px -10px rgba(229, 27, 35, 0.25), 0 6px 14px -6px rgba(23, 23, 23, 0.2);
-    }
-
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      scroll-padding-top: 86px;
-    }
-
-    body {
-      font-family: var(--font-body);
-      font-weight: 400;
-      font-size: 16px;
-      line-height: 1.65;
-      color: var(--ink-primary);
-      background-color: var(--bg-canvas);
-      overflow-x: hidden;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    html[dir="rtl"] body {
-      font-family: var(--font-arabic);
-    }
-
-    h1, h2, h3, h4, .brand-wordmark, .stat-num {
-      font-family: var(--font-display);
-      font-weight: 400;
-      letter-spacing: -0.025em;
-      line-height: 1.08;
-    }
-
-    html[dir="rtl"] h1,
-    html[dir="rtl"] h2,
-    html[dir="rtl"] h3,
-    html[dir="rtl"] h4,
-    html[dir="rtl"] .brand-wordmark,
-    html[dir="rtl"] .stat-num {
-      font-family: var(--font-arabic);
-      font-weight: 800;
-      letter-spacing: 0;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    button, input, select, textarea {
-      font-family: inherit;
-    }
-
-    .container {
-      width: 100%;
-      max-width: 1240px;
-      margin: 0 auto;
-      padding: 0 20px;
-    }
-
-    /* ==========================================================================
-       2. TOP UTILITY BAR (FR / EN / AR RTL + DISCREET SUPER ADMIN TRIGGER)
-       ========================================================================== */
-    .utility-bar {
-      background-color: var(--bg-dark);
-      color: #e5e5ea;
-      font-size: 0.76rem;
-      font-weight: 600;
-      border-bottom: 1px solid var(--border-dark);
-    }
-
-    .utility-inner {
-      min-height: 38px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      padding: 6px 0;
-    }
-
-    .utility-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .amber-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background-color: var(--amber);
-      display: inline-block;
-    }
-
-    .utility-right {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .lang-group {
-      display: inline-flex;
-      align-items: center;
-      background-color: var(--bg-dark-card);
-      border: 1px solid var(--border-dark);
-      border-radius: 999px;
-      padding: 2px;
-      gap: 2px;
-    }
-
-    .lang-btn {
-      border: none;
-      background: transparent;
-      color: #a1a1aa;
-      font-size: 0.7rem;
-      font-weight: 700;
-      padding: 3px 9px;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: background-color 0.15s ease, color 0.15s ease;
-    }
-
-    .lang-btn.is-active {
-      background-color: var(--crimson);
-      color: #ffffff;
-    }
-
-    .discreet-admin-btn {
-      background: transparent;
-      border: none;
-      color: #8e8e98;
-      font-size: 0.7rem;
-      font-weight: 600;
-      cursor: pointer;
-      padding: 2px 6px;
-      border-radius: 4px;
-      opacity: 0.55;
-      transition: opacity 0.15s ease, color 0.15s ease;
-    }
-
-    .discreet-admin-btn:hover {
-      opacity: 1;
-      color: var(--amber);
-    }
-
-    /* ==========================================================================
-       3. EDITORIAL HEADER + MEDIUM-WEIGHT 2D G + DNA EMBLEM
-       ========================================================================== */
-    .main-header {
-      position: sticky;
-      top: 0;
-      z-index: 75;
-      background-color: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border-light);
-    }
-
-    .header-inner {
-      height: 76px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-    }
-
-    .brand-lockup {
-      display: inline-flex;
-      align-items: center;
-      gap: 11px;
-      flex-shrink: 0;
-    }
-
-    .g-dna-badge {
-      width: 46px;
-      height: 46px;
-      border-radius: 12px;
-      background-color: var(--bg-white);
-      border: 1px solid var(--border-light);
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: var(--shadow-3d);
-      transform: perspective(420px) rotateY(-4deg) rotateX(2deg);
-      transition: transform 0.2s ease, border-color 0.2s ease;
-      overflow: hidden;
-    }
-
-    .g-dna-badge.is-dark {
-      background-color: var(--charcoal);
-      border-color: var(--border-dark);
-    }
-
-    .brand-lockup:hover .g-dna-badge,
-    #footerSecretMark:hover .g-dna-badge {
-      transform: perspective(420px) rotateY(0deg) rotateX(0deg) translateY(-1px);
-      border-color: rgba(229, 27, 35, 0.45);
-    }
-
-    .g-dna-badge img.logo-fallback-img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    .brand-names {
-      display: flex;
-      flex-direction: column;
-      line-height: 1.05;
-    }
-
-    .brand-wordmark {
-      font-size: 1.22rem;
-      text-transform: uppercase;
-      color: var(--ink-primary);
-    }
-
-    .brand-wordmark .accent-red {
-      color: var(--crimson);
-    }
-
-    .brand-tagline {
-      font-size: 0.62rem;
-      font-weight: 700;
-      letter-spacing: 0.11em;
-      text-transform: uppercase;
-      color: var(--ink-muted);
-      margin-top: 3px;
-    }
-
-    .nav-links {
-      display: none;
-      align-items: center;
-      gap: 20px;
-    }
-
-    @media (min-width: 1020px) {
-      .nav-links {
-        display: flex;
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GenoLead — Conseil en Acquisition & Croissance Digitale</title>
+    <meta
+      name="description"
+      content="GenoLead accompagne les entreprises dans leur acquisition digitale, la génération de leads qualifiés et la croissance mesurable."
+    />
+    <link id="dynamic-favicon" rel="icon" type="image/svg+xml" href="" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Inter:wght@400;500;600;700&family=Manrope:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;600;700&family=Space+Grotesk:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      :root {
+        --site-font: 'Plus Jakarta Sans', sans-serif;
       }
-    }
-
-    .nav-links a {
-      font-size: 0.76rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--ink-primary);
-      padding: 6px 0;
-      border-bottom: 2px solid transparent;
-      transition: color 0.15s ease, border-color 0.15s ease;
-    }
-
-    .nav-links a:hover {
-      color: var(--crimson);
-      border-bottom-color: var(--crimson);
-    }
-
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .icon-pill-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      height: 40px;
-      padding: 0 12px;
-      border-radius: var(--radius-sm);
-      background-color: var(--bg-canvas);
-      color: var(--ink-primary);
-      border: 1px solid var(--border-light);
-      font-size: 0.75rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background-color 0.15s ease, border-color 0.15s ease;
-    }
-
-    .icon-pill-btn:hover {
-      background-color: var(--bg-stone);
-      border-color: #cfc8ba;
-    }
-
-    .count-chip {
-      background-color: var(--crimson);
-      color: #ffffff;
-      font-size: 0.7rem;
-      font-weight: 800;
-      min-width: 19px;
-      height: 19px;
-      border-radius: 999px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0 5px;
-    }
-
-    .devis-cta-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      height: 40px;
-      padding: 0 15px;
-      border-radius: var(--radius-sm);
-      background-color: var(--crimson);
-      color: #ffffff;
-      border: 1px solid var(--crimson);
-      font-size: 0.74rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      cursor: pointer;
-      transition: background-color 0.15s ease, transform 0.15s ease;
-    }
-
-    .devis-cta-btn:hover {
-      background-color: var(--crimson-dark);
-      transform: translateY(-1px);
-    }
-
-    /* ==========================================================================
-       4. EDITORIAL HERO SECTION
-       ========================================================================== */
-    .hero-wrap {
-      padding: 34px 0 22px;
-    }
-
-    .hero-card {
-      background-color: var(--bg-dark);
-      color: #ffffff;
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      border: 1px solid var(--border-dark);
-      box-shadow: 0 24px 48px -20px rgba(17, 17, 19, 0.35);
-      display: grid;
-      grid-template-columns: 1fr;
-    }
-
-    @media (min-width: 960px) {
-      .hero-card {
-        grid-template-columns: 1.15fr 0.85fr;
+      body {
+        font-family: var(--site-font), 'Inter', system-ui, -apple-system, sans-serif;
+        background-color: #0b0c0e;
+        color: #ffffff;
       }
-    }
-
-    .hero-content {
-      padding: 38px 26px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
-
-    @media (min-width: 960px) {
-      .hero-content {
-        padding: 50px 46px;
-      }
-    }
-
-    .hero-kicker-pill {
-      align-self: flex-start;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 13px;
-      border-radius: 999px;
-      background-color: rgba(245, 158, 11, 0.14);
-      border: 1px solid rgba(245, 158, 11, 0.38);
-      color: var(--amber);
-      font-size: 0.72rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      margin-bottom: 18px;
-    }
-
-    .hero-h1 {
-      font-size: clamp(2.05rem, 4.3vw, 3.4rem);
-      text-transform: uppercase;
-      color: #ffffff;
-      margin-bottom: 16px;
-    }
-
-    .hero-h1 .line-crimson {
-      color: var(--crimson);
-    }
-
-    .hero-h1 .line-amber {
-      color: var(--amber);
-    }
-
-    .hero-desc {
-      font-size: 0.98rem;
-      color: #d4d4d8;
-      max-width: 560px;
-      margin-bottom: 26px;
-    }
-
-    .hero-cta-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 28px;
-    }
-
-    .btn-crimson {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 13px 22px;
-      border-radius: var(--radius-sm);
-      background-color: var(--crimson);
-      color: #ffffff;
-      border: 1px solid var(--crimson);
-      font-size: 0.78rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      cursor: pointer;
-      transition: background-color 0.15s ease, transform 0.15s ease;
-    }
-
-    .btn-crimson:hover {
-      background-color: var(--crimson-dark);
-      transform: translateY(-1px);
-    }
-
-    .btn-amber-outline {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 13px 22px;
-      border-radius: var(--radius-sm);
-      background-color: rgba(245, 158, 11, 0.12);
-      color: var(--amber);
-      border: 1px solid rgba(245, 158, 11, 0.55);
-      font-size: 0.78rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      cursor: pointer;
-      transition: background-color 0.15s ease, color 0.15s ease;
-    }
-
-    .btn-amber-outline:hover {
-      background-color: var(--amber);
-      color: var(--ink-primary);
-    }
-
-    .hero-stats {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
-      padding-top: 20px;
-      border-top: 1px solid var(--border-dark);
-    }
-
-    .stat-num {
-      font-size: 1.32rem;
-      color: #ffffff;
-    }
-
-    .stat-caption {
-      font-size: 0.76rem;
-      color: #a1a1aa;
-      margin-top: 2px;
-    }
-
-    .hero-visual-pane {
-      position: relative;
-      min-height: 300px;
-      background-color: #1a1a1e;
-      display: flex;
-      align-items: flex-end;
-    }
-
-    .hero-visual-pane img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .hero-visual-overlay {
-      position: relative;
-      z-index: 2;
-      width: 100%;
-      padding: 24px;
-      background: linear-gradient(180deg, rgba(17, 17, 19, 0.14) 0%, rgba(17, 17, 19, 0.94) 100%);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-    }
-
-    .hero-emblem-lockup {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    /* ==========================================================================
-       5. PILLARS & FILTERABLE SOLUTIONS WITH MOROCCAN EXAMPLES
-       ========================================================================== */
-    .section-block {
-      padding: 52px 0;
-    }
-
-    .section-head {
-      margin-bottom: 28px;
-    }
-
-    .section-head.center {
-      text-align: center;
-    }
-
-    .eyebrow-label {
-      font-size: 0.74rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: var(--crimson);
-      margin-bottom: 6px;
-    }
-
-    .section-heading {
-      font-size: clamp(1.65rem, 3.2vw, 2.45rem);
-      text-transform: uppercase;
-      color: var(--ink-primary);
-    }
-
-    .section-sub {
-      font-size: 0.96rem;
-      color: var(--ink-secondary);
-      max-width: 680px;
-      margin-top: 8px;
-    }
-
-    .section-head.center .section-sub {
-      margin-left: auto;
-      margin-right: auto;
-    }
-
-    .pillars-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 18px;
-    }
-
-    .pillar-card {
-      background-color: var(--bg-white);
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius-md);
-      padding: 24px;
-      box-shadow: var(--shadow-card);
-    }
-
-    .pillar-badge-num {
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
-      background-color: var(--ink-primary);
-      color: var(--amber);
-      font-family: var(--font-display);
-      font-size: 0.85rem;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 14px;
-    }
-
-    .pillar-card h3 {
-      font-size: 1.02rem;
-      text-transform: uppercase;
-      margin-bottom: 8px;
-    }
-
-    .pillar-card p {
-      font-size: 0.88rem;
-      color: var(--ink-secondary);
-    }
-
-    .filter-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 24px;
-    }
-
-    .filter-tab {
-      padding: 9px 16px;
-      border-radius: 999px;
-      background-color: var(--bg-white);
-      border: 1px solid var(--border-light);
-      color: var(--ink-primary);
-      font-size: 0.78rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      cursor: pointer;
-      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
-    }
-
-    .filter-tab.is-active {
-      background-color: var(--ink-primary);
-      border-color: var(--ink-primary);
-      color: #ffffff;
-    }
-
-    .solutions-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
-      gap: 20px;
-    }
-
-    .solution-card {
-      background-color: var(--bg-white);
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius-md);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      box-shadow: var(--shadow-card);
-    }
-
-    .solution-media {
-      position: relative;
-      height: 175px;
-      background-color: var(--bg-stone);
-      overflow: hidden;
-    }
-
-    .solution-media img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .solution-tag {
-      position: absolute;
-      top: 10px;
-      left: 10px;
-      background-color: var(--ink-primary);
-      color: var(--amber);
-      font-size: 0.68rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      padding: 4px 9px;
-      border-radius: 6px;
-    }
-
-    .solution-body {
-      padding: 20px;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .solution-body h3 {
-      font-size: 1.04rem;
-      text-transform: uppercase;
-      margin-bottom: 8px;
-    }
-
-    .solution-body p {
-      font-size: 0.88rem;
-      color: var(--ink-secondary);
-      margin-bottom: 12px;
-    }
-
-    .solution-case-note {
-      background-color: var(--bg-canvas);
-      border-left: 3px solid var(--amber-dark);
-      padding: 10px 12px;
-      border-radius: 6px;
-      font-size: 0.82rem;
-      color: var(--ink-primary);
-      margin-bottom: 16px;
-    }
-
-    .card-btn-row {
-      margin-top: auto;
-      display: flex;
-      gap: 8px;
-    }
-
-    .btn-add-boutique {
-      flex: 1;
-      padding: 10px 12px;
-      border-radius: var(--radius-sm);
-      background-color: var(--ink-primary);
-      color: #ffffff;
-      border: 1px solid var(--ink-primary);
-      font-size: 0.74rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      cursor: pointer;
-      transition: background-color 0.15s ease;
-    }
-
-    .btn-add-boutique:hover {
-      background-color: var(--crimson);
-      border-color: var(--crimson);
-    }
-
-    .btn-fav-toggle {
-      width: 40px;
-      border-radius: var(--radius-sm);
-      background-color: var(--bg-canvas);
-      border: 1px solid var(--border-light);
-      color: var(--ink-primary);
-      font-size: 0.95rem;
-      cursor: pointer;
-    }
-
-    .btn-fav-toggle.is-fav {
-      color: var(--crimson);
-      border-color: var(--crimson);
-    }
-
-    /* ==========================================================================
-       6. LIVE PURE-JS QR CODE GENERATOR STUDIO
-       ========================================================================== */
-    .qr-panel {
-      background-color: var(--bg-white);
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius-md);
-      padding: 26px;
-      box-shadow: var(--shadow-card);
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 24px;
-    }
-
-    @media (min-width: 820px) {
-      .qr-panel {
-        grid-template-columns: 1.2fr 0.8fr;
-        align-items: center;
-      }
-    }
-
-    .field-group {
-      margin-bottom: 14px;
-    }
-
-    .field-group label {
-      display: block;
-      font-size: 0.78rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--ink-primary);
-      margin-bottom: 6px;
-    }
-
-    .field-group input,
-    .field-group select,
-    .field-group textarea {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: var(--radius-sm);
-      border: 1px solid #d4cfc4;
-      background-color: var(--bg-canvas);
-      color: var(--ink-primary);
-      font-size: 0.9rem;
-    }
-
-    .qr-output-box {
-      background-color: var(--bg-stone);
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius-md);
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      gap: 10px;
-    }
-
-    #qrStudioCanvas {
-      background-color: var(--bg-white);
-      border-radius: 10px;
-      border: 1px solid var(--border-light);
-      padding: 8px;
-    }
-
-    /* ==========================================================================
-       7. CLIENT TESTIMONIALS ACROSS MOROCCO
-       ========================================================================== */
-    .testimonials-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-      gap: 18px;
-    }
-
-    .testimonial-card {
-      background-color: var(--bg-white);
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius-md);
-      padding: 24px;
-      box-shadow: var(--shadow-card);
-    }
-
-    .stars-amber {
-      color: var(--amber-dark);
-      font-size: 0.88rem;
-      letter-spacing: 2px;
-      margin-bottom: 10px;
-    }
-
-    .quote-text {
-      font-size: 0.9rem;
-      color: var(--ink-secondary);
-      font-style: italic;
-      margin-bottom: 14px;
-    }
-
-    .client-author {
-      font-size: 0.84rem;
-      font-weight: 800;
-      color: var(--ink-primary);
-    }
-
-    .client-city {
-      font-size: 0.76rem;
-      color: var(--ink-muted);
-    }
-
-    /* ==========================================================================
-       8. NEWSLETTER SIGNUP & FOOTER
-       ========================================================================== */
-    .newsletter-strip {
-      background-color: var(--bg-stone);
-      border-top: 1px solid var(--border-light);
-      padding: 36px 0;
-    }
-
-    .newsletter-box {
-      background-color: var(--bg-white);
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius-md);
-      padding: 26px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 18px;
-    }
-
-    .site-footer {
-      background-color: var(--bg-dark);
-      color: #b4b4be;
-      padding: 56px 0 26px;
-      font-size: 0.85rem;
-    }
-
-    .footer-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 28px;
-      padding-bottom: 34px;
-      border-bottom: 1px solid var(--border-dark);
-    }
-
-    @media (min-width: 860px) {
-      .footer-grid {
-        grid-template-columns: 1.4fr 1fr 1fr 1fr;
-      }
-    }
-
-    .footer-col h4 {
-      color: #ffffff;
-      font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      margin-bottom: 12px;
-    }
-
-    .footer-col ul {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .footer-col a:hover {
-      color: var(--amber);
-    }
-
-    .footer-bottom {
-      padding-top: 20px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 12px;
-      font-size: 0.76rem;
-      color: #848490;
-    }
-
-    /* ==========================================================================
-       FLOATING WHATSAPP BUTTON (BOTTOM-RIGHT, PREFILLED INQUIRY)
-       ========================================================================== */
-    .wa-float {
-      position: fixed;
-      bottom: 22px;
-      right: 22px;
-      z-index: 85;
-      width: 56px;
-      height: 56px;
-      border-radius: 50%;
-      background-color: #16a34a;
-      border: 2px solid #ffffff;
-      color: #ffffff;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 12px 24px rgba(17, 17, 19, 0.35);
-      transition: transform 0.18s ease, background-color 0.18s ease;
-    }
-
-    html[dir="rtl"] .wa-float {
-      right: auto;
-      left: 22px;
-    }
-
-    .wa-float:hover {
-      background-color: #15803d;
-      transform: scale(1.06);
-    }
-
-    /* ==========================================================================
-       BOUTIQUE / QUOTE DRAWER & MASKED SUPER ADMIN MODAL
-       ========================================================================== */
-    .drawer-overlay {
-      position: fixed;
-      inset: 0;
-      background-color: rgba(17, 17, 19, 0.65);
-      backdrop-filter: blur(3px);
-      z-index: 95;
-      display: none;
-      justify-content: flex-end;
-    }
-
-    .drawer-overlay.is-open {
-      display: flex;
-    }
-
-    .drawer-card {
-      width: 100%;
-      max-width: 440px;
-      height: 100%;
-      background-color: var(--bg-white);
-      color: var(--ink-primary);
-      padding: 24px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      box-shadow: -12px 0 34px rgba(0, 0, 0, 0.24);
-    }
-
-    .drawer-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-bottom: 14px;
-      margin-bottom: 16px;
-      border-bottom: 1px solid var(--border-light);
-    }
-
-    .basket-row {
-      background-color: var(--bg-canvas);
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius-sm);
-      padding: 11px 12px;
-      margin-bottom: 9px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      font-size: 0.85rem;
-      font-weight: 700;
-    }
-
-    .modal-overlay {
-      position: fixed;
-      inset: 0;
-      background-color: rgba(17, 17, 19, 0.78);
-      backdrop-filter: blur(5px);
-      z-index: 100;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 18px;
-    }
-
-    .modal-overlay.is-open {
-      display: flex;
-    }
-
-    .modal-box {
-      width: 100%;
-      max-width: 520px;
-      background-color: var(--bg-white);
-      color: var(--ink-primary);
-      border-radius: var(--radius-lg);
-      padding: 24px;
-      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.35);
-    }
-  </style>
-</head>
-<body>
-
-  <!-- 1. Top Utility Bar -->
-  <div class="utility-bar">
-    <div class="container utility-inner">
-      <div class="utility-left">
-        <span class="amber-dot"></span>
-        <span data-i18n="topBrand">GENOLEAD — L'ADN de votre acquisition</span>
-        <span>•</span>
-        <span data-i18n="topLocation">Maârif, Casablanca, Maroc • +212 6 90 65 91 17</span>
-      </div>
-
-      <div class="utility-right">
-        <div class="lang-group" role="group" aria-label="Sélecteur de langue">
-          <button type="button" class="lang-btn is-active" data-lang="fr">FR</button>
-          <button type="button" class="lang-btn" data-lang="en">EN</button>
-          <button type="button" class="lang-btn" data-lang="ar">AR</button>
-        </div>
-        <button type="button" class="discreet-admin-btn" id="topAdminTrigger" aria-label="Accès Admin">Admin</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- 2. Clean White Header -->
-  <header class="main-header">
-    <div class="container header-inner">
-      <a href="#accueil" class="brand-lockup">
-        <!-- Medium-weight 2D G + DNA emblem (#E51B23 crimson & #171717 charcoal) -->
-        <div class="g-dna-badge" title="GENOLEAD — Emblème 2D G & ADN">
-          <img
-            src="logo-genolead.jpg"
-            alt="Logo GENOLEAD"
-            class="logo-fallback-img"
-            onload="this.style.opacity='1'; const s=this.parentElement.querySelector('svg'); if(s) s.style.opacity='0';"
-            onerror="this.style.display='none';"
-          />
-          <svg width="38" height="38" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-            <path
-              d="M46 16.5C41.7 12.1 35.8 9.5 29.2 9.5C16.9 9.5 7.5 19.1 7.5 32C7.5 44.9 16.9 54.5 29.2 54.5C40.4 54.5 49.4 47 51.2 36.2"
-              stroke="#E51B23"
-              stroke-width="6.5"
-              stroke-linecap="round"
-            />
-            <path
-              d="M27 23C33.5 23 36.5 41 44.5 41C49 41 52.5 38.5 55.5 35.5"
-              stroke="#E51B23"
-              stroke-width="5"
-              stroke-linecap="round"
-            />
-            <path
-              d="M27 41C33.5 41 36.5 23 44.5 23C49 23 52.5 25.5 55.5 28.5"
-              stroke="#171717"
-              stroke-width="5"
-              stroke-linecap="round"
-            />
-            <line x1="31" y1="26.5" x2="31" y2="37.5" stroke="#171717" stroke-width="3.2" stroke-linecap="round"/>
-            <line x1="36" y1="28" x2="36" y2="36" stroke="#171717" stroke-width="3.2" stroke-linecap="round"/>
-            <line x1="41" y1="28" x2="41" y2="36" stroke="#171717" stroke-width="3.2" stroke-linecap="round"/>
-            <line x1="46" y1="26.5" x2="46" y2="37.5" stroke="#171717" stroke-width="3.2" stroke-linecap="round"/>
-          </svg>
-        </div>
-        <div class="brand-names">
-          <span class="brand-wordmark">GENO<span class="accent-red">LEAD</span></span>
-          <span class="brand-tagline" data-i18n="brandTag">MAÂRIF, CASABLANCA • MAROC</span>
-        </div>
-      </a>
-
-      <nav class="nav-links" aria-label="Navigation principale">
-        <a href="#accueil" data-i18n="navHome">ACCUEIL</a>
-        <a href="#piliers" data-i18n="navPillars">MÉTHODE</a>
-        <a href="#solutions" data-i18n="navSolutions">SOLUTIONS</a>
-        <a href="#qr-studio" data-i18n="navQr">STUDIO QR</a>
-        <a href="#avis" data-i18n="navReviews">AVIS</a>
-      </nav>
-
-      <div class="header-actions">
-        <button type="button" class="icon-pill-btn" id="openFavoritesBtn" aria-label="Favoris">
-          <span>♥</span>
-          <span class="count-chip" id="favCountChip">0</span>
-        </button>
-
-        <button type="button" class="icon-pill-btn" id="openBoutiqueBtn" aria-label="Boutique">
-          <span data-i18n="boutiqueBtn">BOUTIQUE</span>
-          <span class="count-chip" id="boutiqueCountChip">0</span>
-        </button>
-
-        <button type="button" class="devis-cta-btn" id="openDevisBtn" data-i18n="devisBtn">DEVIS</button>
-      </div>
-    </div>
-  </header>
-
-  <main>
-    <!-- 3. Editorial Hero Section -->
-    <section id="accueil" class="hero-wrap">
-      <div class="container">
-        <div class="hero-card">
-          <div class="hero-content">
-            <div class="hero-kicker-pill">
-              <span class="amber-dot"></span>
-              <span data-i18n="heroKicker">AGENCE DIGITALE • MAÂRIF, CASABLANCA</span>
-            </div>
-
-            <h1 class="hero-h1">
-              <span data-i18n="heroLine1">VOTRE CROISSANCE</span><br />
-              <span class="line-crimson" data-i18n="heroLine2">DIGITALE AU</span>
-              <span class="line-amber" data-i18n="heroLine3">MAROC.</span>
-            </h1>
-
-            <p class="hero-desc" data-i18n="heroDesc">
-              Nous concevons des sites web et plateformes de réservation ou commande, des codes QR pour menus, tables et files d'attente, ainsi que des campagnes marketing et social media orientées ventes.
-            </p>
-
-            <div class="hero-cta-row">
-              <a href="#solutions" class="btn-crimson" data-i18n="heroCtaPrimary">EXPLORER LES SOLUTIONS</a>
-              <button type="button" class="btn-amber-outline" id="heroDevisBtn" data-i18n="heroCtaSecondary">PRÉPARER UN DEVIS</button>
-            </div>
-
-            <div class="hero-stats">
-              <div>
-                <div class="stat-num">WEB &amp; APP</div>
-                <div class="stat-caption" data-i18n="stat1">Sites, menus &amp; tunnels de vente</div>
-              </div>
-              <div>
-                <div class="stat-num">QR LIVE</div>
-                <div class="stat-caption" data-i18n="stat2">Tables, billard &amp; files d'attente</div>
-              </div>
-              <div>
-                <div class="stat-num">ADS &amp; SOCIAL</div>
-                <div class="stat-caption" data-i18n="stat3">Meta, TikTok, Google &amp; LinkedIn</div>
-              </div>
-            </div>
-          </div>
-
-          <div class="hero-visual-pane">
-            <img
-              src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1200&q=80"
-              alt="Équipe digitale GENOLEAD à Casablanca"
-              onerror="this.src='https://placehold.co/900x700/111113/F59E0B?text=GENOLEAD+CASABLANCA'"
-            />
-            <div class="hero-visual-overlay">
-              <div class="hero-emblem-lockup">
-                <div class="g-dna-badge is-dark" style="width:42px; height:42px; flex-shrink:0;">
-                  <img
-                    src="logo-genolead.jpg"
-                    alt="Logo GENOLEAD"
-                    class="logo-fallback-img"
-                    onload="this.style.opacity='1'; const s=this.parentElement.querySelector('svg'); if(s) s.style.opacity='0';"
-                    onerror="this.style.display='none';"
-                  />
-                  <svg width="34" height="34" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-                    <path
-                      d="M46 16.5C41.7 12.1 35.8 9.5 29.2 9.5C16.9 9.5 7.5 19.1 7.5 32C7.5 44.9 16.9 54.5 29.2 54.5C40.4 54.5 49.4 47 51.2 36.2"
-                      stroke="#E51B23"
-                      stroke-width="6.5"
-                      stroke-linecap="round"
-                    />
-                    <path
-                      d="M27 23C33.5 23 36.5 41 44.5 41C49 41 52.5 38.5 55.5 35.5"
-                      stroke="#E51B23"
-                      stroke-width="5"
-                      stroke-linecap="round"
-                    />
-                    <path
-                      d="M27 41C33.5 41 36.5 23 44.5 23C49 23 52.5 25.5 55.5 28.5"
-                      stroke="#FFFFFF"
-                      stroke-width="5"
-                      stroke-linecap="round"
-                    />
-                    <line x1="31" y1="26.5" x2="31" y2="37.5" stroke="#F59E0B" stroke-width="3.2" stroke-linecap="round"/>
-                    <line x1="36" y1="28" x2="36" y2="36" stroke="#F59E0B" stroke-width="3.2" stroke-linecap="round"/>
-                    <line x1="41" y1="28" x2="41" y2="36" stroke="#F59E0B" stroke-width="3.2" stroke-linecap="round"/>
-                    <line x1="46" y1="26.5" x2="46" y2="37.5" stroke="#F59E0B" stroke-width="3.2" stroke-linecap="round"/>
-                  </svg>
-                </div>
-                <div>
-                  <div style="font-family:var(--font-display); font-size:0.85rem; color:var(--amber); text-transform:uppercase;">MAÂRIF • CASABLANCA</div>
-                  <div style="font-size:0.82rem; color:#e5e5ea;">Acquisition locale, WhatsApp Business &amp; parcours mobile</div>
-                </div>
-              </div>
-              <span style="background:var(--crimson); color:#ffffff; font-size:0.7rem; font-weight:800; padding:5px 10px; border-radius:6px;">MAROC</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4. Four Engineering Pillars on #F6F4EF -->
-    <section id="piliers" class="section-block">
-      <div class="container">
-        <div class="section-head">
-          <div class="eyebrow-label" data-i18n="pilKicker">MÉTHODE GENOLEAD</div>
-          <h2 class="section-heading" data-i18n="pilTitle">POURQUOI CHOISIR GENOLEAD</h2>
-          <p class="section-sub" data-i18n="pilSub">
-            Chaque action digitale est reliée à une conversion mesurable : visite site, scan QR, réservation ou demande WhatsApp structurée.
-          </p>
-        </div>
-
-        <div class="pillars-grid">
-          <article class="pillar-card">
-            <div class="pillar-badge-num" aria-hidden="true">01</div>
-            <h3 data-i18n="p1Title">SITES &amp; PLATEFORMES</h3>
-            <p data-i18n="p1Desc">Sites vitrines rapides, catalogues e-commerce, prise de rendez-vous et commande en ligne adaptés au mobile.</p>
-          </article>
-
-          <article class="pillar-card">
-            <div class="pillar-badge-num" aria-hidden="true">02</div>
-            <h3 data-i18n="p2Title">QR CODE, TABLES &amp; FILES</h3>
-            <p data-i18n="p2Desc">Menus digitaux, gestion de tables ou billard, et tickets d'attente accessibles par simple scan sans téléchargement.</p>
-          </article>
-
-          <article class="pillar-card">
-            <div class="pillar-badge-num" aria-hidden="true">03</div>
-            <h3 data-i18n="p3Title">SOCIAL MEDIA &amp; ADS</h3>
-            <p data-i18n="p3Desc">Accompagnement éditorial des pages et campagnes Meta, TikTok, Google et LinkedIn ciblant les villes et quartiers clés.</p>
-          </article>
-
-          <article class="pillar-card">
-            <div class="pillar-badge-num" aria-hidden="true">04</div>
-            <h3 data-i18n="p4Title">HANDOFF WHATSAPP PRO</h3>
-            <p data-i18n="p4Desc">Qualification via votre Boutique / Devis avant transmission claire vers WhatsApp pour un suivi commercial fluide.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- 5. Filterable Solutions & Concrete Moroccan Case Examples -->
-    <section id="solutions" class="section-block" style="padding-top: 12px;">
-      <div class="container">
-        <div class="section-head">
-          <div class="eyebrow-label" data-i18n="solKicker">SOLUTIONS &amp; CAS CONCRETS</div>
-          <h2 class="section-heading" data-i18n="solTitle">PACKS &amp; EXEMPLES SUR LE TERRAIN</h2>
-          <p class="section-sub" data-i18n="solSub">
-            Filtrez par catégorie, ajoutez à votre Boutique ou Devis, puis finalisez votre demande via le tiroir ou WhatsApp.
-          </p>
-        </div>
-
-        <div class="filter-bar" role="tablist" aria-label="Filtrer les solutions">
-          <button type="button" class="filter-tab is-active" data-filter="all">Tout voir</button>
-          <button type="button" class="filter-tab" data-filter="web">Sites &amp; Plateformes</button>
-          <button type="button" class="filter-tab" data-filter="qr">QR Code &amp; Tables/Files</button>
-          <button type="button" class="filter-tab" data-filter="ads">Social Media &amp; Ads</button>
-        </div>
-
-        <div class="solutions-grid" id="solutionsGrid">
-          <!-- Web 1 -->
-          <article class="solution-card" data-category="web">
-            <div class="solution-media">
-              <img
-                src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=80"
-                alt="Création de site vitrine et plateforme de réservation"
-                onerror="this.src='https://placehold.co/800x450/EDE9E0/111113?text=SITE+WEB+%26+PLATEFORME'"
-              />
-              <span class="solution-tag">WEB &amp; PLATEFORME</span>
-            </div>
-            <div class="solution-body">
-              <h3>SITE VITRINE &amp; RÉSERVATION</h3>
-              <p>Site moderne, rapide et orienté conversion avec formulaire de réservation ou commande en ligne.</p>
-              <div class="solution-case-note">
-                <strong>Exemple Maroc :</strong> Cabinet dentaire ou studio sportif à Casablanca centralisant ses demandes de créneaux en ligne.
-              </div>
-              <div class="card-btn-row">
-                <button type="button" class="btn-add-boutique" data-add-service="Site Vitrine & Réservation">AJOUTER À LA BOUTIQUE</button>
-                <button type="button" class="btn-fav-toggle" data-fav-id="sol-web-1" aria-label="Favori">♥</button>
-              </div>
-            </div>
-          </article>
-
-          <!-- QR 1 -->
-          <article class="solution-card" data-category="qr">
-            <div class="solution-media">
-              <img
-                src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=900&q=80"
-                alt="Menu QR Code et gestion de tables ou salles de billard"
-                onerror="this.src='https://placehold.co/800x450/EDE9E0/111113?text=QR+CODE+%26+TABLES'"
-              />
-              <span class="solution-tag">QR CODE • TABLES &amp; BILLARD</span>
-            </div>
-            <div class="solution-body">
-              <h3>MENU QR, TABLES &amp; BILLARD</h3>
-              <p>QR codes par table ou poste permettant de consulter la carte, appeler le service ou suivre l'occupation.</p>
-              <div class="solution-case-note">
-                <strong>Exemple Maroc :</strong> Salle de billard ou café-restaurant réduisant l'attente au comptoir pendant les heures de pointe.
-              </div>
-              <div class="card-btn-row">
-                <button type="button" class="btn-add-boutique" data-add-service="Menu QR, Tables & Billard">AJOUTER À LA BOUTIQUE</button>
-                <button type="button" class="btn-fav-toggle" data-fav-id="sol-qr-1" aria-label="Favori">♥</button>
-              </div>
-            </div>
-          </article>
-
-          <!-- QR 2 -->
-          <article class="solution-card" data-category="qr">
-            <div class="solution-media">
-              <img
-                src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=900&q=80"
-                alt="File d'attente numérique par code QR"
-                onerror="this.src='https://placehold.co/800x450/EDE9E0/111113?text=FILE+D%27ATTENTE+QR'"
-              />
-              <span class="solution-tag">QR CODE • FILE D'ATTENTE</span>
-            </div>
-            <div class="solution-body">
-              <h3>FILE D'ATTENTE &amp; ACCUEIL QR</h3>
-              <p>Ticket numérique instantané au scan du QR code à l'entrée pour fluidifier l'accueil des visiteurs et patients.</p>
-              <div class="solution-case-note">
-                <strong>Exemple Maroc :</strong> Clinique ou centre de services à Rabat gérant son flux d'attente sans cohue dans le hall.
-              </div>
-              <div class="card-btn-row">
-                <button type="button" class="btn-add-boutique" data-add-service="File d'Attente & Accueil QR">AJOUTER À LA BOUTIQUE</button>
-                <button type="button" class="btn-fav-toggle" data-fav-id="sol-qr-2" aria-label="Favori">♥</button>
-              </div>
-            </div>
-          </article>
-
-          <!-- Ads 1 -->
-          <article class="solution-card" data-category="ads">
-            <div class="solution-media">
-              <img
-                src="https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=900&q=80"
-                alt="Accompagnement pages sociales et campagnes publicitaires"
-                onerror="this.src='https://placehold.co/800x450/EDE9E0/111113?text=SOCIAL+MEDIA+%26+ADS'"
-              />
-              <span class="solution-tag">SOCIAL MEDIA &amp; ADS</span>
-            </div>
-            <div class="solution-body">
-              <h3>PAGES SOCIALES &amp; CAMPAGNES ADS</h3>
-              <p>Calendrier éditorial, créatifs visuels et campagnes Meta, TikTok, Google et LinkedIn ciblant des acheteurs actifs.</p>
-              <div class="solution-case-note">
-                <strong>Exemple Maroc :</strong> Enseigne ou marque B2B générant des demandes qualifiées vers son site ou WhatsApp Business.
-              </div>
-              <div class="card-btn-row">
-                <button type="button" class="btn-add-boutique" data-add-service="Pages Sociales & Campagnes Ads">AJOUTER À LA BOUTIQUE</button>
-                <button type="button" class="btn-fav-toggle" data-fav-id="sol-ads-1" aria-label="Favori">♥</button>
-              </div>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- 6. Live Pure-JS QR Code Generator Studio -->
-    <section id="qr-studio" class="section-block" style="padding-top: 12px;">
-      <div class="container">
-        <div class="section-head">
-          <div class="eyebrow-label" data-i18n="qrKicker">OUTIL INTERACTIF</div>
-          <h2 class="section-heading" data-i18n="qrTitle">STUDIO DE GÉNÉRATION QR CODE</h2>
-          <p class="section-sub" data-i18n="qrSub">
-            Générez un QR code instantanément dans le navigateur et téléchargez-le en PNG.
-          </p>
-        </div>
-
-        <div class="qr-panel">
-          <div>
-            <div class="field-group">
-              <label for="qrTemplateSelect">Modèle suggéré</label>
-              <select id="qrTemplateSelect">
-                <option value="https://genolead.org">Site GENOLEAD — https://genolead.org</option>
-                <option value="https://genolead.org/#solutions">Solutions &amp; Cas Maroc — https://genolead.org/#solutions</option>
-                <option value="https://wa.me/212690659117?text=Bonjour%20GENOLEAD%2C%20je%20souhaite%20un%20devis.">WhatsApp GENOLEAD (+212 6 90 65 91 17)</option>
-              </select>
-            </div>
-
-            <div class="field-group">
-              <label for="qrTextInput">Lien ou texte à encoder</label>
-              <input type="text" id="qrTextInput" value="https://genolead.org" />
-            </div>
-
-            <div style="display:flex; flex-wrap:wrap; gap:10px;">
-              <button type="button" class="btn-crimson" id="generateQrBtn">GÉNÉRER QR CODE</button>
-              <button type="button" class="icon-pill-btn" style="height:42px; padding:0 16px;" id="downloadQrPngBtn">TÉLÉCHARGER PNG</button>
-            </div>
-          </div>
-
-          <div class="qr-output-box">
-            <canvas id="qrStudioCanvas" width="196" height="196" aria-label="QR Code généré"></canvas>
-            <div id="qrValuePreview" style="font-size:0.78rem; color:var(--ink-secondary); word-break:break-all;">https://genolead.org</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 7. Client Testimonials Across Morocco -->
-    <section id="avis" class="section-block" style="padding-top: 12px;">
-      <div class="container">
-        <div class="section-head center">
-          <div class="eyebrow-label" data-i18n="revKicker">RETOURS CLIENTS</div>
-          <h2 class="section-heading" data-i18n="revTitle">ILS DÉVELOPPENT LEUR ACTIVITÉ AVEC GENOLEAD</h2>
-        </div>
-
-        <div class="testimonials-grid">
-          <article class="testimonial-card">
-            <div class="stars-amber">★★★★★</div>
-            <p class="quote-text">"Nos codes QR de tables et le parcours de réservation en ligne ont simplifié le service dès la première semaine."</p>
-            <div class="client-author">Youssef Benali</div>
-            <div class="client-city">Restauration &amp; Loisirs — Casablanca</div>
-          </article>
-
-          <article class="testimonial-card">
-            <div class="stars-amber">★★★★★</div>
-            <p class="quote-text">"L'accompagnement de nos pages et les campagnes ciblées nous apportent des demandes claires chaque semaine."</p>
-            <div class="client-author">Salma El Fassi</div>
-            <div class="client-city">Centre de Soins &amp; Bien-être — Rabat</div>
-          </article>
-
-          <article class="testimonial-card">
-            <div class="stars-amber">★★★★★</div>
-            <p class="quote-text">"Équipe réactive, site rapide et demande de devis bien structurée avant l'échange sur WhatsApp."</p>
-            <div class="client-author">Karim Alaoui</div>
-            <div class="client-city">Commerce &amp; Services — Marrakech</div>
-          </article>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- 8. Newsletter Strip & Footer -->
-  <div class="newsletter-strip">
-    <div class="container">
-      <form class="newsletter-box" id="newsletterForm">
-        <div>
-          <h3 style="font-size:1.05rem; text-transform:uppercase; margin-bottom:4px;">NOTES D'ACQUISITION GENOLEAD</h3>
-          <p style="font-size:0.86rem; color:var(--ink-secondary);">Recevez nos conseils pratiques sur les sites web, codes QR et campagnes locales.</p>
-        </div>
-        <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
-          <input
-            type="email"
-            id="newsletterEmail"
-            required
-            placeholder="votre@email.ma"
-            style="padding:11px 14px; border-radius:8px; border:1px solid #d4cfc4; background:#f6f4ef; min-width:220px; font-size:0.88rem;"
-          />
-          <button type="submit" class="btn-crimson">S'INSCRIRE</button>
-        </div>
-        <div id="newsletterFeedback" style="width:100%; font-size:0.8rem; font-weight:700; color:var(--crimson);"></div>
-      </form>
-    </div>
-  </div>
-
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div>
-          <!-- 5 discreet clicks on this mark also open Super Admin -->
-          <div id="footerSecretMark" style="display:inline-flex; align-items:center; gap:10px; margin-bottom:12px; cursor:pointer;">
-            <div class="g-dna-badge is-dark" style="width:40px; height:40px;">
-              <img
-                src="logo-genolead.jpg"
-                alt="Logo GENOLEAD"
-                class="logo-fallback-img"
-                onload="this.style.opacity='1'; const s=this.parentElement.querySelector('svg'); if(s) s.style.opacity='0';"
-                onerror="this.style.display='none';"
-              />
-              <svg width="32" height="32" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-                <path
-                  d="M46 16.5C41.7 12.1 35.8 9.5 29.2 9.5C16.9 9.5 7.5 19.1 7.5 32C7.5 44.9 16.9 54.5 29.2 54.5C40.4 54.5 49.4 47 51.2 36.2"
-                  stroke="#E51B23"
-                  stroke-width="6.5"
-                  stroke-linecap="round"
-                />
-                <path
-                  d="M27 23C33.5 23 36.5 41 44.5 41C49 41 52.5 38.5 55.5 35.5"
-                  stroke="#E51B23"
-                  stroke-width="5"
-                  stroke-linecap="round"
-                />
-                <path
-                  d="M27 41C33.5 41 36.5 23 44.5 23C49 23 52.5 25.5 55.5 28.5"
-                  stroke="#FFFFFF"
-                  stroke-width="5"
-                  stroke-linecap="round"
-                />
-                <line x1="31" y1="26.5" x2="31" y2="37.5" stroke="#F59E0B" stroke-width="3.2" stroke-linecap="round"/>
-                <line x1="36" y1="28" x2="36" y2="36" stroke="#F59E0B" stroke-width="3.2" stroke-linecap="round"/>
-                <line x1="41" y1="28" x2="41" y2="36" stroke="#F59E0B" stroke-width="3.2" stroke-linecap="round"/>
-                <line x1="46" y1="26.5" x2="46" y2="37.5" stroke="#F59E0B" stroke-width="3.2" stroke-linecap="round"/>
-              </svg>
-            </div>
-            <span style="font-family:var(--font-display); font-size:1.1rem; color:#ffffff; text-transform:uppercase;">
-              GENO<span style="color:var(--amber);">LEAD</span>
-            </span>
-          </div>
-          <p style="max-width:320px;">
-            GENOLEAD — L'ADN de votre acquisition. Sites web &amp; plateformes, QR code &amp; gestion de flux, social media &amp; campagnes au Maroc.
-          </p>
-        </div>
-
-        <div class="footer-col">
-          <h4>NAVIGATION</h4>
-          <ul>
-            <li><a href="#accueil">Accueil</a></li>
-            <li><a href="#piliers">Méthode</a></li>
-            <li><a href="#solutions">Solutions</a></li>
-            <li><a href="#qr-studio">Studio QR</a></li>
-          </ul>
-        </div>
-
-        <div class="footer-col">
-          <h4>BOUTIQUE &amp; DEVIS</h4>
-          <ul>
-            <li><a href="#" id="footerBoutiqueLink">Ouvrir la Boutique</a></li>
-            <li><a href="#" id="footerDevisLink">Demander un Devis</a></li>
-            <li><a href="https://wa.me/212690659117?text=Bonjour%20GENOLEAD%2C%20je%20souhaite%20obtenir%20un%20devis%20pour%20mon%20projet%20digital." target="_blank" rel="noopener">WhatsApp : +212 6 90 65 91 17</a></li>
-          </ul>
-        </div>
-
-        <div class="footer-col">
-          <h4>BUREAU</h4>
-          <ul>
-            <li>Maârif, Casablanca</li>
-            <li>Royaume du Maroc</li>
-            <li>genolead.org</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="footer-bottom">
-        <span>© 2026 GENOLEAD. Tous droits réservés.</span>
-        <span>genolead.org</span>
-      </div>
-    </div>
-  </footer>
-
-  <!-- Floating Green WhatsApp Button (Bottom-Right with prefilled inquiry) -->
-  <a
-    id="floatingWhatsappLink"
-    class="wa-float"
-    href="https://wa.me/212690659117?text=Bonjour%20GENOLEAD%20(Ma%C3%A2rif%2C%20Casablanca)%2C%20je%20souhaite%20discuter%20d%27un%20projet%20(Site%20Web%2C%20QR%20Code%20ou%20Marketing%20Digital)."
-    target="_blank"
-    rel="noopener"
-    aria-label="Contacter GENOLEAD sur WhatsApp"
-  >
-    <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-      <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.02-2.42.27-.29.59-.36.79-.36.2 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.15.07.15.12.32.02.51-.1.19-.15.31-.29.48-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.29.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.36 1.46.29.15.46.12.63-.07.17-.19.73-.85.93-1.14.2-.29.39-.24.66-.15.27.1 1.71.81 2 .95.29.15.49.22.56.34.07.12.07.7-.17 1.38z"/>
-    </svg>
-  </a>
-
-  <!-- Boutique & Quote Drawer (Indirect WhatsApp Handoff) -->
-  <div id="boutiqueDrawer" class="drawer-overlay" aria-hidden="true">
-    <div class="drawer-card" role="dialog" aria-labelledby="drawerHeading">
-      <div class="drawer-header">
-        <h3 id="drawerHeading" style="font-size:1.05rem; text-transform:uppercase;">BOUTIQUE &amp; DEVIS</h3>
-        <button type="button" class="icon-pill-btn" id="closeDrawerBtn">Fermer</button>
-      </div>
-
-      <p style="font-size:0.84rem; color:var(--ink-secondary); margin-bottom:14px;">
-        Préparez votre sélection ou demande de devis ici, puis transmettez le récapitulatif vers WhatsApp de manière structurée.
-      </p>
-
-      <div id="basketItemsContainer" style="margin-bottom:16px;"></div>
-
-      <form id="devisRequestForm" style="display:flex; flex-direction:column; gap:11px;">
-        <div class="field-group" style="margin-bottom:0;">
-          <label for="clientNameField">Nom / Entreprise</label>
-          <input type="text" id="clientNameField" placeholder="Ex: Atelier Atlas" required />
-        </div>
-
-        <div class="field-group" style="margin-bottom:0;">
-          <label for="clientPhoneField">Téléphone ou Email</label>
-          <input type="text" id="clientPhoneField" placeholder="+212 6..." required />
-        </div>
-
-        <div class="field-group" style="margin-bottom:0;">
-          <label for="clientBriefField">Précisions (Site, QR Code, Pages, Campagnes)</label>
-          <textarea id="clientBriefField" rows="2" placeholder="Décrivez votre besoin ou ville au Maroc..."></textarea>
-        </div>
-
-        <button type="submit" class="btn-crimson">ENREGISTRER LA DEMANDE DE DEVIS</button>
-        <button type="button" class="icon-pill-btn" style="height:42px; justify-content:center;" id="handoffWhatsappBtn">TRANSMETTRE LE RÉCAPITULATIF SUR WHATSAPP</button>
-      </form>
-
-      <div id="drawerFeedbackMsg" style="margin-top:12px; font-size:0.82rem; font-weight:700; color:var(--crimson);"></div>
-    </div>
-  </div>
-
-  <!-- Masked Super Admin Modal -->
-  <div id="superAdminModal" class="modal-overlay" aria-hidden="true">
-    <div class="modal-box" role="dialog" aria-label="GENOLEAD Super Admin">
-      <div class="drawer-header">
-        <h3 style="font-size:1.05rem; text-transform:uppercase;">GENOLEAD · Super Admin</h3>
-        <button type="button" class="icon-pill-btn" id="closeAdminModalBtn">Fermer</button>
-      </div>
-
-      <form id="adminLoginForm">
-        <div class="field-group">
-          <label for="edgeFunctionUrlInput">Supabase Edge Function URL</label>
-          <input type="url" id="edgeFunctionUrlInput" placeholder="https://<project>.supabase.co/functions/v1/admin-api" />
-        </div>
-        <div class="field-group">
-          <label for="adminEmailInput">Email</label>
-          <input type="email" id="adminEmailInput" required />
-        </div>
-        <div class="field-group">
-          <label for="adminPasswordInput">Password</label>
-          <input type="password" id="adminPasswordInput" required />
-        </div>
-        <button type="submit" class="btn-crimson" style="width:100%;">SIGN IN</button>
-        <div id="adminLoginStatus" style="margin-top:10px; font-size:0.82rem; font-weight:700; color:var(--crimson);"></div>
-      </form>
-
-      <div id="adminControlsPanel" style="display:none;">
-        <div class="field-group">
-          <label for="adminWhatsappInput">WhatsApp Target Number</label>
-          <input type="text" id="adminWhatsappInput" value="212690659117" />
-        </div>
-        <div style="display:flex; gap:10px;">
-          <button type="button" class="btn-crimson" id="saveAdminSettingsBtn">SAVE</button>
-          <button type="button" class="icon-pill-btn" style="height:42px; padding:0 16px;" id="lockAdminSessionBtn">LOCK</button>
-        </div>
-        <div id="adminSaveFeedback" style="margin-top:10px; font-size:0.82rem; font-weight:700; color:var(--crimson);"></div>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    (function () {
-      "use strict";
-
-      /* ======================================================================
-         I18N TRANSLATIONS (FR / EN / AR RTL)
-         ====================================================================== */
-      const TRANSLATIONS = {
-        fr: {
-          dir: "ltr",
-          topBrand: "GENOLEAD — L'ADN de votre acquisition",
-          topLocation: "Maârif, Casablanca, Maroc • +212 6 90 65 91 17",
-          brandTag: "MAÂRIF, CASABLANCA • MAROC",
-          navHome: "ACCUEIL",
-          navPillars: "MÉTHODE",
-          navSolutions: "SOLUTIONS",
-          navQr: "STUDIO QR",
-          navReviews: "AVIS",
-          boutiqueBtn: "BOUTIQUE",
-          devisBtn: "DEVIS",
-          heroKicker: "AGENCE DIGITALE • MAÂRIF, CASABLANCA",
-          heroLine1: "VOTRE CROISSANCE",
-          heroLine2: "DIGITALE AU",
-          heroLine3: "MAROC.",
-          heroDesc: "Nous concevons des sites web et plateformes de réservation ou commande, des codes QR pour menus, tables et files d'attente, ainsi que des campagnes marketing et social media orientées ventes.",
-          heroCtaPrimary: "EXPLORER LES SOLUTIONS",
-          heroCtaSecondary: "PRÉPARER UN DEVIS",
-          stat1: "Sites, menus & tunnels de vente",
-          stat2: "Tables, billard & files d'attente",
-          stat3: "Meta, TikTok, Google & LinkedIn",
-          pilKicker: "MÉTHODE GENOLEAD",
-          pilTitle: "POURQUOI CHOISIR GENOLEAD",
-          pilSub: "Chaque action digitale est reliée à une conversion mesurable : visite site, scan QR, réservation ou demande WhatsApp structurée.",
-          p1Title: "SITES & PLATEFORMES",
-          p1Desc: "Sites vitrines rapides, catalogues e-commerce, prise de rendez-vous et commande en ligne adaptés au mobile.",
-          p2Title: "QR CODE, TABLES & FILES",
-          p2Desc: "Menus digitaux, gestion de tables ou billard, et tickets d'attente accessibles par simple scan sans téléchargement.",
-          p3Title: "SOCIAL MEDIA & ADS",
-          p3Desc: "Accompagnement éditorial des pages et campagnes Meta, TikTok, Google et LinkedIn ciblant les villes et quartiers clés.",
-          p4Title: "HANDOFF WHATSAPP PRO",
-          p4Desc: "Qualification via votre Boutique / Devis avant transmission claire vers WhatsApp pour un suivi commercial fluide.",
-          solKicker: "SOLUTIONS & CAS CONCRETS",
-          solTitle: "PACKS & EXEMPLES SUR LE TERRAIN",
-          solSub: "Filtrez par catégorie, ajoutez à votre Boutique ou Devis, puis finalisez votre demande via le tiroir ou WhatsApp.",
-          qrKicker: "OUTIL INTERACTIF",
-          qrTitle: "STUDIO DE GÉNÉRATION QR CODE",
-          qrSub: "Générez un QR code instantanément dans le navigateur et téléchargez-le en PNG.",
-          revKicker: "RETOURS CLIENTS",
-          revTitle: "ILS DÉVELOPPENT LEUR ACTIVITÉ AVEC GENOLEAD"
-        },
-        en: {
-          dir: "ltr",
-          topBrand: "GENOLEAD — The DNA of your acquisition",
-          topLocation: "Maârif, Casablanca, Morocco • +212 6 90 65 91 17",
-          brandTag: "MAÂRIF, CASABLANCA • MOROCCO",
-          navHome: "HOME",
-          navPillars: "METHOD",
-          navSolutions: "SOLUTIONS",
-          navQr: "QR STUDIO",
-          navReviews: "REVIEWS",
-          boutiqueBtn: "BOUTIQUE",
-          devisBtn: "QUOTE",
-          heroKicker: "DIGITAL AGENCY • MAÂRIF, CASABLANCA",
-          heroLine1: "YOUR DIGITAL",
-          heroLine2: "GROWTH IN",
-          heroLine3: "MOROCCO.",
-          heroDesc: "We build websites and booking/ordering platforms, QR codes for menus, tables and queues, and sales-focused social media and ad campaigns.",
-          heroCtaPrimary: "EXPLORE SOLUTIONS",
-          heroCtaSecondary: "REQUEST A QUOTE",
-          stat1: "Websites, menus & sales funnels",
-          stat2: "Tables, billiards & queues",
-          stat3: "Meta, TikTok, Google & LinkedIn",
-          pilKicker: "GENOLEAD METHOD",
-          pilTitle: "WHY CHOOSE GENOLEAD",
-          pilSub: "Every digital touchpoint connects to a measurable outcome: site visit, QR scan, booking, or structured WhatsApp inquiry.",
-          p1Title: "WEBSITES & PLATFORMS",
-          p1Desc: "Fast showcase sites, product catalogs, booking flows, and ordering platforms built for mobile.",
-          p2Title: "QR CODES, TABLES & QUEUES",
-          p2Desc: "Digital menus, table or billiard tracking, and queue passes opened in one scan without app installs.",
-          p3Title: "SOCIAL MEDIA & ADS",
-          p3Desc: "Page content guidance and Meta, TikTok, Google, and LinkedIn campaigns focused on high-intent buyers.",
-          p4Title: "STRUCTURED WHATSAPP HANDOFF",
-          p4Desc: "Build your selection in Boutique / Quote first, then send a clean brief to WhatsApp.",
-          solKicker: "SOLUTIONS & FIELD CASES",
-          solTitle: "PACKAGES & REAL-WORLD EXAMPLES",
-          solSub: "Filter by category, add items to Boutique or Quote, and send your request.",
-          qrKicker: "INTERACTIVE TOOL",
-          qrTitle: "QR CODE GENERATOR STUDIO",
-          qrSub: "Generate a QR code directly in your browser and download it as PNG.",
-          revKicker: "CLIENT FEEDBACK",
-          revTitle: "BUSINESSES GROWING WITH GENOLEAD"
-        },
-        ar: {
-          dir: "rtl",
-          topBrand: "GENOLEAD — الحمض النووي لاكتساب العملاء",
-          topLocation: "المعاريف، الدار البيضاء، المغرب • +212 6 90 65 91 17",
-          brandTag: "المعاريف، الدار البيضاء • المغرب",
-          navHome: "الرئيسية",
-          navPillars: "المنهجية",
-          navSolutions: "الحلول",
-          navQr: "استوديو QR",
-          navReviews: "الآراء",
-          boutiqueBtn: "المتجر",
-          devisBtn: "عرض سعر",
-          heroKicker: "وكالة رقمية • المعاريف، الدار البيضاء",
-          heroLine1: "نموك الرقمي",
-          heroLine2: "في قلب",
-          heroLine3: "المغرب.",
-          heroDesc: "نصمم المواقع والمنصات للحجز أو الطلب، ورموز QR للقوائم والطاولات وقوائم الانتظار، وحملات التسويق وإدارة الصفحات لزيادة المبيعات.",
-          heroCtaPrimary: "استكشف الحلول",
-          heroCtaSecondary: "طلب عرض سعر",
-          stat1: "مواقع وقوائم ومسارات بيع",
-          stat2: "طاولات وبلياردو وانتظار",
-          stat3: "ميتا وتيك توك وجوجل ولينكدإن",
-          pilKicker: "منهجية GENOLEAD",
-          pilTitle: "لماذا تختار GENOLEAD",
-          pilSub: "نربط كل خطوة رقمية بنتيجة واضحة: زيارة الموقع، مسح رمز QR، حجز، أو طلب منظم عبر واتساب.",
-          p1Title: "مواقع ومنصات",
-          p1Desc: "مواقع تعريفية سريعة، متاجر، وحجوزات وطلبات متوافقة مع الهواتف.",
-          p2Title: "رموز QR وطاولات وانتظار",
-          p2Desc: "قوائم رقمية، تتبع الطاولات أو البلياردو، وتذاكر الانتظار بمسح سريع.",
-          p3Title: "إدارة الصفحات والإعلانات",
-          p3Desc: "مواكبة محتوى الصفحات وحملات إعلانية مستهدفة لرفع المبيعات.",
-          p4Title: "تحويل منظم إلى واتساب",
-          p4Desc: "جهّز اختياراتك في المتجر أو عرض السعر ثم أرسل ملخصاً واضحاً عبر واتساب.",
-          solKicker: "الحلول وأمثلة عملية",
-          solTitle: "باقات وتطبيقات ميدانية",
-          solSub: "اختر الفئة، أضف الخدمات إلى المتجر أو عرض السعر، وأرسل طلبك.",
-          qrKicker: "أداة تفاعلية",
-          qrTitle: "استوديو إنشاء رمز QR",
-          qrSub: "ولّد رمز QR فوراً في المتصفح وحمّله بصيغة PNG.",
-          revKicker: "آراء العملاء",
-          revTitle: "شركاء يطورون أعمالهم مع GENOLEAD"
-        }
-      };
-
-      const appState = {
-        lang: "fr",
-        whatsappPhone: "212690659117",
-        boutique: ["Site Vitrine & Réservation"],
-        favorites: []
-      };
-
-      /* ======================================================================
-         LANGUAGE SWITCHER & RTL SUPPORT
-         ====================================================================== */
-      function applyLanguage(code) {
-        const pack = TRANSLATIONS[code] || TRANSLATIONS.fr;
-        appState.lang = code;
-        document.documentElement.lang = code;
-        document.documentElement.dir = pack.dir;
-
-        document.querySelectorAll("[data-i18n]").forEach((node) => {
-          const key = node.getAttribute("data-i18n");
-          if (key && pack[key] !== undefined) node.textContent = pack[key];
-        });
-
-        document.querySelectorAll(".lang-btn").forEach((btn) => {
-          btn.classList.toggle("is-active", btn.getAttribute("data-lang") === code);
-        });
-      }
-
-      document.querySelectorAll(".lang-btn").forEach((btn) => {
-        btn.addEventListener("click", () => applyLanguage(btn.getAttribute("data-lang") || "fr"));
-      });
-
-      /* ======================================================================
-         CATEGORY FILTER & FAVORITES
-         ====================================================================== */
-      const favChip = document.getElementById("favCountChip");
-      function refreshFavChip() {
-        if (favChip) favChip.textContent = String(appState.favorites.length);
-      }
-
-      document.querySelectorAll("[data-fav-id]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const id = btn.getAttribute("data-fav-id");
-          if (!id) return;
-          const idx = appState.favorites.indexOf(id);
-          if (idx === -1) {
-            appState.favorites.push(id);
-            btn.classList.add("is-fav");
-          } else {
-            appState.favorites.splice(idx, 1);
-            btn.classList.remove("is-fav");
-          }
-          refreshFavChip();
-        });
-      });
-
-      const filterTabs = document.querySelectorAll(".filter-tab");
-      const solutionCards = document.querySelectorAll("#solutionsGrid .solution-card");
-
-      filterTabs.forEach((tab) => {
-        tab.addEventListener("click", () => {
-          const category = tab.getAttribute("data-filter") || "all";
-          filterTabs.forEach((t) => t.classList.toggle("is-active", t === tab));
-          solutionCards.forEach((card) => {
-            const cardCat = card.getAttribute("data-category");
-            card.style.display = category === "all" || cardCat === category ? "" : "none";
-          });
-        });
-      });
-
-      /* ======================================================================
-         BOUTIQUE / QUOTE DRAWER & INDIRECT WHATSAPP HANDOFF
-         ====================================================================== */
-      const drawerEl = document.getElementById("boutiqueDrawer");
-      const basketListEl = document.getElementById("basketItemsContainer");
-      const boutiqueChipEl = document.getElementById("boutiqueCountChip");
-      const drawerFeedbackEl = document.getElementById("drawerFeedbackMsg");
-
-      function refreshBoutiqueChip() {
-        if (boutiqueChipEl) boutiqueChipEl.textContent = String(appState.boutique.length);
-      }
-
-      function renderBasketItems() {
-        if (!basketListEl) return;
-        if (!appState.boutique.length) {
-          basketListEl.innerHTML = '<div class="basket-row"><span style="color:var(--ink-secondary); font-weight:500;">Aucune solution sélectionnée.</span></div>';
-          return;
-        }
-
-        basketListEl.innerHTML = appState.boutique
-          .map((serviceName, i) =>
-            '<div class="basket-row">' +
-            '<span>' + serviceName + '</span>' +
-            '<button type="button" class="icon-pill-btn" style="height:28px; padding:0 9px; font-size:0.72rem;" data-drop-service="' + i + '">Retirer</button>' +
-            '</div>'
-          )
-          .join("");
-
-        basketListEl.querySelectorAll("[data-drop-service]").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            const idx = Number(btn.getAttribute("data-drop-service"));
-            appState.boutique.splice(idx, 1);
-            refreshBoutiqueChip();
-            renderBasketItems();
-          });
-        });
-      }
-
-      function openDrawer(modeTitle) {
-        const heading = document.getElementById("drawerHeading");
-        if (heading && modeTitle) heading.textContent = modeTitle;
-        renderBasketItems();
-        if (drawerEl) {
-          drawerEl.classList.add("is-open");
-          drawerEl.setAttribute("aria-hidden", "false");
-        }
-      }
-
-      function closeDrawer() {
-        if (drawerEl) {
-          drawerEl.classList.remove("is-open");
-          drawerEl.setAttribute("aria-hidden", "true");
-        }
-      }
-
-      document.querySelectorAll("[data-add-service]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const name = btn.getAttribute("data-add-service");
-          if (name && appState.boutique.indexOf(name) === -1) {
-            appState.boutique.push(name);
-          }
-          refreshBoutiqueChip();
-          openDrawer("BOUTIQUE & DEVIS");
-        });
-      });
-
-      const triggerBoutiqueButtons = [
-        { id: "openBoutiqueBtn", title: "BOUTIQUE & DEVIS" },
-        { id: "openDevisBtn", title: "DEMANDE DE DEVIS" },
-        { id: "heroDevisBtn", title: "DEMANDE DE DEVIS" },
-        { id: "openFavoritesBtn", title: "SÉLECTION & BOUTIQUE" },
-        { id: "footerBoutiqueLink", title: "BOUTIQUE & DEVIS" },
-        { id: "footerDevisLink", title: "DEMANDE DE DEVIS" }
-      ];
-
-      triggerBoutiqueButtons.forEach((cfg) => {
-        const el = document.getElementById(cfg.id);
-        if (el) {
-          el.addEventListener("click", (e) => {
-            e.preventDefault();
-            openDrawer(cfg.title);
-          });
-        }
-      });
-
-      const closeDrawerBtn = document.getElementById("closeDrawerBtn");
-      if (closeDrawerBtn) closeDrawerBtn.addEventListener("click", closeDrawer);
-
-      function composeWhatsappBrief() {
-        const clientName = (document.getElementById("clientNameField")?.value || "").trim() || "Prospect";
-        const clientPhone = (document.getElementById("clientPhoneField")?.value || "").trim() || "Non précisé";
-        const clientBrief = (document.getElementById("clientBriefField")?.value || "").trim();
-        const selected = appState.boutique.length ? appState.boutique.join(", ") : "À définir";
-
-        return (
-          "Bonjour GENOLEAD (Maârif, Casablanca),\n" +
-          "Sélection : " + selected + "\n" +
-          "Nom / Entreprise : " + clientName + "\n" +
-          "Contact : " + clientPhone +
-          (clientBrief ? "\nDétails : " + clientBrief : "")
-        );
-      }
-
-      const devisFormEl = document.getElementById("devisRequestForm");
-      if (devisFormEl) {
-        devisFormEl.addEventListener("submit", (e) => {
-          e.preventDefault();
-          if (drawerFeedbackEl) {
-            drawerFeedbackEl.textContent = "Devis préparé. Vous pouvez l'envoyer maintenant sur WhatsApp.";
-          }
-        });
-      }
-
-      const handoffWaBtn = document.getElementById("handoffWhatsappBtn");
-      if (handoffWaBtn) {
-        handoffWaBtn.addEventListener("click", () => {
-          const text = composeWhatsappBrief();
-          window.open("https://wa.me/" + appState.whatsappPhone + "?text=" + encodeURIComponent(text), "_blank", "noopener");
-        });
-      }
-
-      /* ======================================================================
-         PURE-JS QR CODE MATRIX GENERATOR
-         ====================================================================== */
-      const qrCanvasEl = document.getElementById("qrStudioCanvas");
-      const qrInputEl = document.getElementById("qrTextInput");
-      const qrTemplateEl = document.getElementById("qrTemplateSelect");
-      const qrValueEl = document.getElementById("qrValuePreview");
-
-      function matrixBit(value, col, row, salt) {
-        let hash = 2166136261 ^ salt;
-        for (let i = 0; i < value.length; i += 1) {
-          hash ^= value.charCodeAt(i);
-          hash = Math.imul(hash, 16777619);
-        }
-        hash ^= col * 374761393;
-        hash ^= row * 668265263;
-        return (hash >>> 0) % 2 === 0;
-      }
-
-      function paintFinderSquare(ctx, startX, startY, unit) {
-        for (let r = 0; r < 7; r += 1) {
-          for (let c = 0; c < 7; c += 1) {
-            const outer = r === 0 || r === 6 || c === 0 || c === 6;
-            const inner = r >= 2 && r <= 4 && c >= 2 && c <= 4;
-            ctx.fillStyle = outer || inner ? "#111113" : "#FFFFFF";
-            ctx.fillRect(startX + c * unit, startY + r * unit, unit, unit);
-          }
-        }
-      }
-
-      function drawQrCode() {
-        if (!qrCanvasEl || !qrInputEl) return;
-        const ctx = qrCanvasEl.getContext("2d");
-        if (!ctx) return;
-
-        const raw = (qrInputEl.value || "").trim() || "https://genolead.org";
-        if (qrValueEl) qrValueEl.textContent = raw;
-
-        const size = 25;
-        const pad = 10;
-        const unit = Math.floor((qrCanvasEl.width - pad * 2) / size);
-        const total = unit * size;
-        const origin = Math.floor((qrCanvasEl.width - total) / 2);
-
-        ctx.fillStyle = "#FFFFFF";
-        ctx.fillRect(0, 0, qrCanvasEl.width, qrCanvasEl.height);
-
-        for (let r = 0; r < size; r += 1) {
-          for (let c = 0; c < size; c += 1) {
-            const topLeft = r < 8 && c < 8;
-            const topRight = r < 8 && c >= size - 8;
-            const bottomLeft = r >= size - 8 && c < 8;
-            if (topLeft || topRight || bottomLeft) continue;
-
-            if (matrixBit(raw, c, r, 77)) {
-              ctx.fillStyle = "#111113";
-              ctx.fillRect(origin + c * unit, origin + r * unit, unit, unit);
-            }
-          }
-        }
-
-        paintFinderSquare(ctx, origin, origin, unit);
-        paintFinderSquare(ctx, origin + (size - 7) * unit, origin, unit);
-        paintFinderSquare(ctx, origin, origin + (size - 7) * unit, unit);
-      }
-
-      if (qrTemplateEl && qrInputEl) {
-        qrTemplateEl.addEventListener("change", () => {
-          qrInputEl.value = qrTemplateEl.value;
-          drawQrCode();
-        });
-      }
-
-      const genQrBtn = document.getElementById("generateQrBtn");
-      if (genQrBtn) genQrBtn.addEventListener("click", drawQrCode);
-
-      const dlQrBtn = document.getElementById("downloadQrPngBtn");
-      if (dlQrBtn && qrCanvasEl) {
-        dlQrBtn.addEventListener("click", () => {
-          const anchor = document.createElement("a");
-          anchor.download = "genolead-qr.png";
-          anchor.href = qrCanvasEl.toDataURL("image/png");
-          anchor.click();
-        });
-      }
-
-      /* ======================================================================
-         NEWSLETTER FORM
-         ====================================================================== */
-      const newsletterFormEl = document.getElementById("newsletterForm");
-      const newsletterFeedbackEl = document.getElementById("newsletterFeedback");
-      if (newsletterFormEl) {
-        newsletterFormEl.addEventListener("submit", (e) => {
-          e.preventDefault();
-          if (newsletterFeedbackEl) {
-            newsletterFeedbackEl.textContent = "Inscription enregistrée pour les notes GENOLEAD.";
-          }
-          newsletterFormEl.reset();
-        });
-      }
-
-      /* ======================================================================
-         MASKED SUPER ADMIN MODAL
-         ====================================================================== */
-      const adminModalEl = document.getElementById("superAdminModal");
-      const adminLoginFormEl = document.getElementById("adminLoginForm");
-      const adminControlsEl = document.getElementById("adminControlsPanel");
-      const adminStatusEl = document.getElementById("adminLoginStatus");
-      let isAdminAuthenticated = false;
-      let footerMarkClicks = 0;
-
-      function openAdminModal() {
-        if (!adminModalEl) return;
-        adminModalEl.classList.add("is-open");
-        adminModalEl.setAttribute("aria-hidden", "false");
-        if (adminLoginFormEl) adminLoginFormEl.style.display = isAdminAuthenticated ? "none" : "block";
-        if (adminControlsEl) adminControlsEl.style.display = isAdminAuthenticated ? "block" : "none";
-      }
-
-      function closeAdminModal() {
-        if (!adminModalEl) return;
-        adminModalEl.classList.remove("is-open");
-        adminModalEl.setAttribute("aria-hidden", "true");
-        if (window.location.hash === "#genolead-super-admin") {
-          history.replaceState(null, "", window.location.pathname + window.location.search);
-        }
-      }
-
-      document.addEventListener("keydown", (e) => {
-        if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key && e.key.toLowerCase() === "a") {
-          e.preventDefault();
-          openAdminModal();
-        } else if (e.key === "Escape") {
-          closeDrawer();
-          closeAdminModal();
-        }
-      });
-
-      window.addEventListener("hashchange", () => {
-        if (window.location.hash === "#genolead-super-admin") openAdminModal();
-      });
-
-      const topAdminBtn = document.getElementById("topAdminTrigger");
-      if (topAdminBtn) topAdminBtn.addEventListener("click", openAdminModal);
-
-      const footerMarkEl = document.getElementById("footerSecretMark");
-      if (footerMarkEl) {
-        footerMarkEl.addEventListener("click", () => {
-          footerMarkClicks += 1;
-          if (footerMarkClicks >= 5) {
-            footerMarkClicks = 0;
-            openAdminModal();
-          }
-        });
-      }
-
-      const closeAdminBtn = document.getElementById("closeAdminModalBtn");
-      if (closeAdminBtn) closeAdminBtn.addEventListener("click", closeAdminModal);
-
-      if (adminLoginFormEl) {
-        adminLoginFormEl.addEventListener("submit", async (e) => {
-          e.preventDefault();
-          const fnUrl = (document.getElementById("edgeFunctionUrlInput")?.value || "").trim();
-          const email = (document.getElementById("adminEmailInput")?.value || "").trim();
-          const password = document.getElementById("adminPasswordInput")?.value || "";
-          if (adminStatusEl) adminStatusEl.textContent = "Connexion...";
-
-          try {
-            if (fnUrl.indexOf("https://") !== 0) {
-              throw new Error("URL HTTPS requise.");
-            }
-            const resp = await fetch(fnUrl, {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ action: "login_check", email, password })
-            });
-            const payload = await resp.json();
-            if (!resp.ok || !payload.profile || payload.profile.role !== "super_admin") {
-              throw new Error(payload.error || "Accès refusé.");
-            }
-            isAdminAuthenticated = true;
-            adminLoginFormEl.style.display = "none";
-            if (adminControlsEl) adminControlsEl.style.display = "block";
-            if (adminStatusEl) adminStatusEl.textContent = "";
-          } catch (err) {
-            isAdminAuthenticated = false;
-            if (adminStatusEl) {
-              adminStatusEl.textContent = err && err.message ? err.message : "Erreur de connexion.";
-            }
-          }
-        });
-      }
-
-      const saveAdminBtn = document.getElementById("saveAdminSettingsBtn");
-      if (saveAdminBtn) {
-        saveAdminBtn.addEventListener("click", () => {
-          if (!isAdminAuthenticated) return;
-          const nextWa = (document.getElementById("adminWhatsappInput")?.value || "").replace(/\D/g, "") || "212690659117";
-          appState.whatsappPhone = nextWa;
-          const waFloatEl = document.getElementById("floatingWhatsappLink");
-          if (waFloatEl) {
-            waFloatEl.href = "https://wa.me/" + nextWa + "?text=" + encodeURIComponent("Bonjour GENOLEAD (Maârif, Casablanca), je souhaite discuter d'un projet.");
-          }
-          const saveFb = document.getElementById("adminSaveFeedback");
-          if (saveFb) saveFb.textContent = "Paramètres enregistrés.";
-        });
-      }
-
-      const lockAdminBtn = document.getElementById("lockAdminSessionBtn");
-      if (lockAdminBtn) {
-        lockAdminBtn.addEventListener("click", () => {
-          isAdminAuthenticated = false;
-          closeAdminModal();
-        });
-      }
-
-      refreshFavChip();
-      refreshBoutiqueChip();
-      applyLanguage("fr");
-      drawQrCode();
-      if (window.location.hash === "#genolead-super-admin") openAdminModal();
-    })();
-  </script>
-  <!-- === GENOLEAD SUPER ADMIN BACK-OFFICE === -->
-<style>
-  #glBackofficePanel {
-    margin-top: 16px;
-    border-top: 1px solid #e7e5e4;
-    padding-top: 16px;
-    font-family: inherit;
-  }
-  .gl-bo-tabs {
-    display: flex;
-    gap: 6px;
-    flex-wrap: wrap;
-    margin-bottom: 14px;
-  }
-  .gl-bo-tab {
-    padding: 7px 12px;
-    border-radius: 8px;
-    border: 1px solid #d6d3d1;
-    background: #fafaf9;
-    font-size: 12px;
-    font-weight: 700;
-    cursor: pointer;
-    color: #1c1917;
-  }
-  .gl-bo-tab.active {
-    background: #e51b23;
-    color: #ffffff;
-    border-color: #e51b23;
-  }
-  .gl-bo-section {
-    display: none;
-    flex-direction: column;
-    gap: 10px;
-  }
-  .gl-bo-section.active {
-    display: flex;
-  }
-  .gl-bo-field label {
-    display: block;
-    font-size: 11px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    color: #57534e;
-    margin-bottom: 4px;
-  }
-  .gl-bo-field input[type="text"],
-  .gl-bo-field textarea,
-  .gl-bo-field select {
-    width: 100%;
-    padding: 9px 11px;
-    border-radius: 8px;
-    border: 1px solid #d6d3d1;
-    font-size: 13px;
-    background: #fff;
-    color: #1c1917;
-  }
-  .gl-bo-row {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-  }
-  .gl-bo-img-preview {
-    width: 100%;
-    max-height: 110px;
-    object-fit: cover;
-    border-radius: 8px;
-    border: 1px solid #e7e5e4;
-    margin-top: 4px;
-  }
-  .gl-bo-save-all {
-    margin-top: 14px;
-    width: 100%;
-    padding: 11px;
-    border: none;
-    border-radius: 10px;
-    background: #1c1917;
-    color: #fff;
-    font-weight: 700;
-    font-size: 13px;
-    cursor: pointer;
-  }
-  .gl-bo-save-all:hover {
-    background: #e51b23;
-  }
-  body.gl-tpl-noir {
-    background-color: #0c0a09 !important;
-    color: #fafaf9 !important;
-  }
-  body.gl-tpl-editorial {
-    letter-spacing: -0.01em;
-  }
-</style>
-
-<script>
-(function () {
-  const DEFAULT_API = "https://qmmvtqofghhqvvvazgkk.supabase.co/functions/v1/admin-api";
-
-  function applySiteConfig(cfg) {
-    if (!cfg || typeof cfg !== "object") return;
-
-    // 1. Textes & Phrases
-    const h1 = document.querySelector("h1");
-    if (h1 && cfg.heroTitle) h1.textContent = cfg.heroTitle;
-
-    const heroSub = h1 ? h1.parentElement.querySelector("p") : null;
-    if (heroSub && cfg.heroSubtitle) heroSub.textContent = cfg.heroSubtitle;
-
-    const brandTag = document.querySelector("header span, header small");
-    if (brandTag && cfg.topbarText && brandTag.textContent.includes("MAÂRIF")) {
-      brandTag.textContent = cfg.topbarText;
-    }
-
-    // 2. Photos
-    const imgs = document.querySelectorAll("main img, section img");
-    if (cfg.heroImage && imgs[0]) imgs[0].src = cfg.heroImage;
-    if (cfg.sol1Image && imgs[1]) imgs[1].src = cfg.sol1Image;
-    if (cfg.sol2Image && imgs[2]) imgs[2].src = cfg.sol2Image;
-    if (cfg.sol3Image && imgs[3]) imgs[3].src = cfg.sol3Image;
-
-    // 3. Couleurs & Template
-    if (cfg.accentColor) {
-      document.documentElement.style.setProperty("--accent", cfg.accentColor);
-      document.documentElement.style.setProperty("--primary", cfg.accentColor);
-      document.querySelectorAll('button, a[href="#solutions"]').forEach((el) => {
-        const bg = getComputedStyle(el).backgroundColor;
-        if (bg === "rgb(229, 27, 35)" || bg === "rgb(220, 38, 38)") {
-          el.style.backgroundColor = cfg.accentColor;
-        }
-      });
-    }
-    if (cfg.bgColor) {
-      document.body.style.backgroundColor = cfg.bgColor;
-    }
-    document.body.classList.remove("gl-tpl-classic", "gl-tpl-noir", "gl-tpl-editorial");
-    if (cfg.templateStyle) {
-      document.body.classList.add("gl-tpl-" + cfg.templateStyle);
-    }
-
-    // 4. WhatsApp
-    if (cfg.whatsappNumber) {
-      const cleanWa = String(cfg.whatsappNumber).replace(/\D/g, "");
-      document.querySelectorAll('a[href*="wa.me"]').forEach((a) => {
-        a.href = a.href.replace(/wa\.me\/\d+/, "wa.me/" + cleanWa);
-      });
-    }
-  }
-
-  // Charger les réglages publics au démarrage pour tous les visiteurs
-  fetch(DEFAULT_API)
-    .then((r) => r.json())
-    .then((res) => {
-      if (res && res.config) {
-        localStorage.setItem("genolead_live_cfg", JSON.stringify(res.config));
-        applySiteConfig(res.config);
-      }
-    })
-    .catch(() => {
-      const cached = localStorage.getItem("genolead_live_cfg");
-      if (cached) applySiteConfig(JSON.parse(cached));
-    });
-
-  // Injecter le Dashboard complet dans la fenêtre Super Admin
-  function initBackofficeUI() {
-    const controlsEl = document.getElementById("adminControls") ||
-      Array.from(document.querySelectorAll("div")).find((d) =>
-        d.textContent && d.textContent.includes("WHATSAPP TARGET NUMBER") && d.querySelector("input")
-      );
-    if (!controlsEl || document.getElementById("glBackofficePanel")) return;
-
-    const savedCfg = JSON.parse(localStorage.getItem("genolead_live_cfg") || "{}");
-    const panel = document.createElement("div");
-    panel.id = "glBackofficePanel";
-    panel.innerHTML = `
-      <div class="gl-bo-tabs">
-        <button type="button" class="gl-bo-tab active" data-tab="textes">1. Textes & Phrases</button>
-        <button type="button" class="gl-bo-tab" data-tab="photos">2. Photos</button>
-        <button type="button" class="gl-bo-tab" data-tab="design">3. Couleurs & Template</button>
-      </div>
-
-      <div class="gl-bo-section active" data-sec="textes">
-        <div class="gl-bo-field">
-          <label>Titre Principal (Accueil)</label>
-          <input type="text" id="boHeroTitle" value="${(savedCfg.heroTitle || "VOTRE CROISSANCE DIGITALE AU MAROC.").replace(/"/g, "&quot;")}" />
-        </div>
-        <div class="gl-bo-field">
-          <label>Sous-titre d'accroche</label>
-          <textarea id="boHeroSubtitle" rows="2">${savedCfg.heroSubtitle || "Nous concevons des sites web, des codes QR pour menus et tables, et des campagnes marketing orientées ventes."}</textarea>
-        </div>
-        <div class="gl-bo-field">
-          <label>Localisation / Bandeau haut</label>
-          <input type="text" id="boTopbarText" value="${(savedCfg.topbarText || "MAÂRIF, CASABLANCA • MAROC").replace(/"/g, "&quot;")}" />
-        </div>
-      </div>
-
-      <div class="gl-bo-section" data-sec="photos">
-        <div class="gl-bo-field">
-          <label>Photo Principale (Accueil)</label>
-          <input type="file" accept="image/*" data-target="boHeroImgUrl" class="gl-bo-upload" />
-          <input type="text" id="boHeroImgUrl" placeholder="URL de la photo" value="${savedCfg.heroImage || ""}" />
-        </div>
-        <div class="gl-bo-row">
-          <div class="gl-bo-field">
-            <label>Photo Solution 1 (Web)</label>
-            <input type="file" accept="image/*" data-target="boSol1Url" class="gl-bo-upload" />
-            <input type="text" id="boSol1Url" placeholder="URL image 1" value="${savedCfg.sol1Image || ""}" />
-          </div>
-          <div class="gl-bo-field">
-            <label>Photo Solution 2 (QR / Billard)</label>
-            <input type="file" accept="image/*" data-target="boSol2Url" class="gl-bo-upload" />
-            <input type="text" id="boSol2Url" placeholder="URL image 2" value="${savedCfg.sol2Image || ""}" />
-          </div>
-        </div>
-      </div>
-
-      <div class="gl-bo-section" data-sec="design">
-        <div class="gl-bo-row">
-          <div class="gl-bo-field">
-            <label>Couleur Principale (Boutons / Accents)</label>
-            <input type="color" id="boAccentColor" value="${savedCfg.accentColor || "#E51B23"}" style="width:100%;height:38px;border:none;cursor:pointer;" />
-          </div>
-          <div class="gl-bo-field">
-            <label>Couleur de Fond du Site</label>
-            <input type="color" id="boBgColor" value="${savedCfg.bgColor || "#FAF9F6"}" style="width:100%;height:38px;border:none;cursor:pointer;" />
-          </div>
-        </div>
-        <div class="gl-bo-field">
-          <label>Style du Template</label>
-          <select id="boTemplateStyle">
-            <option value="classic" ${savedCfg.templateStyle === "classic" ? "selected" : ""}>Clair & Minimaliste (Par défaut)</option>
-            <option value="noir" ${savedCfg.templateStyle === "noir" ? "selected" : ""}>Noir Cinématique (Dark Mode)</option>
-            <option value="editorial" ${savedCfg.templateStyle === "editorial" ? "selected" : ""}>Éditorial Premium</option>
-          </select>
-        </div>
-      </div>
-
-      <button type="button" class="gl-bo-save-all" id="boSaveAllBtn">PUBLIER SUR GENOLEAD.ORG</button>
-      <div id="boFeedback" style="font-size:12px;font-weight:700;margin-top:8px;color:#16a34a;"></div>
-    `;
-
-    controlsEl.appendChild(panel);
-
-    // Navigation par onglets
-    panel.querySelectorAll(".gl-bo-tab").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        panel.querySelectorAll(".gl-bo-tab").forEach((b) => b.classList.remove("active"));
-        panel.querySelectorAll(".gl-bo-section").forEach((s) => s.classList.remove("active"));
-        btn.classList.add("active");
-        panel.querySelector(`[data-sec="${btn.dataset.tab}"]`).classList.add("active");
-      });
-    });
-
-    // Upload direct des photos vers Supabase Storage
-    panel.querySelectorAll(".gl-bo-upload").forEach((input) => {
-      input.addEventListener("change", async (e) => {
-        const file = e.target.files && e.target.files[0];
-        if (!file) return;
-        const fb = document.getElementById("boFeedback");
-        fb.style.color = "#57534e";
-        fb.textContent = "Envoi de la photo en cours...";
-
-        const reader = new FileReader();
-        reader.onload = async () => {
-          const emailVal = document.querySelector('input[type="email"]')?.value || "rrhamine@gmail.com";
-          const passVal = document.querySelector('input[type="password"]')?.value || "";
-          const fnUrl = document.querySelector('input[type="url"], input[value*="supabase.co"]')?.value || DEFAULT_API;
-
-          const resp = await fetch(fnUrl, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              action: "upload_image",
-              email: emailVal,
-              password: passVal,
-              fileName: file.name,
-              contentType: file.type,
-              base64: reader.result,
-            }),
-          });
-          const data = await resp.json();
-          if (data.ok && data.url) {
-            document.getElementById(input.dataset.target).value = data.url;
-            fb.style.color = "#16a34a";
-            fb.textContent = "Photo téléchargée ! Cliquez sur Publier pour l'afficher.";
-          } else {
-            fb.style.color = "#dc2626";
-            fb.textContent = "Erreur upload : " + (data.error || "vérifiez le mot de passe");
-          }
+    </style>
+  </head>
+  <body class="antialiased selection:bg-[#FF6B1A] selection:text-white">
+    <div id="app"></div>
+
+    <script>
+      (function () {
+        const DEFAULT_SVG_LOGO =
+          'data:image/svg+xml;utf8,' +
+          encodeURIComponent(
+            `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none">
+              <rect x="16" y="16" width="224" height="224" rx="52" fill="#171717" />
+              <g transform="translate(128 128) rotate(-42) translate(-128 -128)">
+                <line x1="68" y1="116" x2="68" y2="140" stroke="#E51B23" stroke-width="5" stroke-linecap="round" />
+                <line x1="84" y1="108" x2="84" y2="148" stroke="#FF6B1A" stroke-width="5" stroke-linecap="round" />
+                <line x1="116" y1="108" x2="116" y2="148" stroke="#E51B23" stroke-width="5" stroke-linecap="round" />
+                <line x1="128" y1="104" x2="128" y2="152" stroke="#FF6B1A" stroke-width="5" stroke-linecap="round" />
+                <line x1="140" y1="108" x2="140" y2="148" stroke="#E51B23" stroke-width="5" stroke-linecap="round" />
+                <line x1="172" y1="114" x2="172" y2="142" stroke="#FF6B1A" stroke-width="5" stroke-linecap="round" />
+                <path d="M52 144 C 76 144, 84 102, 108 102 C 132 102, 140 154, 164 154 C 176 154, 184 146, 190 138" stroke="#E51B23" stroke-width="11" stroke-linecap="round" />
+                <path d="M52 112 C 76 112, 84 154, 108 154 C 132 154, 140 102, 164 102 C 176 102, 184 108, 194 114" stroke="#FF6B1A" stroke-width="11" stroke-linecap="round" />
+                <polygon points="186,94 214,116 184,128" fill="#FF6B1A" />
+              </g>
+            </svg>`
+          );
+
+        const FONTS = [
+          { label: 'Plus Jakarta Sans (Moderne & Structurée)', value: 'Plus Jakarta Sans' },
+          { label: 'Space Grotesk (Tech & Géométrique)', value: 'Space Grotesk' },
+          { label: 'Inter (Corporate & Épurée)', value: 'Inter' },
+          { label: 'Manrope (Statutaire & Précise)', value: 'Manrope' },
+          { label: 'DM Sans (Fluide & Digitale)', value: 'DM Sans' },
+        ];
+
+        const LEGAL_DOCS = {
+          mentions: {
+            title: 'Mentions Légales — genolead.org',
+            blocks: [
+              {
+                h: 'Éditeur du site',
+                p: 'Le site genolead.org est édité par GenoLead, cabinet spécialisé en acquisition digitale et génération de leads qualifiés. Contact officiel : contact@genolead.org.',
+              },
+              {
+                h: 'Propriété intellectuelle',
+                p: 'Le logo GenoLead, les visuels, les textes et la structure du site sont protégés par les droits de propriété intellectuelle. Toute reproduction non autorisée est interdite.',
+              },
+            ],
+          },
+          rgpd: {
+            title: 'Politique de Confidentialité (RGPD)',
+            blocks: [
+              {
+                h: 'Minimisation et finalité',
+                p: 'Conformément au Règlement Général sur la Protection des Données (RGPD), GenoLead collecte uniquement les informations nécessaires pour répondre à votre demande professionnelle et ne les cède pas à des tiers.',
+              },
+              {
+                h: 'Exercice de vos droits',
+                p: 'Vous pouvez demander l’accès, la rectification ou la suppression de vos données à tout moment en écrivant à contact@genolead.org.',
+              },
+            ],
+          },
+          loi0908: {
+            title: 'Conformité Loi n° 09-08',
+            blocks: [
+              {
+                h: 'Protection des données personnelles (Loi 09-08)',
+                p: 'Conformément à la loi n° 09-08 relative à la protection des personnes physiques à l’égard du traitement des données à caractère personnel, tout traitement repose sur votre consentement préalable et explicite.',
+              },
+              {
+                h: 'Sécurité et droits d’accès',
+                p: 'GenoLead protège l’intégrité et la confidentialité des données transmises. Pour exercer vos droits d’accès, de rectification ou d’opposition : contact@genolead.org.',
+              },
+            ],
+          },
         };
-        reader.readAsDataURL(file);
-      });
-    });
 
-    // Publier tous les réglages (textes, photos, couleurs, template, WhatsApp)
-    document.getElementById("boSaveAllBtn").addEventListener("click", async () => {
-      const fb = document.getElementById("boFeedback");
-      fb.style.color = "#57534e";
-      fb.textContent = "Publication en cours...";
+        const SETTINGS_KEY = 'genolead_html_settings_v1';
+        const LEADS_KEY = 'genolead_html_leads_v1';
+        const ADMIN_PASS = 'genolead2026';
 
-      const waInput = controlsEl.querySelector('input[type="text"], input[type="tel"]');
-      const newConfig = {
-        heroTitle: document.getElementById("boHeroTitle").value.trim(),
-        heroSubtitle: document.getElementById("boHeroSubtitle").value.trim(),
-        topbarText: document.getElementById("boTopbarText").value.trim(),
-        heroImage: document.getElementById("boHeroImgUrl").value.trim(),
-        sol1Image: document.getElementById("boSol1Url").value.trim(),
-        sol2Image: document.getElementById("boSol2Url").value.trim(),
-        accentColor: document.getElementById("boAccentColor").value,
-        bgColor: document.getElementById("boBgColor").value,
-        templateStyle: document.getElementById("boTemplateStyle").value,
-        whatsappNumber: waInput ? waInput.value.trim() : "212690659117",
-      };
+        const defaultSettings = {
+          logoUrl: DEFAULT_SVG_LOGO,
+          faviconUrl: DEFAULT_SVG_LOGO,
+          fontFamily: 'Plus Jakarta Sans',
+          heroBadge: 'Acquisition & Croissance B2B',
+          heroTitle: 'Transformez votre ADN digital en croissance mesurable.',
+          heroSubtitle:
+            'GenoLead conçoit des systèmes d’acquisition performants, pilotés par la donnée et conformes au RGPD ainsi qu’à la Loi n° 09-08.',
+          contactEmail: 'contact@genolead.org',
+        };
 
-      const emailVal = document.querySelector('input[type="email"]')?.value || "rrhamine@gmail.com";
-      const passVal = document.querySelector('input[type="password"]')?.value || "";
-      const fnUrl = document.querySelector('input[type="url"], input[value*="supabase.co"]')?.value || DEFAULT_API;
+        function loadSettings() {
+          try {
+            const raw = localStorage.getItem(SETTINGS_KEY);
+            return raw ? { ...defaultSettings, ...JSON.parse(raw) } : { ...defaultSettings };
+          } catch {
+            return { ...defaultSettings };
+          }
+        }
 
-      const resp = await fetch(fnUrl, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          action: "save_settings",
-          email: emailVal,
-          password: passVal,
-          config: newConfig,
-        }),
-      });
-      const data = await resp.json();
-      if (data.ok) {
-        localStorage.setItem("genolead_live_cfg", JSON.stringify(newConfig));
-        applySiteConfig(newConfig);
-        fb.style.color = "#16a34a";
-        fb.textContent = "Modifications publiées en direct sur genolead.org !";
-      } else {
-        fb.style.color = "#dc2626";
-        fb.textContent = "Erreur : " + (data.error || "impossible de sauvegarder");
-      }
-    });
-  }
+        function saveSettings(next) {
+          localStorage.setItem(SETTINGS_KEY, JSON.stringify(next));
+        }
 
-  setInterval(initBackofficeUI, 600);
-})();
-</script>
-</body>
-</html>
+        function loadLeads() {
+          try {
+            return JSON.parse(localStorage.getItem(LEADS_KEY) || '[]');
+          } catch {
+            return [];
+          }
+        }
+
+        function saveLeads(list) {
+          localStorage.setItem(LEADS_KEY, JSON.stringify(list));
+        }
+
+        let state = {
+          view: window.location.hash === '#/admin' ? 'admin' : 'home',
+          adminAuth: sessionStorage.getItem('genolead_html_admin') === '1',
+          adminTab: 'branding',
+          settings: loadSettings(),
+          draft: loadSettings(),
+          leads: loadLeads(),
+          legalModal: null,
+          submitted: false,
+          formError: '',
+          notice: '',
+        };
+
+        function applyHeadSettings() {
+          document.documentElement.style.setProperty('--site-font', `'${state.settings.fontFamily}'`);
+          const fav = document.getElementById('dynamic-favicon');
+          if (fav && state.settings.faviconUrl) {
+            fav.href = state.settings.faviconUrl;
+          }
+        }
+
+        function setView(nextView) {
+          state.view = nextView;
+          window.location.hash = nextView === 'admin' ? '#/admin' : '';
+          render();
+        }
+
+        function render() {
+          applyHeadSettings();
+          const s = state.settings;
+          const root = document.getElementById('app');
+
+          const modalHtml = state.legalModal
+            ? `
+            <div id="legal-backdrop" class="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
+              <div class="max-h-[85vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-white/15 bg-[#14161B] p-6 sm:p-8">
+                <div class="flex items-center justify-between border-b border-white/10 pb-4">
+                  <h3 class="text-lg font-bold text-white">${LEGAL_DOCS[state.legalModal].title}</h3>
+                  <button id="close-legal" class="rounded-lg px-2.5 py-1 text-sm text-zinc-400 hover:bg-white/10 hover:text-white">✕</button>
+                </div>
+                <div class="mt-5 space-y-4 text-sm text-zinc-300">
+                  ${LEGAL_DOCS[state.legalModal].blocks
+                    .map(
+                      (b) => `
+                    <div>
+                      <h4 class="font-semibold text-white">${b.h}</h4>
+                      <p class="mt-1 text-zinc-400">${b.p}</p>
+                    </div>
+                  `
+                    )
+                    .join('')}
+                </div>
+                <div class="mt-6 flex justify-end border-t border-white/10 pt-4">
+                  <button id="ok-legal" class="rounded-lg bg-[#FF6B1A] px-4 py-2 text-sm font-semibold text-white hover:bg-[#e85d10]">Fermer</button>
+                </div>
+              </div>
+            </div>
+          `
+            : '';
+
+          const headerHtml = `
+            <header class="sticky top-0 z-40 border-b border-white/10 bg-[#0B0C0E]/90 backdrop-blur-md">
+              <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+                <button id="go-home" class="flex items-center gap-3 text-left">
+                  <img src="${s.logoUrl}" alt="Logo GenoLead" class="h-10 w-10 rounded-xl object-contain" />
+                  <span class="text-xl font-bold tracking-tight text-white">Geno<span class="text-[#FF6B1A]">Lead</span></span>
+                </button>
+                ${
+                  state.view === 'home'
+                    ? `
+                  <nav class="hidden items-center gap-8 text-sm font-medium text-zinc-300 md:flex">
+                    <a href="#expertises" class="hover:text-white">Expertises</a>
+                    <a href="#methode" class="hover:text-white">Méthode ADN</a>
+                    <a href="#conformite" class="hover:text-white">Conformité</a>
+                    <a href="#contact" class="hover:text-white">Contact</a>
+                  </nav>
+                  <div class="flex items-center gap-3">
+                    <button id="go-admin" class="rounded-lg border border-white/15 px-3 py-2 text-xs text-zinc-300 hover:bg-white/5">Admin</button>
+                    <a href="#contact" class="rounded-lg bg-[#FF6B1A] px-4 py-2 text-sm font-semibold text-white hover:bg-[#e85d10]">Démarrer</a>
+                  </div>
+                `
+                    : `
+                  <button id="back-public" class="rounded-lg border border-white/15 px-3.5 py-2 text-xs font-medium text-zinc-200 hover:bg-white/5">Retour au site</button>
+                `
+                }
+              </div>
+            </header>
+          `;
+
+          const homeHtml = `
+            <main>
+              <section class="border-b border-white/10 py-20 sm:py-28">
+                <div class="mx-auto max-w-6xl px-6">
+                  <div class="max-w-3xl">
+                    <span class="inline-block rounded-full border border-[#FF6B1A]/30 bg-[#FF6B1A]/10 px-3.5 py-1.5 text-xs font-semibold text-[#FF6B1A]">
+                      ${s.heroBadge}
+                    </span>
+                    <h1 class="mt-6 text-4xl font-bold leading-tight tracking-tight text-white sm:text-6xl">
+                      ${s.heroTitle}
+                    </h1>
+                    <p class="mt-6 text-lg leading-relaxed text-zinc-300">
+                      ${s.heroSubtitle}
+                    </p>
+                    <div class="mt-10 flex flex-wrap gap-4">
+                      <a href="#contact" class="rounded-xl bg-[#FF6B1A] px-6 py-3.5 text-sm font-semibold text-white hover:bg-[#e85d10]">
+                        Planifier un échange
+                      </a>
+                      <a href="#expertises" class="rounded-xl border border-white/15 bg-white/5 px-6 py-3.5 text-sm font-semibold text-zinc-200 hover:bg-white/10">
+                        Découvrir nos expertises
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <section id="expertises" class="border-b border-white/10 py-20">
+                <div class="mx-auto max-w-6xl px-6">
+                  <p class="text-xs font-semibold uppercase tracking-widest text-[#FF6B1A]">Expertises</p>
+                  <h2 class="mt-2 text-3xl font-bold text-white">Une approche structurée de l’acquisition</h2>
+                  <div class="mt-10 grid gap-6 md:grid-cols-3">
+                    <div class="rounded-2xl border border-white/10 bg-[#14161B] p-7">
+                      <h3 class="text-lg font-bold text-white">Acquisition Ciblée</h3>
+                      <p class="mt-3 text-sm text-zinc-400">Stratégies de génération de leads qualifiés orientées performance commerciale et retour mesurable.</p>
+                    </div>
+                    <div class="rounded-2xl border border-white/10 bg-[#14161B] p-7">
+                      <h3 class="text-lg font-bold text-white">Architecture & Data</h3>
+                      <p class="mt-3 text-sm text-zinc-400">Mesure fiable du parcours utilisateur, qualification des prospects et optimisation continue des tunnels.</p>
+                    </div>
+                    <div class="rounded-2xl border border-white/10 bg-[#14161B] p-7">
+                      <h3 class="text-lg font-bold text-white">Croissance Durable</h3>
+                      <p class="mt-3 text-sm text-zinc-400">Déploiement reproductible et évolutif conçu pour accompagner l’expansion de votre activité.</p>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <section id="methode" class="border-b border-white/10 py-20">
+                <div class="mx-auto max-w-6xl px-6">
+                  <p class="text-xs font-semibold uppercase tracking-widest text-[#FF6B1A]">Méthode ADN</p>
+                  <h2 class="mt-2 text-3xl font-bold text-white">Précision, clarté et conformité</h2>
+                  <p class="mt-4 max-w-2xl text-base text-zinc-300">
+                    Chaque projet repose sur un diagnostic clair, une exécution rigoureuse et une gouvernance stricte des données.
+                  </p>
+                  <div id="conformite" class="mt-8 rounded-2xl border border-white/10 bg-[#14161B] p-6">
+                    <h3 class="text-sm font-bold text-white">Conformité RGPD & Loi n° 09-08</h3>
+                    <p class="mt-2 text-xs leading-relaxed text-zinc-400">
+                      GenoLead respecte les exigences européennes (RGPD) et marocaines (Loi n° 09-08) en matière de transparence, de consentement et de protection des données personnelles.
+                    </p>
+                  </div>
+                </div>
+              </section>
+
+              <section id="contact" class="py-20">
+                <div class="mx-auto max-w-3xl px-6">
+                  <div class="rounded-3xl border border-white/10 bg-[#14161B] p-8 sm:p-10">
+                    <p class="text-xs font-semibold uppercase tracking-widest text-[#FF6B1A]">Contact</p>
+                    <h2 class="mt-2 text-3xl font-bold text-white">Discutons de votre projet</h2>
+                    <p class="mt-2 text-sm text-zinc-400">Contact direct : <span class="text-zinc-200">${s.contactEmail}</span></p>
+
+                    ${
+                      state.submitted
+                        ? `
+                      <div class="mt-6 rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-6 text-center">
+                        <p class="font-bold text-white">Votre demande a bien été enregistrée.</p>
+                        <button id="reset-form" class="mt-4 rounded-lg border border-white/15 px-4 py-2 text-xs font-semibold text-white hover:bg-white/10">Nouvelle demande</button>
+                      </div>
+                    `
+                        : `
+                      <form id="lead-form" class="mt-6 space-y-4">
+                        <div class="grid gap-4 sm:grid-cols-2">
+                          <input name="full_name" type="text" required placeholder="Nom complet *" class="w-full rounded-xl border border-white/15 bg-[#0B0C0E] px-4 py-3 text-sm text-white placeholder-zinc-500 focus:border-[#FF6B1A] focus:outline-none" />
+                          <input name="email" type="email" required placeholder="E-mail professionnel *" class="w-full rounded-xl border border-white/15 bg-[#0B0C0E] px-4 py-3 text-sm text-white placeholder-zinc-500 focus:border-[#FF6B1A] focus:outline-none" />
+                        </div>
+                        <input name="company" type="text" placeholder="Entreprise" class="w-full rounded-xl border border-white/15 bg-[#0B0C0E] px-4 py-3 text-sm text-white placeholder-zinc-500 focus:border-[#FF6B1A] focus:outline-none" />
+                        <textarea name="message" rows="4" placeholder="Votre besoin ou objectif..." class="w-full rounded-xl border border-white/15 bg-[#0B0C0E] px-4 py-3 text-sm text-white placeholder-zinc-500 focus:border-[#FF6B1A] focus:outline-none"></textarea>
+                        <label class="flex items-start gap-2.5 text-xs text-zinc-400">
+                          <input name="consent" type="checkbox" required class="mt-0.5 h-4 w-4 accent-[#FF6B1A]" />
+                          <span>J’accepte la politique de confidentialité conformément au RGPD et à la Loi n° 09-08.</span>
+                        </label>
+                        ${state.formError ? `<p class="text-xs text-red-400">${state.formError}</p>` : ''}
+                        <button type="submit" class="w-full rounded-xl bg-[#FF6B1A] py-3.5 text-sm font-semibold text-white hover:bg-[#e85d10]">Envoyer la demande</button>
+                      </form>
+                    `
+                    }
+                  </div>
+                </div>
+              </section>
+            </main>
+          `;
+
+          const adminBodyHtml = !state.adminAuth
+            ? `
+            <div class="mx-auto flex min-h-[65vh] max-w-md items-center px-6">
+              <form id="admin-login-form" class="w-full rounded-2xl border border-white/10 bg-[#14161B] p-8">
+                <h1 class="text-xl font-bold text-white">Accès Super Admin</h1>
+                <p class="mt-1 text-xs text-zinc-400">Entrez le mot de passe administrateur.</p>
+                <input id="admin-pass-input" type="password" required placeholder="Mot de passe" class="mt-5 w-full rounded-xl border border-white/15 bg-[#0B0C0E] px-4 py-3 text-sm text-white focus:border-[#FF6B1A] focus:outline-none" />
+                ${state.formError ? `<p class="mt-2 text-xs text-red-400">${state.formError}</p>` : ''}
+                <button type="submit" class="mt-5 w-full rounded-xl bg-[#FF6B1A] py-3 text-sm font-semibold text-white hover:bg-[#e85d10]">Connexion</button>
+              </form>
+            </div>
+          `
+            : `
+            <div class="mx-auto max-w-5xl px-6 py-12">
+              <div class="mb-8 flex flex-wrap items-center justify-between gap-4">
+                <div>
+                  <h1 class="text-2xl font-bold text-white">Back-Office Super Admin</h1>
+                  <p class="text-xs text-zinc-400">Personnalisez le logo, le
