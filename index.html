@@ -348,4 +348,261 @@
               <div class="mb-8 flex flex-wrap items-center justify-between gap-4">
                 <div>
                   <h1 class="text-2xl font-bold text-white">Back-Office Super Admin</h1>
-                  <p class="text-xs text-zinc-400">Personnalisez le logo, le
+                  <p class="text-xs text-zinc-400">Personnalisez le logo, le favicon, la police des phrases et les contenus.</p>
+                </div>
+                <div class="flex rounded-xl border border-white/10 bg-[#14161B] p-1">
+                  <button data-tab="branding" class="admin-tab rounded-lg px-4 py-2 text-xs font-semibold ${state.adminTab === 'branding' ? 'bg-[#FF6B1A] text-white' : 'text-zinc-400 hover:text-white'}">Logo & Police</button>
+                  <button data-tab="content" class="admin-tab rounded-lg px-4 py-2 text-xs font-semibold ${state.adminTab === 'content' ? 'bg-[#FF6B1A] text-white' : 'text-zinc-400 hover:text-white'}">Phrases</button>
+                  <button data-tab="leads" class="admin-tab rounded-lg px-4 py-2 text-xs font-semibold ${state.adminTab === 'leads' ? 'bg-[#FF6B1A] text-white' : 'text-zinc-400 hover:text-white'}">Leads (${state.leads.length})</button>
+                </div>
+              </div>
+
+              ${state.notice ? `<div class="mb-6 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-xs text-emerald-300">${state.notice}</div>` : ''}
+
+              ${
+                state.adminTab === 'branding'
+                  ? `
+                <form id="branding-form" class="space-y-6">
+                  <div class="grid gap-6 md:grid-cols-2">
+                    <div class="rounded-2xl border border-white/10 bg-[#14161B] p-6">
+                      <h2 class="text-base font-bold text-white">Logo & Favicon (Barre de recherche)</h2>
+                      <p class="mt-1 text-xs text-zinc-400">Utilisé dans l’en-tête du site et dans la barre d’adresse/onglet du navigateur.</p>
+                      <div class="mt-5 flex items-center gap-4 rounded-xl border border-white/10 bg-[#0B0C0E] p-4">
+                        <img src="${state.draft.logoUrl}" alt="Aperçu logo" class="h-14 w-14 rounded-xl object-contain" />
+                        <div class="space-y-2">
+                          <label class="inline-block cursor-pointer rounded-lg bg-white/10 px-3 py-2 text-xs font-semibold text-white hover:bg-white/15">
+                            Importer un logo
+                            <input id="logo-file-input" type="file" accept="image/*" class="hidden" />
+                          </label>
+                          <button id="reset-default-logo" type="button" class="block text-xs text-zinc-400 hover:text-white">Réinitialiser logo ADN orange</button>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="rounded-2xl border border-white/10 bg-[#14161B] p-6">
+                      <h2 class="text-base font-bold text-white">Police des phrases</h2>
+                      <p class="mt-1 text-xs text-zinc-400">Choisissez la typographie des titres et phrases.</p>
+                      <div class="mt-4 space-y-2">
+                        ${FONTS.map(
+                          (f) => `
+                          <label class="flex cursor-pointer items-center justify-between rounded-xl border px-4 py-2.5 text-xs ${state.draft.fontFamily === f.value ? 'border-[#FF6B1A] bg-[#FF6B1A]/10 text-white' : 'border-white/10 bg-[#0B0C0E] text-zinc-300'}">
+                            <span style="font-family:'${f.value}',sans-serif">${f.label}</span>
+                            <input type="radio" name="font_choice" value="${f.value}" ${state.draft.fontFamily === f.value ? 'checked' : ''} class="accent-[#FF6B1A]" />
+                          </label>
+                        `
+                        ).join('')}
+                      </div>
+                    </div>
+                  </div>
+                  <div class="flex justify-end">
+                    <button type="submit" class="rounded-xl bg-[#FF6B1A] px-6 py-3 text-sm font-semibold text-white hover:bg-[#e85d10]">Enregistrer Logo & Police</button>
+                  </div>
+                </form>
+              `
+                  : ''
+              }
+
+              ${
+                state.adminTab === 'content'
+                  ? `
+                <form id="content-form" class="space-y-4 rounded-2xl border border-white/10 bg-[#14161B] p-6">
+                  <div>
+                    <label class="mb-1 block text-xs text-zinc-300">Badge</label>
+                    <input name="heroBadge" type="text" value="${state.draft.heroBadge}" class="w-full rounded-xl border border-white/15 bg-[#0B0C0E] px-4 py-2.5 text-sm text-white" />
+                  </div>
+                  <div>
+                    <label class="mb-1 block text-xs text-zinc-300">Phrase principale (Titre)</label>
+                    <input name="heroTitle" type="text" value="${state.draft.heroTitle}" class="w-full rounded-xl border border-white/15 bg-[#0B0C0E] px-4 py-2.5 text-sm text-white" />
+                  </div>
+                  <div>
+                    <label class="mb-1 block text-xs text-zinc-300">Sous-titre</label>
+                    <textarea name="heroSubtitle" rows="3" class="w-full rounded-xl border border-white/15 bg-[#0B0C0E] px-4 py-2.5 text-sm text-white">${state.draft.heroSubtitle}</textarea>
+                  </div>
+                  <div>
+                    <label class="mb-1 block text-xs text-zinc-300">E-mail de contact</label>
+                    <input name="contactEmail" type="email" value="${state.draft.contactEmail}" class="w-full rounded-xl border border-white/15 bg-[#0B0C0E] px-4 py-2.5 text-sm text-white" />
+                  </div>
+                  <div class="flex justify-end pt-2">
+                    <button type="submit" class="rounded-xl bg-[#FF6B1A] px-6 py-3 text-sm font-semibold text-white hover:bg-[#e85d10]">Enregistrer les phrases</button>
+                  </div>
+                </form>
+              `
+                  : ''
+              }
+
+              ${
+                state.adminTab === 'leads'
+                  ? `
+                <div class="rounded-2xl border border-white/10 bg-[#14161B] p-6">
+                  ${
+                    state.leads.length === 0
+                      ? '<p class="text-sm text-zinc-400">Aucune demande enregistrée pour le moment.</p>'
+                      : `<div class="divide-y divide-white/10">
+                        ${state.leads
+                          .map(
+                            (l) => `
+                          <div class="py-4">
+                            <div class="font-semibold text-white">${l.full_name} <span class="text-xs font-normal text-zinc-400">(${l.email})</span></div>
+                            ${l.company ? `<div class="text-xs text-zinc-400">${l.company}</div>` : ''}
+                            ${l.message ? `<p class="mt-1 text-sm text-zinc-300">${l.message}</p>` : ''}
+                          </div>
+                        `
+                          )
+                          .join('')}
+                      </div>`
+                  }
+                </div>
+              `
+                  : ''
+              }
+            </div>
+          `;
+
+          const footerHtml = `
+            <footer class="border-t border-white/10 bg-[#090A0C] text-zinc-400">
+              <div class="mx-auto max-w-6xl px-6 py-12">
+                <div class="flex flex-col justify-between gap-8 md:flex-row md:items-center">
+                  <div class="flex items-center gap-3">
+                    <img src="${s.logoUrl}" alt="GenoLead" class="h-9 w-9 rounded-lg object-contain" />
+                    <div>
+                      <div class="font-bold text-white">Geno<span class="text-[#FF6B1A]">Lead</span></div>
+                      <div class="text-xs text-zinc-500">${s.contactEmail}</div>
+                    </div>
+                  </div>
+                  <div class="flex flex-wrap gap-6 text-xs">
+                    <button data-legal="mentions" class="legal-btn hover:text-white">Mentions légales</button>
+                    <button data-legal="rgpd" class="legal-btn hover:text-white">Politique de confidentialité (RGPD)</button>
+                    <button data-legal="loi0908" class="legal-btn hover:text-white">Loi n° 09-08</button>
+                  </div>
+                </div>
+                <div class="mt-8 border-t border-white/10 pt-6 text-center text-xs text-zinc-500">
+                  © ${new Date().getFullYear()} GenoLead (genolead.org). Tous droits réservés.
+                </div>
+              </div>
+            </footer>
+          `;
+
+          root.innerHTML = `<div class="flex min-h-screen flex-col">${headerHtml}<div class="flex-1">${state.view === 'admin' ? adminBodyHtml : homeHtml}</div>${footerHtml}</div>${modalHtml}`;
+          bindEvents();
+        }
+
+        function bindEvents() {
+          document.getElementById('go-home')?.addEventListener('click', () => setView('home'));
+          document.getElementById('go-admin')?.addEventListener('click', () => {
+            state.draft = { ...state.settings };
+            setView('admin');
+          });
+          document.getElementById('back-public')?.addEventListener('click', () => setView('home'));
+
+          document.querySelectorAll('.legal-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              state.legalModal = btn.getAttribute('data-legal');
+              render();
+            });
+          });
+          document.getElementById('close-legal')?.addEventListener('click', () => {
+            state.legalModal = null;
+            render();
+          });
+          document.getElementById('ok-legal')?.addEventListener('click', () => {
+            state.legalModal = null;
+            render();
+          });
+
+          document.getElementById('lead-form')?.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const fd = new FormData(e.target);
+            const newLead = {
+              id: Date.now(),
+              full_name: fd.get('full_name'),
+              email: fd.get('email'),
+              company: fd.get('company'),
+              message: fd.get('message'),
+            };
+            state.leads = [newLead, ...state.leads];
+            saveLeads(state.leads);
+            state.submitted = true;
+            render();
+          });
+
+          document.getElementById('reset-form')?.addEventListener('click', () => {
+            state.submitted = false;
+            render();
+          });
+
+          document.getElementById('admin-login-form')?.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const val = document.getElementById('admin-pass-input')?.value;
+            if (val === ADMIN_PASS) {
+              sessionStorage.setItem('genolead_html_admin', '1');
+              state.adminAuth = true;
+              state.formError = '';
+              render();
+            } else {
+              state.formError = 'Mot de passe incorrect.';
+              render();
+            }
+          });
+
+          document.querySelectorAll('.admin-tab').forEach((tabBtn) => {
+            tabBtn.addEventListener('click', () => {
+              state.adminTab = tabBtn.getAttribute('data-tab');
+              state.notice = '';
+              render();
+            });
+          });
+
+          document.getElementById('logo-file-input')?.addEventListener('change', (e) => {
+            const file = e.target.files?.[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+              state.draft.logoUrl = reader.result;
+              state.draft.faviconUrl = reader.result;
+              render();
+            };
+            reader.readAsDataURL(file);
+          });
+
+          document.getElementById('reset-default-logo')?.addEventListener('click', () => {
+            state.draft.logoUrl = DEFAULT_SVG_LOGO;
+            state.draft.faviconUrl = DEFAULT_SVG_LOGO;
+            render();
+          });
+
+          document.querySelectorAll('input[name="font_choice"]').forEach((radio) => {
+            radio.addEventListener('change', (e) => {
+              state.draft.fontFamily = e.target.value;
+            });
+          });
+
+          document.getElementById('branding-form')?.addEventListener('submit', (e) => {
+            e.preventDefault();
+            state.settings = { ...state.draft };
+            saveSettings(state.settings);
+            state.notice = 'Logo, favicon et police mis à jour.';
+            render();
+          });
+
+          document.getElementById('content-form')?.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const fd = new FormData(e.target);
+            state.draft = {
+              ...state.draft,
+              heroBadge: fd.get('heroBadge'),
+              heroTitle: fd.get('heroTitle'),
+              heroSubtitle: fd.get('heroSubtitle'),
+              contactEmail: fd.get('contactEmail'),
+            };
+            state.settings = { ...state.draft };
+            saveSettings(state.settings);
+            state.notice = 'Phrases enregistrées.';
+            render();
+          });
+        }
+
+        render();
+      })();
+    </script>
+  </body>
+</html>
