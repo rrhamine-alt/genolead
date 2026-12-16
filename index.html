@@ -3,652 +3,104 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>GenoLead — Conseil en Acquisition & Croissance Digitale</title>
+    <title>GenoLead — Solutions Clubs de Billard, QR, Identité & Acquisition</title>
     <meta
       name="description"
-      content="GenoLead accompagne les entreprises dans leur acquisition digitale, la génération de leads qualifiés et la croissance mesurable."
+      content="GenoLead accompagne les clubs de billard et entreprises : gestion des tables en direct, alertes de tour, QR codes, identité, Meta Ads et stratégie digitale."
     />
-    <link
-      id="dynamic-favicon"
-      rel="icon"
-      type="image/svg+xml"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256' fill='none'%3E%3Crect x='16' y='16' width='224' height='224' rx='52' fill='%23171717'/%3E%3Cg transform='translate(128 128) rotate(-42) translate(-128 -128)'%3E%3Cline x1='68' y1='116' x2='68' y2='140' stroke='%23E51B23' stroke-width='5' stroke-linecap='round'/%3E%3Cline x1='84' y1='108' x2='84' y2='148' stroke='%23FF6B1A' stroke-width='5' stroke-linecap='round'/%3E%3Cline x1='116' y1='108' x2='116' y2='148' stroke='%23E51B23' stroke-width='5' stroke-linecap='round'/%3E%3Cline x1='128' y1='104' x2='128' y2='152' stroke='%23FF6B1A' stroke-width='5' stroke-linecap='round'/%3E%3Cline x1='140' y1='108' x2='140' y2='148' stroke='%23E51B23' stroke-width='5' stroke-linecap='round'/%3E%3Cline x1='172' y1='114' x2='172' y2='142' stroke='%23FF6B1A' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M52 144 C 76 144, 84 102, 108 102 C 132 102, 140 154, 164 154 C 176 154, 184 146, 190 138' stroke='%23E51B23' stroke-width='11' stroke-linecap='round'/%3E%3Cpath d='M52 112 C 76 112, 84 154, 108 154 C 132 154, 140 102, 164 102 C 176 102, 184 108, 194 114' stroke='%23FF6B1A' stroke-width='11' stroke-linecap='round'/%3E%3Cpolygon points='186,94 214,116 184,128' fill='%23FF6B1A'/%3E%3C/g%3E%3C/svg%3E"
-    />
+    <link id="favicon-png" rel="icon" type="image/png" sizes="64x64" href="" />
+    <link id="favicon-shortcut" rel="shortcut icon" type="image/png" href="" />
+    <link id="favicon-apple" rel="apple-touch-icon" href="" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Inter:wght@400;500;600;700&family=Manrope:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;600;700&family=Space+Grotesk:wght@500;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Inter:wght@400;500;600;700&family=Manrope:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap"
       rel="stylesheet"
     />
     <style>
       :root {
-        --bg: #0b0c0e;
-        --card: #14161b;
-        --border: rgba(255, 255, 255, 0.12);
-        --text: #ffffff;
-        --muted: #a1a1aa;
-        --accent: #ff6b1a;
+        --bg: #f8f7f4;
+        --surface: #ffffff;
+        --surface-alt: #f1efe9;
+        --ink: #171717;
+        --muted: #52525b;
+        --border: #e4e2dc;
+        --orange: #ff6b1a;
+        --orange-dark: #e55a0d;
+        --red: #e51b23;
+        --whatsapp: #25d366;
+        --whatsapp-dark: #1ebe5d;
         --font: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
       }
+
       * {
         box-sizing: border-box;
       }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
       html,
       body {
         margin: 0;
         padding: 0;
-        background: var(--bg);
-        color: var(--text);
+        background-color: var(--bg);
+        color: var(--ink);
         font-family: var(--font);
-        line-height: 1.5;
+        line-height: 1.6;
       }
+
       a {
         color: inherit;
         text-decoration: none;
       }
+
       .container {
-        max-width: 1120px;
+        max-width: 1160px;
         margin: 0 auto;
         padding: 0 24px;
       }
+
+      /* HEADER */
       header {
         position: sticky;
         top: 0;
-        z-index: 20;
-        background: rgba(11, 12, 14, 0.95);
+        z-index: 30;
+        background: rgba(248, 247, 244, 0.94);
+        backdrop-filter: blur(10px);
         border-bottom: 1px solid var(--border);
       }
+
       .header-inner {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        padding: 16px 0;
+        padding: 14px 0;
         gap: 16px;
         flex-wrap: wrap;
       }
+
       .brand {
-        display: flex;
+        display: inline-flex;
         align-items: center;
         gap: 12px;
-        font-weight: 700;
-        font-size: 20px;
         background: none;
         border: 0;
-        color: #fff;
-        cursor: pointer;
         padding: 0;
-      }
-      .brand img {
-        width: 40px;
-        height: 40px;
-        border-radius: 10px;
-        object-fit: contain;
-      }
-      .brand span em {
-        font-style: normal;
-        color: var(--accent);
-      }
-      nav {
-        display: flex;
-        gap: 24px;
-        font-size: 14px;
-        color: #d4d4d8;
-      }
-      nav a:hover {
-        color: #fff;
-      }
-      .actions {
-        display: flex;
-        gap: 10px;
-        align-items: center;
-      }
-      .btn {
-        display: inline-block;
-        border-radius: 10px;
-        padding: 10px 16px;
-        font-size: 14px;
-        font-weight: 600;
-        border: 0;
         cursor: pointer;
-      }
-      .btn-primary {
-        background: var(--accent);
-        color: #fff;
-      }
-      .btn-ghost {
-        background: rgba(255, 255, 255, 0.06);
-        color: #e4e4e7;
-        border: 1px solid var(--border);
-      }
-      .hero {
-        padding: 76px 0;
-        border-bottom: 1px solid var(--border);
-      }
-      .badge {
-        display: inline-block;
-        padding: 6px 14px;
-        border-radius: 999px;
-        font-size: 12px;
-        font-weight: 600;
-        color: var(--accent);
-        background: rgba(255, 107, 26, 0.12);
-        border: 1px solid rgba(255, 107, 26, 0.35);
-      }
-      h1 {
-        font-size: clamp(32px, 5vw, 56px);
-        line-height: 1.12;
-        margin: 20px 0 18px;
-        max-width: 780px;
-      }
-      .hero p {
-        color: #d4d4d8;
-        font-size: 18px;
-        max-width: 680px;
-        margin: 0 0 28px;
-      }
-      section {
-        padding: 68px 0;
-        border-bottom: 1px solid var(--border);
-      }
-      .kicker {
-        color: var(--accent);
-        font-size: 12px;
-        font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 0.08em;
-      }
-      h2 {
-        font-size: clamp(24px, 3.5vw, 36px);
-        margin: 8px 0 12px;
-      }
-      .grid-3 {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-        gap: 20px;
-        margin-top: 28px;
-      }
-      .card {
-        background: var(--card);
-        border: 1px solid var(--border);
-        border-radius: 16px;
-        padding: 24px;
-      }
-      .card h3 {
-        margin: 0 0 8px;
-        font-size: 18px;
-      }
-      .card p {
-        margin: 0;
-        color: var(--muted);
-        font-size: 14px;
-      }
-      .form-box {
-        background: var(--card);
-        border: 1px solid var(--border);
-        border-radius: 20px;
-        padding: 32px;
-        max-width: 720px;
-      }
-      .form-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-        gap: 14px;
-        margin-top: 18px;
-      }
-      input[type='text'],
-      input[type='email'],
-      input[type='password'],
-      textarea {
-        width: 100%;
-        padding: 12px 14px;
-        border-radius: 10px;
-        border: 1px solid var(--border);
-        background: #0b0c0e;
-        color: #fff;
         font-family: inherit;
-        font-size: 14px;
-        margin-top: 12px;
+        font-size: 21px;
+        font-weight: 800;
+        color: var(--ink);
       }
-      .form-grid input {
-        margin-top: 0;
+
+      .brand img {
+        width: 42px;
+        height: 42px;
+        border-radius: 11px;
+        object-fit: contain;
+        display: block;
       }
-      .consent {
-        display: flex;
-        gap: 10px;
-        align-items: flex-start;
-        font-size: 12px;
-        color: var(--muted);
-        margin: 16px 0;
-      }
-      footer {
-        background: #08090b;
-        color: var(--muted);
-        padding: 40px 0;
-        font-size: 13px;
-      }
-      .footer-row {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        flex-wrap: wrap;
-        gap: 16px;
-      }
-      .footer-links {
-        display: flex;
-        gap: 20px;
-        flex-wrap: wrap;
-      }
-      .footer-links button {
-        background: none;
-        border: 0;
-        color: var(--muted);
-        cursor: pointer;
-        font-size: 13px;
-        padding: 0;
-      }
-      .footer-links button:hover {
-        color: #fff;
-      }
-      .hidden {
-        display: none !important;
-      }
-      .modal-bg {
-        position: fixed;
-        inset: 0;
-        background: rgba(0, 0, 0, 0.75);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        padding: 20px;
-        z-index: 50;
-      }
-      .modal-card {
-        background: var(--card);
-        border: 1px solid var(--border);
-        border-radius: 16px;
-        max-width: 640px;
-        width: 100%;
-        padding: 24px;
-      }
-      .notice {
-        margin-top: 12px;
-        padding: 12px 14px;
-        border-radius: 10px;
-        background: rgba(16, 185, 129, 0.12);
-        border: 1px solid rgba(16, 185, 129, 0.35);
-        color: #6ee7b7;
-        font-size: 13px;
-      }
-    </style>
-  </head>
-  <body>
-    <header>
-      <div class="container header-inner">
-        <button id="homeBtn" type="button" class="brand">
-          <img
-            id="headerLogo"
-            src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256' fill='none'%3E%3Crect x='16' y='16' width='224' height='224' rx='52' fill='%23171717'/%3E%3Cg transform='translate(128 128) rotate(-42) translate(-128 -128)'%3E%3Cline x1='68' y1='116' x2='68' y2='140' stroke='%23E51B23' stroke-width='5' stroke-linecap='round'/%3E%3Cline x1='84' y1='108' x2='84' y2='148' stroke='%23FF6B1A' stroke-width='5' stroke-linecap='round'/%3E%3Cline x1='116' y1='108' x2='116' y2='148' stroke='%23E51B23' stroke-width='5' stroke-linecap='round'/%3E%3Cline x1='128' y1='104' x2='128' y2='152' stroke='%23FF6B1A' stroke-width='5' stroke-linecap='round'/%3E%3Cline x1='140' y1='108' x2='140' y2='148' stroke='%23E51B23' stroke-width='5' stroke-linecap='round'/%3E%3Cline x1='172' y1='114' x2='172' y2='142' stroke='%23FF6B1A' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M52 144 C 76 144, 84 102, 108 102 C 132 102, 140 154, 164 154 C 176 154, 184 146, 190 138' stroke='%23E51B23' stroke-width='11' stroke-linecap='round'/%3E%3Cpath d='M52 112 C 76 112, 84 154, 108 154 C 132 154, 140 102, 164 102 C 176 102, 184 108, 194 114' stroke='%23FF6B1A' stroke-width='11' stroke-linecap='round'/%3E%3Cpolygon points='186,94 214,116 184,128' fill='%23FF6B1A'/%3E%3C/g%3E%3C/svg%3E"
-            alt="Logo GenoLead"
-          />
-          <span>Geno<em>Lead</em></span>
-        </button>
 
-        <nav id="publicNav">
-          <a href="#expertises">Expertises</a>
-          <a href="#methode">Méthode ADN</a>
-          <a href="#conformite">Conformité</a>
-          <a href="#contact">Contact</a>
-        </nav>
-
-        <div class="actions">
-          <button id="adminToggleBtn" type="button" class="btn btn-ghost">Admin</button>
-          <a id="startBtn" href="#contact" class="btn btn-primary">Démarrer</a>
-        </div>
-      </div>
-    </header>
-
-    <main id="publicView">
-      <section class="hero">
-        <div class="container">
-          <span id="heroBadge" class="badge">Acquisition & Croissance B2B</span>
-          <h1 id="heroTitle">Transformez votre ADN digital en croissance mesurable.</h1>
-          <p id="heroSubtitle">
-            GenoLead conçoit des systèmes d’acquisition performants, pilotés par la donnée et conformes au RGPD ainsi qu’à la Loi n° 09-08.
-          </p>
-          <div class="actions">
-            <a href="#contact" class="btn btn-primary">Planifier un échange</a>
-            <a href="#expertises" class="btn btn-ghost">Découvrir nos expertises</a>
-          </div>
-        </div>
-      </section>
-
-      <section id="expertises">
-        <div class="container">
-          <span class="kicker">Expertises</span>
-          <h2>Une approche structurée de l’acquisition</h2>
-          <div class="grid-3">
-            <div class="card">
-              <h3>Acquisition Ciblée</h3>
-              <p>Stratégies de génération de leads qualifiés orientées performance commerciale et retour mesurable.</p>
-            </div>
-            <div class="card">
-              <h3>Architecture & Data</h3>
-              <p>Mesure fiable du parcours utilisateur, qualification des prospects et optimisation continue des tunnels.</p>
-            </div>
-            <div class="card">
-              <h3>Croissance Durable</h3>
-              <p>Déploiement reproductible et évolutif conçu pour accompagner l’expansion de votre activité.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="methode">
-        <div class="container">
-          <span class="kicker">Méthode ADN</span>
-          <h2>Précision, clarté et conformité</h2>
-          <p style="color: #d4d4d8; max-width: 720px;">
-            Chaque projet repose sur un diagnostic clair, une exécution rigoureuse et une gouvernance stricte des données.
-          </p>
-          <div id="conformite" class="card" style="margin-top: 24px;">
-            <h3>Conformité RGPD & Loi n° 09-08</h3>
-            <p>
-              GenoLead respecte les exigences RGPD et Loi n° 09-08 en matière de transparence, de consentement et de protection des données personnelles.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section id="contact">
-        <div class="container">
-          <div class="form-box">
-            <span class="kicker">Contact</span>
-            <h2>Discutons de votre projet</h2>
-            <p style="color: var(--muted); font-size: 14px; margin: 4px 0 0;">
-              Contact direct : <strong id="contactEmailDisplay" style="color: #fff;">contact@genolead.org</strong>
-            </p>
-            <form id="leadForm">
-              <div class="form-grid">
-                <input id="leadName" type="text" required placeholder="Nom complet *" />
-                <input id="leadEmail" type="email" required placeholder="E-mail professionnel *" />
-              </div>
-              <input id="leadCompany" type="text" placeholder="Entreprise" />
-              <textarea id="leadMessage" rows="4" placeholder="Votre besoin ou objectif..."></textarea>
-              <label class="consent">
-                <input id="leadConsent" type="checkbox" required />
-                <span>J’accepte la politique de confidentialité conformément au RGPD et à la Loi n° 09-08.</span>
-              </label>
-              <button type="submit" class="btn btn-primary">Envoyer la demande</button>
-              <div id="leadNotice" class="notice hidden">Votre demande a bien été enregistrée.</div>
-            </form>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <section id="adminView" class="hidden" style="border-bottom: 0; min-height: 60vh;">
-      <div class="container">
-        <div id="adminLoginBox" class="form-box" style="max-width: 440px;">
-          <span class="kicker">Super Admin</span>
-          <h2>Connexion administrateur</h2>
-          <form id="adminLoginForm">
-            <input id="adminPass" type="password" required placeholder="Mot de passe" />
-            <button type="submit" class="btn btn-primary" style="margin-top: 14px;">Connexion</button>
-            <div id="adminError" style="color: #f87171; font-size: 12px; margin-top: 8px;"></div>
-          </form>
-        </div>
-
-        <div id="adminPanel" class="hidden">
-          <span class="kicker">Super Admin</span>
-          <h2>Logo, Police & Phrases</h2>
-
-          <div class="grid-3" style="margin-top: 20px;">
-            <div class="card">
-              <h3>Logo & Favicon</h3>
-              <p>Met à jour le logo du site et l’icône dans la barre du navigateur.</p>
-              <div style="margin-top: 14px; display: flex; align-items: center; gap: 12px;">
-                <img id="adminLogoPreview" src="" alt="Aperçu logo" style="width: 48px; height: 48px; border-radius: 10px; object-fit: contain;" />
-                <input id="adminLogoFile" type="file" accept="image/*" style="margin-top: 0; font-size: 12px;" />
-              </div>
-            </div>
-
-            <div class="card">
-              <h3>Police des phrases</h3>
-              <p>Choisissez la police appliquée aux textes du site.</p>
-              <select id="adminFontSelect" style="width: 100%; padding: 12px; border-radius: 10px; background: #0b0c0e; color: #fff; border: 1px solid var(--border); margin-top: 14px;">
-                <option value="Plus Jakarta Sans">Plus Jakarta Sans</option>
-                <option value="Space Grotesk">Space Grotesk</option>
-                <option value="Inter">Inter</option>
-                <option value="Manrope">Manrope</option>
-                <option value="DM Sans">DM Sans</option>
-              </select>
-            </div>
-
-            <div class="card">
-              <h3>Phrases & Contact</h3>
-              <p>Modifiez le badge, le titre principal et l’e-mail.</p>
-              <input id="adminBadge" type="text" placeholder="Badge" />
-              <input id="adminTitle" type="text" placeholder="Titre principal" />
-              <input id="adminEmail" type="email" placeholder="E-mail de contact" />
-              <button id="saveAdminBtn" type="button" class="btn btn-primary" style="margin-top: 14px;">Enregistrer</button>
-            </div>
-          </div>
-
-          <div id="adminSavedNotice" class="notice hidden">Modifications enregistrées.</div>
-
-          <div class="card" style="margin-top: 24px;">
-            <h3>Leads reçus (<span id="leadsCount">0</span>)</h3>
-            <div id="leadsList" style="margin-top: 12px; font-size: 13px; color: #d4d4d8;">Aucune demande enregistrée.</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <footer>
-      <div class="container footer-row">
-        <div style="display: flex; align-items: center; gap: 12px;">
-          <img
-            id="footerLogo"
-            src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256' fill='none'%3E%3Crect x='16' y='16' width='224' height='224' rx='52' fill='%23171717'/%3E%3Cg transform='translate(128 128) rotate(-42) translate(-128 -128)'%3E%3Cline x1='68' y1='116' x2='68' y2='140' stroke='%23E51B23' stroke-width='5' stroke-linecap='round'/%3E%3Cline x1='84' y1='108' x2='84' y2='148' stroke='%23FF6B1A' stroke-width='5' stroke-linecap='round'/%3E%3Cline x1='116' y1='108' x2='116' y2='148' stroke='%23E51B23' stroke-width='5' stroke-linecap='round'/%3E%3Cline x1='128' y1='104' x2='128' y2='152' stroke='%23FF6B1A' stroke-width='5' stroke-linecap='round'/%3E%3Cline x1='140' y1='108' x2='140' y2='148' stroke='%23E51B23' stroke-width='5' stroke-linecap='round'/%3E%3Cline x1='172' y1='114' x2='172' y2='142' stroke='%23FF6B1A' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M52 144 C 76 144, 84 102, 108 102 C 132 102, 140 154, 164 154 C 176 154, 184 146, 190 138' stroke='%23E51B23' stroke-width='11' stroke-linecap='round'/%3E%3Cpath d='M52 112 C 76 112, 84 154, 108 154 C 132 154, 140 102, 164 102 C 176 102, 184 108, 194 114' stroke='%23FF6B1A' stroke-width='11' stroke-linecap='round'/%3E%3Cpolygon points='186,94 214,116 184,128' fill='%23FF6B1A'/%3E%3C/g%3E%3C/svg%3E"
-            alt="GenoLead"
-            style="width: 34px; height: 34px; border-radius: 8px; object-fit: contain;"
-          />
-          <div>
-            <strong style="color: #fff;">GenoLead</strong> — <span id="footerEmail">contact@genolead.org</span>
-          </div>
-        </div>
-        <div class="footer-links">
-          <button type="button" data-legal="mentions">Mentions légales</button>
-          <button type="button" data-legal="rgpd">Politique de confidentialité (RGPD)</button>
-          <button type="button" data-legal="loi0908">Loi n° 09-08</button>
-        </div>
-      </div>
-      <div class="container" style="margin-top: 20px; font-size: 12px; color: #71717a;">
-        © 2026 GenoLead (genolead.org). Tous droits réservés.
-      </div>
-    </footer>
-
-    <div id="legalModal" class="modal-bg hidden">
-      <div class="modal-card">
-        <h3 id="legalTitle" style="margin: 0 0 12px; font-size: 18px;"></h3>
-        <p id="legalText" style="margin: 0 0 20px; color: #d4d4d8; font-size: 14px;"></p>
-        <button id="closeLegalBtn" type="button" class="btn btn-primary">Fermer</button>
-      </div>
-    </div>
-
-    <script>
-      (function () {
-        var LEGAL_TEXTS = {
-          mentions: {
-            title: 'Mentions Légales — genolead.org',
-            text: 'Le site genolead.org est édité par GenoLead, cabinet spécialisé en acquisition digitale et génération de leads qualifiés. Contact : contact@genolead.org.',
-          },
-          rgpd: {
-            title: 'Politique de Confidentialité (RGPD)',
-            text: 'Conformément au RGPD, GenoLead collecte uniquement les informations nécessaires au traitement de votre demande professionnelle et ne les cède pas à des tiers. Contact : contact@genolead.org.',
-          },
-          loi0908: {
-            title: 'Conformité Loi n° 09-08',
-            text: 'Conformément à la loi n° 09-08 relative à la protection des personnes physiques à l’égard du traitement des données à caractère personnel, tout traitement repose sur votre consentement préalable. Contact : contact@genolead.org.',
-          },
-        };
-
-        var defaultLogo = document.getElementById('headerLogo').src;
-        var state = {
-          logo: defaultLogo,
-          font: 'Plus Jakarta Sans',
-          badge: 'Acquisition & Croissance B2B',
-          title: 'Transformez votre ADN digital en croissance mesurable.',
-          email: 'contact@genolead.org',
-          leads: [],
-          adminAuthed: false,
-        };
-
-        try {
-          var saved = JSON.parse(localStorage.getItem('genolead_v3') || '{}');
-          if (saved.logo) state.logo = saved.logo;
-          if (saved.font) state.font = saved.font;
-          if (saved.badge) state.badge = saved.badge;
-          if (saved.title) state.title = saved.title;
-          if (saved.email) state.email = saved.email;
-          if (Array.isArray(saved.leads)) state.leads = saved.leads;
-        } catch (e) {}
-
-        function applyState() {
-          document.documentElement.style.setProperty('--font', "'" + state.font + "', 'Inter', sans-serif");
-          document.getElementById('headerLogo').src = state.logo;
-          document.getElementById('footerLogo').src = state.logo;
-          document.getElementById('adminLogoPreview').src = state.logo;
-          document.getElementById('dynamic-favicon').href = state.logo;
-          document.getElementById('heroBadge').textContent = state.badge;
-          document.getElementById('heroTitle').textContent = state.title;
-          document.getElementById('contactEmailDisplay').textContent = state.email;
-          document.getElementById('footerEmail').textContent = state.email;
-          document.getElementById('adminBadge').value = state.badge;
-          document.getElementById('adminTitle').value = state.title;
-          document.getElementById('adminEmail').value = state.email;
-          document.getElementById('adminFontSelect').value = state.font;
-
-          document.getElementById('leadsCount').textContent = String(state.leads.length);
-          var listEl = document.getElementById('leadsList');
-          if (!state.leads.length) {
-            listEl.textContent = 'Aucune demande enregistrée.';
-          } else {
-            listEl.innerHTML = state.leads
-              .map(function (item) {
-                return (
-                  '<div style="padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.08);">' +
-                  '<strong>' + item.name + '</strong> (' + item.email + ')' +
-                  (item.company ? ' — ' + item.company : '') +
-                  (item.message ? '<div style="color:#a1a1aa;margin-top:4px;">' + item.message + '</div>' : '') +
-                  '</div>'
-                );
-              })
-              .join('');
-          }
-        }
-
-        function persist() {
-          try {
-            localStorage.setItem(
-              'genolead_v3',
-              JSON.stringify({
-                logo: state.logo,
-                font: state.font,
-                badge: state.badge,
-                title: state.title,
-                email: state.email,
-                leads: state.leads,
-              })
-            );
-          } catch (e) {}
-        }
-
-        function showAdmin(open) {
-          document.getElementById('publicView').classList.toggle('hidden', open);
-          document.getElementById('publicNav').classList.toggle('hidden', open);
-          document.getElementById('startBtn').classList.toggle('hidden', open);
-          document.getElementById('adminView').classList.toggle('hidden', !open);
-          document.getElementById('adminToggleBtn').textContent = open ? 'Retour site' : 'Admin';
-          if (open) {
-            document.getElementById('adminLoginBox').classList.toggle('hidden', state.adminAuthed);
-            document.getElementById('adminPanel').classList.toggle('hidden', !state.adminAuthed);
-          }
-        }
-
-        document.getElementById('homeBtn').onclick = function () {
-          showAdmin(false);
-        };
-        document.getElementById('adminToggleBtn').onclick = function () {
-          var isAdminOpen = !document.getElementById('adminView').classList.contains('hidden');
-          showAdmin(!isAdminOpen);
-        };
-
-        document.querySelectorAll('[data-legal]').forEach(function (btn) {
-          btn.onclick = function () {
-            var key = btn.getAttribute('data-legal');
-            var info = LEGAL_TEXTS[key];
-            if (!info) return;
-            document.getElementById('legalTitle').textContent = info.title;
-            document.getElementById('legalText').textContent = info.text;
-            document.getElementById('legalModal').classList.remove('hidden');
-          };
-        });
-        document.getElementById('closeLegalBtn').onclick = function () {
-          document.getElementById('legalModal').classList.add('hidden');
-        };
-
-        document.getElementById('leadForm').onsubmit = function (e) {
-          e.preventDefault();
-          state.leads.unshift({
-            name: document.getElementById('leadName').value,
-            email: document.getElementById('leadEmail').value,
-            company: document.getElementById('leadCompany').value,
-            message: document.getElementById('leadMessage').value,
-          });
-          persist();
-          applyState();
-          e.target.reset();
-          document.getElementById('leadNotice').classList.remove('hidden');
-        };
-
-        document.getElementById('adminLoginForm').onsubmit = function (e) {
-          e.preventDefault();
-          if (document.getElementById('adminPass').value === 'genolead2026') {
-            state.adminAuthed = true;
-            document.getElementById('adminError').textContent = '';
-            showAdmin(true);
-          } else {
-            document.getElementById('adminError').textContent = 'Mot de passe incorrect.';
-          }
-        };
-
-        document.getElementById('adminLogoFile').onchange = function (e) {
-          var file = e.target.files && e.target.files[0];
-          if (!file) return;
-          var reader = new FileReader();
-          reader.onload = function () {
-            state.logo = reader.result;
-            applyState();
-          };
-          reader.readAsDataURL(file);
-        };
-
-        document.getElementById('saveAdminBtn').onclick = function () {
-          state.font = document.getElementById('adminFontSelect').value;
-          state.badge = document.getElementById('adminBadge').value || state.badge;
-          state.title = document.getElementById('adminTitle').value || state.title;
-          state.email = document.getElementById('adminEmail').value || state.email;
-          persist();
-          applyState();
-          document.getElementById('adminSavedNotice').classList.remove('hidden');
-        };
-
-        applyState();
-        if (window.location.hash === '#/admin') {
-          showAdmin(true);
-        }
-      })();
-    </script>
-  </body>
-</html>
+      .
