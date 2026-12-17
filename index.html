@@ -3,11 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="GenoLead accompagne les clubs de billard et entreprises : acquisition digitale, Meta Ads, identité, QR codes et conversion.">
+<meta name="description" content="GenoLead accompagne les entreprises et clubs de billard : acquisition digitale, Meta Ads, identité, QR codes et conversion.">
 <title>GenoLead — Acquisition Digitale, Clubs de Billard & Conversion</title>
 <link id="fav1" rel="icon" type="image/png" sizes="64x64" href="">
 <link id="fav2" rel="shortcut icon" type="image/png" href="">
-<link id="fav3" rel="apple-touch-icon" href="">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -20,12 +19,12 @@ a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}
 .c{width:min(1140px,calc(100% - 40px));margin:0 auto}
 header{position:sticky;top:0;z-index:40;background:rgba(248,247,244,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--bd)}
 .hi{display:flex;align-items:center;justify-content:space-between;height:76px;gap:16px}
-.br{display:inline-flex;align-items:center;gap:11px;background:none;border:0;padding:0;cursor:pointer;font:800 21px var(--fh);color:var(--ink)}
-.br img{width:40px;height:40px;border-radius:10px;object-fit:contain}.br em{font-style:normal;color:var(--or)}
+.br{display:inline-flex;align-items:center;gap:11px;background:none;border:0;padding:0;cursor:pointer;font:800 21px var(--fh);color:var(--ink);white-space:nowrap}
+.br span em{font-style:normal;color:var(--or)}
 nav{display:flex;align-items:center;gap:22px;font-size:14px;font-weight:600;color:#3F3F46}nav a:hover{color:var(--or)}
 .act{display:flex;align-items:center;gap:10px}
 .lsel{border:1px solid var(--bd);border-radius:9px;padding:8px 10px;background:#fff;color:var(--ink);font-weight:700;font-size:13px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 18px;border-radius:11px;font-weight:700;font-size:14px;border:1px solid transparent;cursor:pointer;transition:.2s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 18px;border-radius:11px;font-weight:700;font-size:14px;border:1px solid transparent;cursor:pointer;transition:.2s;white-space:nowrap}
 .bp{background:var(--or);color:#fff}.bp:hover{background:var(--ord);transform:translateY(-1px)}
 .bo{background:#fff;color:var(--ink);border-color:var(--bd)}.bo:hover{border-color:var(--or);color:var(--or)}
 .bw{background:var(--wa);color:#fff}.bw:hover{background:var(--wad)}
@@ -95,7 +94,17 @@ footer{background:#171717;color:#D4D4D8;padding:46px 0 26px;font-size:13.5px}
 </head>
 <body>
 <header><div class="c hi">
-<button id="homeBtn" type="button" class="br"><img id="hLogo" src="" alt="GenoLead"><span>Geno<em>Lead</em></span></button>
+<button id="homeBtn" type="button" class="br" aria-label="GenoLead accueil">
+  <svg width="40" height="40" viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <rect x="6" y="6" width="116" height="116" rx="28" fill="#171717"/>
+    <g transform="translate(64,64) rotate(-42) translate(-64,-64)">
+      <path d="M26 72 C38 72, 42 51, 54 51 C66 51, 70 77, 82 77 C88 77, 92 73, 95 69" stroke="#E51B23" stroke-width="6" stroke-linecap="round"/>
+      <path d="M26 56 C38 56, 42 77, 54 77 C66 77, 70 51, 82 51 C88 51, 92 54, 97 57" stroke="#FF6B1A" stroke-width="6" stroke-linecap="round"/>
+      <polygon points="93,46 109,58 92,65" fill="#FF6B1A"/>
+    </g>
+  </svg>
+  <span>Geno<em>Lead</em></span>
+</button>
 <nav id="pNav">
   <a href="#home" data-i="n_home">Accueil</a>
   <a href="#services" data-i="n_srv">Services</a>
@@ -105,54 +114,4 @@ footer{background:#171717;color:#D4D4D8;padding:46px 0 26px;font-size:13.5px}
 </nav>
 <div class="act">
   <select id="langSel" class="lsel" aria-label="Langue"><option value="fr">FR</option><option value="en">EN</option><option value="ar">AR</option></select>
-  <a href="#contact" class="btn bp" data-i="n_cta">Diagnostic gratuit</a>
-  <button id="menuBtn" type="button" class="mtog" aria-label="Menu">☰</button>
-</div>
-</div></header>
-
-<main id="pubView">
-<section class="hero" id="home"><div class="c hg">
-<div>
-  <span class="eyebrow" data-i="h_tag">Agence d'acquisition digitale</span>
-  <h1 data-i="h_tit">Transformez votre présence digitale en <span>opportunités commerciales.</span></h1>
-  <p class="sub" data-i="h_sub">GenoLead accompagne les entreprises et clubs de billard grâce à des campagnes ciblées, des solutions QR/tables et des parcours de conversion performants.</p>
-  <div class="hbtns">
-    <a href="#contact" class="btn bp" data-i="h_cta1">Demander un diagnostic gratuit</a>
-    <a href="#services" class="btn bo" data-i="h_cta2">Découvrir nos services</a>
-  </div>
-</div>
-<div class="hv">
-  <div class="dash">
-    <div class="dtop"><strong data-i="d_tit">Vue d'ensemble des performances</strong><span class="dstat" data-i="d_st">Illustration</span></div>
-    <div class="dnum">360°</div>
-    <div class="chart"><i class="bar"></i><i class="bar"></i><i class="bar"></i><i class="bar"></i><i class="bar"></i><i class="bar"></i><i class="bar"></i></div>
-    <div class="drow">
-      <div class="mstat"><strong>ADS</strong><span data-i="d_s1">Campagnes</span></div>
-      <div class="mstat"><strong>LEADS</strong><span data-i="d_s2">Prospects</span></div>
-      <div class="mstat"><strong>ROI</strong><span data-i="d_s3">Suivi</span></div>
-    </div>
-  </div>
-  <div class="fcards">
-    <div class="fcard">✦ <span data-i="f1">Stratégie sur mesure</span><small data-i="f1s">Selon vos objectifs</small></div>
-    <div class="fcard">◎ <span data-i="f2">Conversion</span><small data-i="f2s">Du clic au contact</small></div>
-  </div>
-</div>
-</div></section>
-
-<section id="services"><div class="c">
-<div class="sh"><span class="eyebrow" data-i="s_tag">Nos expertises</span><h2 data-i="s_tit">Les bons leviers pour accélérer votre croissance.</h2></div>
-<div class="g4">
-  <div class="cd"><div class="ico">◈</div><h3>Social Media Advertising</h3><p data-i="s1">Campagnes Meta Ads, TikTok Ads et LinkedIn Ads structurées selon votre marché.</p></div>
-  <div class="cd"><div class="ico">◎</div><h3>Lead Generation</h3><p data-i="s2">Acquisition et qualification de prospects réellement intéressés par votre offre.</p></div>
-  <div class="cd"><div class="ico">✳</div><h3 data-i="s3t">Création & Identité</h3><p data-i="s3">Logos, chartes visuelles, créas publicitaires et contenus adaptés à votre audience.</p></div>
-  <div class="cd"><div class="ico">↗</div><h3 data-i="s4t">Conversion WhatsApp</h3><p data-i="s4">Parcours fluide entre publicité, prise de contact et échange commercial.</p></div>
-</div>
-</div></section>
-
-<section id="industries" style="background:var(--alt)"><div class="c">
-<div class="sh"><span class="eyebrow" data-i="i_tag">Secteurs d'activité</span><h2 data-i="i_tit">Une stratégie adaptée à votre réalité métier.</h2></div>
-<div class="g4">
-  <div class="cd"><h3 data-i="i1t">Loisirs & Clubs de Billard</h3><p data-i="i1">Suivi des tables, alertes de tour, menus QR et campagnes locales pour remplir vos créneaux.</p></div>
-  <div class="cd"><h3 data-i="i2t">Restaurants & Hôtellerie</h3><p data-i="i2">Développer les réservations, commandes et visibilité locale de votre établissement.</p></div>
-  <div class="cd"><h3 data-i="i3t">Santé & Cabinets</h3><p data-i="i3">Faciliter les demandes d'information et prises de rendez-vous dans le respect déontologique.</p></div>
-  <div class="cd"><h3 data-i="i4t">Entreprises & B2B</h3><p data-i="i4">Renforcer votre présence
+  <a href="#contact" class="btn bp"
