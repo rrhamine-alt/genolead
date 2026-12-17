@@ -62,4 +62,582 @@
     .menu-toggle{display:none;border:0;background:transparent;color:var(--navy);font-size:1.7rem;cursor:pointer}
     /* Hero */
     .hero{position:relative;overflow:hidden;padding:88px 0 86px;background:linear-gradient(120deg,#F8F7F4 0%,#FFFFFF 58%,#FFF4EC 100%)}
-    .hero:before{content:"";position:absolute;width:580px;height:580px;border:1
+    .hero:before{content:"";position:absolute;width:580px;height:580px;border:1px solid rgba(255,107,26,.12);border-radius:50%;right:-180px;top:-230px;box-shadow:0 0 0 55px rgba(255,107,26,.025),0 0 0 110px rgba(255,107,26,.02)}
+    .hero-grid{position:relative;display:grid;grid-template-columns:1.08fr .92fr;gap:58px;align-items:center}
+    .hero-copy .eyebrow{margin-bottom:24px}
+    .hero-copy h1 span{color:var(--blue)}
+    .hero-copy>p{font-size:1.1rem;max-width:610px;margin:24px 0 30px}
+    .hero-buttons{display:flex;gap:12px;flex-wrap:wrap}
+    .hero-proof{display:flex;align-items:center;gap:13px;margin-top:34px;color:var(--muted);font-size:.82rem;font-weight:600}
+    .proof-dot{width:9px;height:9px;background:#2da77b;border-radius:50%;box-shadow:0 0 0 5px rgba(45,167,123,.12)}
+    .hero-visual{min-height:440px;position:relative;display:grid;place-items:center}
+    .visual-glow{position:absolute;width:360px;height:360px;background:#FFE4D3;border-radius:50%;filter:blur(2px)}
+    .dashboard{position:relative;width:min(100%,440px);padding:24px;background:rgba(255,255,255,.94);border:1px solid #fff;border-radius:26px;box-shadow:0 30px 80px rgba(23,23,23,.12);transform:rotate(2deg)}
+    .dash-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}
+    .dash-label{font-size:.8rem;font-weight:800;color:var(--navy)}
+    .dash-status{font-size:.68rem;color:#E55A0D;background:#FFF2EA;padding:6px 10px;border-radius:30px;font-weight:700}
+    .dash-number{font:700 2.45rem Sora;color:var(--navy);letter-spacing:-.06em}
+    .dash-caption{font-size:.75rem;color:var(--muted)}
+    .chart{height:145px;display:flex;align-items:end;gap:10px;padding:18px 5px 0;border-bottom:1px solid var(--line);margin:15px 0 20px}
+    .bar{flex:1;border-radius:7px 7px 2px 2px;background:linear-gradient(180deg,#FF9A5C,#FF6B1A);min-height:22%}
+    .bar:nth-child(1){height:34%}.bar:nth-child(2){height:48%}.bar:nth-child(3){height:41%}.bar:nth-child(4){height:63%}.bar:nth-child(5){height:57%}.bar:nth-child(6){height:82%}.bar:nth-child(7){height:100%}
+    .dash-bottom{display:flex;justify-content:space-between;gap:12px}
+    .mini-stat{background:var(--bg);padding:12px;border-radius:12px;flex:1}
+    .mini-stat strong{display:block;color:var(--navy);font:700 1.05rem Sora}
+    .mini-stat span{font-size:.68rem;color:var(--muted)}
+    .float-card{position:absolute;background:#fff;padding:14px 17px;border-radius:14px;box-shadow:var(--shadow);font-size:.78rem;font-weight:700;color:var(--navy);border:1px solid var(--line)}
+    .float-card small{display:block;color:var(--muted);font-weight:500}
+    .float-one{left:-10px;bottom:52px}.float-two{right:-8px;top:48px}
+    /* trust strip */
+    .trust{padding:24px 0;border-bottom:1px solid var(--line);border-top:1px solid var(--line);background:#fff}
+    .trust-inner{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+    .trust-inner span{font-size:.82rem;color:#71717A;font-weight:650}
+    .trust-tags{display:flex;gap:12px;flex-wrap:wrap}
+    .trust-tags b{font-size:.77rem;color:#3F3F46;background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:8px 12px}
+    /* Cards */
+    .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+    .service-card,.industry-card{border:1px solid var(--line);border-radius:var(--radius);padding:26px;background:#fff;transition:.28s ease}
+    .service-card:hover,.industry-card:hover{transform:translateY(-7px);box-shadow:var(--shadow);border-color:#FFD4BC}
+    .icon-box{width:48px;height:48px;display:grid;place-items:center;background:var(--blue-light);color:var(--blue);border-radius:14px;font-size:1.25rem;margin-bottom:22px}
+    .service-card h3{margin-bottom:11px}
+    .service-card p{font-size:.9rem;min-height:88px}
+    .service-card .text-link{margin-top:20px;font-size:.84rem}
+    /* industries */
+    .industries{background:var(--surface)}
+    .industry-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+    .industry-card{padding:0;overflow:hidden}
+    .industry-image{height:170px;background:linear-gradient(135deg,#2d2d30,#171717);position:relative;overflow:hidden}
+    .industry-image img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+    .industry-card:hover .industry-image img{transform:scale(1.06)}
+    .industry-body{padding:22px}
+    .industry-body h3{margin-bottom:10px}
+    .industry-body p{font-size:.86rem;min-height:82px}
+    .industry-body .text-link{font-size:.82rem;margin-top:15px}
+    /* why */
+    .why-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:80px;align-items:center}
+    .why-panel{background:var(--navy);color:#fff;border-radius:28px;padding:38px;position:relative;overflow:hidden}
+    .why-panel:after{content:"";position:absolute;width:250px;height:250px;border:1px solid rgba(255,255,255,.12);border-radius:50%;right:-100px;bottom:-110px;box-shadow:0 0 0 35px rgba(255,255,255,.03),0 0 0 70px rgba(255,255,255,.02)}
+    .why-panel .eyebrow{color:#FF9A5C}
+    .why-panel h2{margin:18px 0}
+    .why-panel p{color:#D4D4D8}
+    .why-list{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+    .why-item{display:flex;gap:14px}
+    .check{flex:0 0 30px;height:30px;border-radius:9px;background:var(--blue-light);color:var(--blue);display:grid;place-items:center;font-weight:800}
+    .why-item h3{font-size:1rem;margin:3px 0 7px}
+    .why-item p{font-size:.85rem}
+    /* method */
+    .method{background:#fff}
+    .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+    .step{padding:24px 22px;border-top:2px solid #FFD4BC;position:relative}
+    .step-number{font:700 2.2rem Sora;color:var(--blue);opacity:.5;letter-spacing:-.06em}
+    .step h3{margin:15px 0 10px}
+    .step p{font-size:.88rem}
+    /* case study */
+    .case{display:grid;grid-template-columns:1fr 1fr;gap:42px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:28px;padding:24px}
+    .case-art{min-height:310px;border-radius:20px;background:linear-gradient(135deg,#171717,#FF6B1A);display:grid;place-items:center;color:white;padding:30px;text-align:center}
+    .case-art strong{font:700 clamp(2.4rem,5vw,4rem) Sora;display:block}
+    .case-art span{color:#FFE8D9;font-size:.88rem}
+    .case-copy{padding:18px 24px 18px 0}
+    .case-copy h3{font-size:1.65rem;margin:15px 0}
+    .case-copy p{margin-bottom:20px}
+    .case-note{font-size:.78rem;color:#71717A}
+    /* FAQ */
+    .faq-wrap{max-width:820px;margin:auto}
+    details{border-bottom:1px solid var(--line);padding:21px 0}
+    summary{font-weight:700;color:var(--navy);cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px}
+    summary:after{content:"+";font-size:1.3rem;color:var(--blue)}
+    details[open] summary:after{content:"−"}
+    details p{padding:14px 34px 0 0;font-size:.92rem}
+    /* contact */
+    .contact{background:var(--navy);color:#fff}
+    .contact-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:70px;align-items:start}
+    .contact .eyebrow{color:#FF9A5C}
+    .contact h2{margin:17px 0}
+    .contact-copy p{color:#D4D4D8;margin-bottom:28px}
+    .contact-info{display:grid;gap:14px;color:#F4F4F5;font-size:.9rem}
+    .contact-info span{color:#A1A1AA;margin-right:9px}
+    .contact-form{background:#fff;color:var(--ink);padding:30px;border-radius:22px}
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .field{display:grid;gap:7px}
+    .field.full{grid-column:1/-1}
+    .field label{font-size:.78rem;font-weight:700;color:#3F3F46}
+    .field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:12px 13px;outline:none;color:var(--ink);background:#FCFBF9}
+    .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(255,107,26,.12)}
+    .field textarea{min-height:110px;resize:vertical}
+    .contact-form .btn{width:100%;margin-top:18px}
+    .form-hint{font-size:.74rem;color:#71717A;margin-top:10px}
+    .ok-msg{margin-top:12px;padding:11px 13px;border-radius:10px;background:#ECFDF5;border:1px solid #A7F3D0;color:#065F46;font-size:.82rem;font-weight:600}
+    /* footer */
+    footer{background:#0E0E10;color:#fff;padding:44px 0 24px}
+    .footer-top{display:flex;justify-content:space-between;gap:30px;align-items:flex-start;padding-bottom:32px}
+    .footer-brand p{color:#A1A1AA;max-width:340px;font-size:.87rem;margin-top:12px}
+    .social-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+    .social-row a{padding:6px 12px;border-radius:99px;background:rgba(255,255,255,.1);color:#fff;font-size:.76rem;font-weight:600}
+    .social-row a:hover{background:var(--blue)}
+    .footer-links{display:flex;gap:22px;flex-wrap:wrap;color:#D4D4D8;font-size:.84rem}
+    .footer-bottom{border-top:1px solid rgba(255,255,255,.12);padding-top:20px;display:flex;justify-content:space-between;gap:20px;color:#A1A1AA;font-size:.76rem}
+    .whatsapp{position:fixed;right:22px;bottom:22px;z-index:45;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:#25D366;color:white;box-shadow:0 10px 30px rgba(37,211,102,.35);transition:.2s}
+    .whatsapp:hover{background:#1EBE5D;transform:translateY(-4px)}
+    .hd{display:none!important}
+    .reveal{opacity:0;transform:translateY(18px);transition:opacity .65s ease,transform .65s ease}
+    .reveal.visible{opacity:1;transform:none}
+    [dir="rtl"]{font-family:Inter,Arial,sans-serif}
+    [dir="rtl"] .eyebrow:before{display:none}
+    [dir="rtl"] .eyebrow:after{content:"";width:22px;height:2px;background:var(--blue)}
+    [dir="rtl"] .why-item{flex-direction:row-reverse}
+    [dir="rtl"] .case-copy{padding:18px 0 18px 24px}
+    [dir="rtl"] .field{text-align:right}
+    @media(max-width:980px){
+      .nav-links{gap:15px}.nav-links a{font-size:.78rem}
+      .hero-grid{gap:25px}.cards,.industry-grid{grid-template-columns:repeat(2,1fr)}
+      .why-grid,.contact-grid{gap:35px}
+    }
+    @media(max-width:760px){
+      .header{height:72px}.container{width:min(var(--max),calc(100% - 32px))}
+      .menu-toggle{display:block}.nav-actions .btn{display:none}
+      .nav-links{display:none;position:fixed;inset:72px 0 auto;background:var(--bg);padding:22px 24px 28px;box-shadow:0 20px 30px rgba(23,23,23,.12);flex-direction:column;align-items:stretch;gap:0}
+      .nav-links.open{display:flex}.nav-links a{padding:13px 0;border-bottom:1px solid var(--line);font-size:.95rem}
+      .nav-actions{margin-left:auto}.nav{gap:12px}
+      .hero{padding:64px 0 54px}.hero-grid{grid-template-columns:1fr}
+      .hero-visual{min-height:370px;margin-top:8px}.dashboard{max-width:400px}
+      .float-one{left:0;bottom:20px}.float-two{right:0;top:24px}
+      .section{padding:74px 0}.section-head{margin-bottom:32px}
+      .cards,.industry-grid{grid-template-columns:1fr 1fr}
+      .why-grid,.contact-grid{grid-template-columns:1fr}
+      .why-list{gap:22px}.steps{grid-template-columns:1fr 1fr}
+      .case{grid-template-columns:1fr;gap:18px}.case-copy{padding:10px}
+      .contact-form{padding:22px}
+      .footer-top,.footer-bottom{flex-direction:column}
+    }
+    @media(max-width:480px){
+      h1{font-size:2.35rem}.hero-copy>p{font-size:1rem}
+      .hero-buttons .btn{width:100%}.hero-visual{min-height:330px}
+      .dashboard{padding:18px}.dash-number{font-size:2rem}
+      .float-card{font-size:.68rem;padding:10px 12px}
+      .cards,.industry-grid,.why-list,.steps,.form-grid{grid-template-columns:1fr}
+      .service-card p,.industry-body p{min-height:0}
+      .field.full{grid-column:auto}
+      .trust-inner{align-items:flex-start;flex-direction:column}
+      .footer-links{gap:14px}
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container nav">
+      <a class="logo" href="#home" id="logoHome" aria-label="GenoLead accueil">
+        <svg width="38" height="38" viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="6" y="6" width="116" height="116" rx="28" fill="#171717"/>
+          <g transform="translate(64,64) rotate(-42) translate(-64,-64)">
+            <path d="M26 72 C38 72, 42 51, 54 51 C66 51, 70 77, 82 77 C88 77, 92 73, 95 69" stroke="#E51B23" stroke-width="6" stroke-linecap="round"/>
+            <path d="M26 56 C38 56, 42 77, 54 77 C66 77, 70 51, 82 51 C88 51, 92 54, 97 57" stroke="#FF6B1A" stroke-width="6" stroke-linecap="round"/>
+            <polygon points="93,46 109,58 92,65" fill="#FF6B1A"/>
+          </g>
+        </svg>
+        Geno<span>Lead</span>.
+      </a>
+      <nav class="nav-links" id="navLinks" aria-label="Navigation principale">
+        <a href="#home" data-i18n="nav_home">Accueil</a>
+        <a href="#services" data-i18n="nav_services">Services</a>
+        <a href="#industries" data-i18n="nav_industries">Secteurs</a>
+        <a href="#method" data-i18n="nav_method">Méthode</a>
+        <a href="#results" data-i18n="nav_results">Approche</a>
+        <a href="#contact" data-i18n="nav_contact">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <select class="lang-select" id="language" aria-label="Choisir la langue">
+          <option value="fr">FR</option><option value="en">EN</option><option value="ar">AR</option>
+        </select>
+        <a class="btn btn-primary" href="#contact" data-i18n="nav_cta">Parlons de votre projet</a>
+      </div>
+      <button class="menu-toggle" id="menuToggle" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <main id="pubView">
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <span class="eyebrow" data-i18n="hero_tag">Agence d'acquisition digitale</span>
+          <h1 data-i18n="hero_title">Transformez votre présence digitale en <span>opportunités commerciales.</span></h1>
+          <p data-i18n="hero_text">GenoLead accompagne les entreprises et clubs de billard grâce à des stratégies d'acquisition digitale, des campagnes ciblées, des solutions QR/tables et des parcours de conversion performants.</p>
+          <div class="hero-buttons">
+            <a class="btn btn-primary" href="#contact" data-i18n="hero_cta">Demander un diagnostic gratuit ↗</a>
+            <a class="btn btn-outline" href="#services" data-i18n="hero_secondary">Découvrir nos services</a>
+          </div>
+          <div class="hero-proof"><span class="proof-dot"></span><span data-i18n="hero_proof">Une approche orientée stratégie, performance et croissance.</span></div>
+        </div>
+        <div class="hero-visual reveal" aria-label="Illustration d'un tableau de bord marketing">
+          <div class="visual-glow"></div>
+          <div class="dashboard">
+            <div class="dash-top"><span class="dash-label" data-i18n="dash_title">Vue d'ensemble des performances</span><span class="dash-status" data-i18n="dash_status">Illustration</span></div>
+            <div class="dash-caption" data-i18n="dash_caption">Pilotage de l'acquisition digitale</div>
+            <div class="dash-number">360°</div>
+            <div class="chart" aria-hidden="true"><i class="bar"></i><i class="bar"></i><i class="bar"></i><i class="bar"></i><i class="bar"></i><i class="bar"></i><i class="bar"></i></div>
+            <div class="dash-bottom">
+              <div class="mini-stat"><strong>ADS</strong><span data-i18n="dash_stat1">Campagnes ciblées</span></div>
+              <div class="mini-stat"><strong>LEADS</strong><span data-i18n="dash_stat2">Prospects qualifiés</span></div>
+              <div class="mini-stat"><strong>ROI</strong><span data-i18n="dash_stat3">Suivi continu</span></div>
+            </div>
+          </div>
+          <div class="float-card float-one">✦ <span data-i18n="float_one">Stratégie sur mesure</span><small data-i18n="float_one_sub">Selon vos objectifs</small></div>
+          <div class="float-card float-two">◎ <span data-i18n="float_two">Conversion</span><small data-i18n="float_two_sub">Du clic au contact</small></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="trust">
+      <div class="container trust-inner">
+        <span data-i18n="trust_title">Des leviers digitaux au service de votre développement</span>
+        <div class="trust-tags"><b>Meta Ads</b><b>TikTok Ads</b><b>LinkedIn Ads</b><b>WhatsApp Business</b><b>Lead Generation</b></div>
+      </div>
+    </div>
+
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow" data-i18n="services_tag">Nos expertises</span>
+          <h2 data-i18n="services_title">Les bons leviers pour accélérer votre croissance.</h2>
+          <p data-i18n="services_text">Nous combinons stratégie, créativité et performance pour transformer vos actions digitales en opportunités concrètes.</p>
+        </div>
+        <div class="cards">
+          <article class="service-card reveal"><div class="icon-box">◈</div><h3 data-i18n="service1_title">Social Media Advertising</h3><p data-i18n="service1_text">Conception et pilotage de campagnes Meta, TikTok et LinkedIn Ads adaptées à votre marché et à vos objectifs.</p><a class="text-link" href="#contact" data-i18n="learn_more">En savoir plus ↗</a></article>
+          <article class="service-card reveal"><div class="icon-box">◎</div><h3 data-i18n="service2_title">Lead Generation</h3><p data-i18n="service2_text">Mise en place de parcours pour attirer, capter et qualifier des prospects réellement intéressés par votre offre.</p><a class="text-link" href="#contact" data-i18n="learn_more">En savoir plus ↗</a></article>
+          <article class="service-card reveal"><div class="icon-box">✳</div><h3 data-i18n="service3_title">Création & contenu</h3><p data-i18n="service3_text">Création de concepts, visuels et contenus publicitaires cohérents avec votre marque et votre audience.</p><a class="text-link" href="#contact" data-i18n="learn_more">En savoir plus ↗</a></article>
+          <article class="service-card reveal"><div class="icon-box">↗</div><h3 data-i18n="service4_title">Conversion WhatsApp</h3><p data-i18n="service4_text">Optimisation du passage entre la publicité, la prise de contact et la conversation commerciale.</p><a class="text-link" href="#contact" data-i18n="learn_more">En savoir plus ↗</a></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section industries" id="industries">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow" data-i18n="industries_tag">Secteurs d'activité</span>
+          <h2 data-i18n="industries_title">Une stratégie adaptée à votre réalité métier.</h2>
+          <p data-i18n="industries_text">Chaque secteur a ses propres enjeux. Nous adaptons les messages, les audiences et les parcours de conversion à votre activité.</p>
+        </div>
+        <div class="industry-grid">
+          <article class="industry-card reveal">
+            <div class="industry-image"><img src="https://images.unsplash.com/photo-1606092195730-5d7b9af1efc5?auto=format&fit=crop&w=900&q=80" alt="Salle de billard et loisirs" loading="lazy"></div>
+            <div class="industry-body"><h3 data-i18n="industry2_title">Loisirs & Clubs de Billard</h3><p data-i18n="industry2_text">Suivi des tables, alertes de tour, menus QR et campagnes locales pour remplir vos créneaux.</p><a href="#contact" class="text-link" data-i18n="industry_link">Parlons de votre activité ↗</a></div>
+          </article>
+          <article class="industry-card reveal">
+            <div class="industry-image"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=900&q=80" alt="Restaurant contemporain" loading="lazy"></div>
+            <div class="industry-body"><h3 data-i18n="industry1_title">Restaurants & hôtellerie</h3><p data-i18n="industry1_text">Développer les réservations, les commandes et la fidélisation de votre clientèle.</p><a href="#contact" class="text-link" data-i18n="industry_link">Parlons de votre activité ↗</a></div>
+          </article>
+          <article class="industry-card reveal">
+            <div class="industry-image"><img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=900&q=80" alt="Cabinet de santé moderne" loading="lazy"></div>
+            <div class="industry-body"><h3 data-i18n="industry3_title">Santé & cabinets</h3><p data-i18n="industry3_text">Faciliter les demandes d'information et les prises de rendez-vous dans le respect de votre déontologie.</p><a href="#contact" class="text-link" data-i18n="industry_link">Parlons de votre activité ↗</a></div>
+          </article>
+          <article class="industry-card reveal">
+            <div class="industry-image"><img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=900&q=80" alt="Bureau professionnel" loading="lazy"></div>
+            <div class="industry-body"><h3 data-i18n="industry4_title">Entreprises & B2B</h3><p data-i18n="industry4_text">Renforcer votre visibilité, générer des contacts professionnels et soutenir votre prospection.</p><a href="#contact" class="text-link" data-i18n="industry_link">Parlons de votre activité ↗</a></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="results">
+      <div class="container why-grid">
+        <div class="why-panel reveal">
+          <span class="eyebrow" data-i18n="why_tag">Pourquoi GenoLead</span>
+          <h2 data-i18n="why_title">Le digital doit servir vos objectifs business.</h2>
+          <p data-i18n="why_text">Notre approche part de vos enjeux commerciaux pour construire des actions digitales utiles, mesurables et cohérentes avec votre marque.</p>
+        </div>
+        <div class="why-list">
+          <div class="why-item reveal"><span class="check">✓</span><div><h3 data-i18n="why1_title">Stratégie personnalisée</h3><p data-i18n="why1_text">Des recommandations alignées sur votre activité et vos priorités.</p></div></div>
+          <div class="why-item reveal"><span class="check">✓</span><div><h3 data-i18n="why2_title">Ciblage pertinent</h3><p data-i18n="why2_text">Des audiences pensées selon vos clients et votre zone de marché.</p></div></div>
+          <div class="why-item reveal"><span class="check">✓</span><div><h3 data-i18n="why3_title">Suivi des performances</h3><p data-i18n="why3_text">Des indicateurs clairs pour comprendre et améliorer les campagnes.</p></div></div>
+          <div class="why-item reveal"><span class="check">✓</span><div><h3 data-i18n="why4_title">Optimisation continue</h3><p data-i18n="why4_text">Des ajustements guidés par les données et les retours terrain.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section method" id="method">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow" data-i18n="method_tag">Notre méthode</span>
+          <h2 data-i18n="method_title">Une démarche claire, de l'idée aux résultats.</h2>
+          <p data-i18n="method_text">Un processus structuré pour avancer avec méthode, transparence et agilité.</p>
+        </div>
+        <div class="steps">
+          <article class="step reveal"><div class="step-number">01</div><h3 data-i18n="step1_title">Découverte & analyse</h3><p data-i18n="step1_text">Comprendre votre offre, vos clients, votre marché et vos objectifs.</p></article>
+          <article class="step reveal"><div class="step-number">02</div><h3 data-i18n="step2_title">Stratégie & planification</h3><p data-i18n="step2_text">Définir les canaux, les messages, les audiences et les indicateurs.</p></article>
+          <article class="step reveal"><div class="step-number">03</div><h3 data-i18n="step3_title">Lancement des campagnes</h3><p data-i18n="step3_text">Déployer les actions et vérifier le bon fonctionnement du parcours.</p></article>
+          <article class="step reveal"><div class="step-number">04</div><h3 data-i18n="step4_title">Mesure & optimisation</h3><p data-i18n="step4_text">Analyser les données et améliorer progressivement les performances.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="case reveal">
+          <div class="case-art"><div><strong>GROW<br>WITH PURPOSE.</strong><span data-i18n="case_visual">Une croissance construite sur la stratégie et la mesure.</span></div></div>
+          <div class="case-copy">
+            <span class="eyebrow" data-i18n="case_tag">Notre engagement</span>
+            <h3 data-i18n="case_title">Pas de promesses irréalistes. Une méthode, des objectifs et de la transparence.</h3>
+            <p data-i18n="case_text">Chaque projet commence par un échange pour comprendre vos besoins et identifier les leviers les plus pertinents. Les objectifs et les indicateurs sont définis ensemble.</p>
+            <span class="case-note" data-i18n="case_note">Les exemples de visuels sont illustratifs. Les résultats dépendent du marché, de l'offre et du budget.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-head reveal" style="margin-inline:auto;text-align:center">
+          <span class="eyebrow" data-i18n="faq_tag">Questions fréquentes</span>
+          <h2 data-i18n="faq_title">Vous souhaitez en savoir plus ?</h2>
+          <p data-i18n="faq_text">Quelques réponses pour mieux comprendre notre accompagnement.</p>
+        </div>
+        <div class="faq-wrap reveal">
+          <details><summary data-i18n="faq1_q">Quels types d'entreprises accompagnez-vous ?</summary><p data-i18n="faq1_a">Nous pouvons étudier des projets dans la restauration, les loisirs et clubs de billard, les services, la santé et le B2B.</p></details>
+          <details><summary data-i18n="faq2_q">Quel budget faut-il prévoir pour les campagnes ?</summary><p data-i18n="faq2_a">Le budget dépend du secteur, de la zone ciblée et des objectifs. Il est défini après un diagnostic.</p></details>
+          <details><summary data-i18n="faq3_q">En combien de temps peut-on lancer une campagne ?</summary><p data-i18n="faq3_a">Le délai dépend de la préparation des contenus, des accès publicitaires et de la validation de la stratégie.</p></details>
+          <details><summary data-i18n="faq4_q">Comment suivre les performances ?</summary><p data-i18n="faq4_a">Les indicateurs sont choisis selon vos objectifs : demandes reçues, coût par contact, qualité des prospects ou conversions.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact">
+      <div class="container contact-grid">
+        <div class="contact-copy reveal">
+          <span class="eyebrow" data-i18n="contact_tag">Parlons de votre projet</span>
+          <h2 data-i18n="contact_title">Prêt à développer votre acquisition digitale ?</h2>
+          <p data-i18n="contact_text">Présentez-nous votre activité et vos objectifs. Nous reviendrons vers vous pour échanger sur les opportunités possibles.</p>
+          <div class="contact-info">
+            <div><span>✉</span><a href="mailto:contact@genolead.org">contact@genolead.org</a></div>
+            <div><span>◎</span><span data-i18n="contact_whatsapp">Contact WhatsApp direct disponible</span></div>
+            <div><span>⌖</span><span>Casablanca, Maroc</span></div>
+          </div>
+        </div>
+        <form class="contact-form reveal" id="contactForm">
+          <div class="form-grid">
+            <div class="field"><label for="name" data-i18n="form_name">Nom complet *</label><input id="name" name="name" required autocomplete="name" placeholder="Votre nom"></div>
+            <div class="field"><label for="company" data-i18n="form_company">Entreprise</label><input id="company" name="company" autocomplete="organization" placeholder="Nom de votre entreprise"></div>
+            <div class="field"><label for="email" data-i18n="form_email">Adresse e-mail *</label><input id="email" name="email" type="email" required autocomplete="email" placeholder="nom@entreprise.com"></div>
+            <div class="field"><label for="phone" data-i18n="form_phone">Téléphone / WhatsApp</label><input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="+212 ..."></div>
+            <div class="field full"><label for="service" data-i18n="form_service">Service souhaité</label><select id="service" name="service"><option value="" data-i18n="form_choose">Choisir un service</option><option>Solution Club de Billard (Tables & QR)</option><option>Social Media Advertising</option><option>Lead Generation</option><option>Création & contenu</option><option>WhatsApp Business</option><option>Autre</option></select></div>
+            <div class="field full"><label for="message" data-i18n="form_message">Parlez-nous de votre projet *</label><textarea id="message" name="message" required placeholder="Vos objectifs, vos besoins..."></textarea></div>
+          </div>
+          <button class="btn btn-primary" type="submit" data-i18n="form_submit">Envoyer ma demande ↗</button>
+          <div id="okMsg" class="ok-msg hd">Votre demande a bien été enregistrée. Merci !</div>
+          <p class="form-hint" data-i18n="form_hint">Traitement confidentiel conformément au RGPD et à la Loi n° 09-08.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ESPACE SUPER ADMIN MASQUE (UNIQUEMENT VIA #/admin) -->
+  <section id="admView" class="section hd" style="min-height:72vh">
+    <div class="container">
+      <div id="admLogin" style="max-width:420px;margin:20px auto;background:#fff;border:1px solid var(--line);border-radius:20px;padding:28px">
+        <span class="eyebrow">Super Admin</span>
+        <h2 style="font-size:1.7rem;margin:10px 0 18px">Connexion Back-Office</h2>
+        <form id="admLoginForm">
+          <div class="field"><label for="admPass">Mot de passe</label><input id="admPass" type="password" required placeholder="Mot de passe"></div>
+          <button type="submit" class="btn btn-primary" style="width:100%;margin-top:14px">Se connecter</button>
+          <div id="admErr" style="color:#DC2626;font-size:.82rem;margin-top:8px"></div>
+        </form>
+      </div>
+      <div id="admPanel" class="hd">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:24px">
+          <div><span class="eyebrow">Super Admin • Supabase</span><h2 style="font-size:2rem;margin-top:6px">Paramètres & Leads</h2></div>
+          <button id="exitAdmBtn" type="button" class="btn btn-outline">Retour au site</button>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:24px">
+          <div style="background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px">
+            <h3 style="margin-bottom:14px">Réseaux & WhatsApp</h3>
+            <div class="field"><label for="admWa">Numéro WhatsApp (masqué, format 2126...)</label><input id="admWa" type="text"></div>
+            <div class="field" style="margin-top:10px"><label for="admFb">Lien Facebook</label><input id="admFb" type="text"></div>
+            <div class="field" style="margin-top:10px"><label for="admIg">Lien Instagram</label><input id="admIg" type="text"></div>
+            <div class="field" style="margin-top:10px"><label for="admTk">Lien TikTok</label><input id="admTk" type="text"></div>
+            <button id="saveAdm" type="button" class="btn btn-primary" style="margin-top:16px">Enregistrer</button>
+            <div id="admOk" class="ok-msg hd">Paramètres sauvegardés.</div>
+          </div>
+          <div style="background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px">
+            <h3>Demandes reçues (<span id="lCnt">0</span>)</h3>
+            <p id="sbStat" style="font-size:.78rem;margin:6px 0 12px"></p>
+            <div id="lList" style="font-size:.86rem;color:var(--muted);max-height:360px;overflow:auto">Aucune demande.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="logo" href="#home" style="color:#fff">Geno<span>Lead</span>.</a>
+          <p data-i18n="footer_text">Stratégie digitale, acquisition et conversion au service de votre croissance.</p>
+          <div class="social-row">
+            <a id="lkFb" href="https://facebook.com" target="_blank" rel="noopener">Facebook</a>
+            <a id="lkIg" href="https://instagram.com" target="_blank" rel="noopener">Instagram</a>
+            <a id="lkTk" href="https://tiktok.com" target="_blank" rel="noopener">TikTok</a>
+          </div>
+        </div>
+        <div class="footer-links">
+          <a href="#services" data-i18n="nav_services">Services</a>
+          <a href="#industries" data-i18n="nav_industries">Secteurs</a>
+          <a href="#method" data-i18n="nav_method">Méthode</a>
+          <a href="#contact" data-i18n="nav_contact">Contact</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="year"></span> GenoLead (genolead.org). <span data-i18n="copyright">Tous droits réservés.</span></span>
+        <span data-i18n="footer_note">La performance commence par une bonne stratégie.</span>
+      </div>
+    </div>
+  </footer>
+
+  <a class="whatsapp" id="whatsappLink" href="https://wa.me/212600000000" target="_blank" rel="noopener" aria-label="Contacter GenoLead sur WhatsApp">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.6 5.95L0 24l6.33-1.66a11.86 11.86 0 0 0 5.73 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42ZM12.07 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c0 5.46-4.44 9.89-9.89 9.89Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35Z"/></svg>
+  </a>
+
+  <script>
+    (function(){
+      const SB_URL = 'https://qmmvtqofghhqvvvazgkk.supabase.co';
+      const SB_KEY = 'sb_publishable_flEMHFTZ-jYicifoPgIdAg_IQV9Uw8x';
+      let sb = null;
+      try { if (window.supabase) sb = window.supabase.createClient(SB_URL, SB_KEY); } catch(e) {}
+
+      // Favicon PNG généré automatiquement pour la barre de recherche / onglet
+      function makeFavicon(){
+        const cv = document.createElement('canvas'); cv.width = 64; cv.height = 64;
+        const ctx = cv.getContext('2d'); if (!ctx) return '';
+        ctx.beginPath(); ctx.roundRect(4,4,56,56,14); ctx.fillStyle = '#171717'; ctx.fill();
+        ctx.save(); ctx.translate(32,32); ctx.rotate(-42*Math.PI/180); ctx.translate(-32,-32);
+        ctx.lineWidth = 3.5; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.strokeStyle = '#E51B23'; ctx.moveTo(13,36); ctx.bezierCurveTo(19,36,21,25,27,25); ctx.bezierCurveTo(33,25,35,39,41,39); ctx.stroke();
+        ctx.beginPath(); ctx.strokeStyle = '#FF6B1A'; ctx.moveTo(13,28); ctx.bezierCurveTo(19,28,21,39,27,39); ctx.bezierCurveTo(33,39,35,25,41,25); ctx.lineTo(49,28); ctx.stroke();
+        ctx.beginPath(); ctx.fillStyle = '#FF6B1A'; ctx.moveTo(47,23); ctx.lineTo(55,29); ctx.lineTo(46,33); ctx.fill();
+        ctx.restore();
+        return cv.toDataURL('image/png');
+      }
+      const favUrl = makeFavicon();
+      if (favUrl) {
+        document.getElementById('fav1').href = favUrl;
+        document.getElementById('fav2').href = favUrl;
+      }
+
+      const translations = {
+        fr:{nav_home:"Accueil",nav_services:"Services",nav_industries:"Secteurs",nav_method:"Méthode",nav_results:"Approche",nav_contact:"Contact",nav_cta:"Parlons de votre projet",hero_tag:"Agence d'acquisition digitale",hero_title:'Transformez votre présence digitale en <span>opportunités commerciales.</span>',hero_text:"GenoLead accompagne les entreprises et clubs de billard grâce à des stratégies d'acquisition digitale, des campagnes ciblées, des solutions QR/tables et des parcours de conversion performants.",hero_cta:"Demander un diagnostic gratuit ↗",hero_secondary:"Découvrir nos services",hero_proof:"Une approche orientée stratégie, performance et croissance.",dash_title:"Vue d'ensemble des performances",dash_status:"Illustration",dash_caption:"Pilotage de l'acquisition digitale",dash_stat1:"Campagnes ciblées",dash_stat2:"Prospects qualifiés",dash_stat3:"Suivi continu",float_one:"Stratégie sur mesure",float_one_sub:"Selon vos objectifs",float_two:"Conversion",float_two_sub:"Du clic au contact",trust_title:"Des leviers digitaux au service de votre développement",services_tag:"Nos expertises",services_title:"Les bons leviers pour accélérer votre croissance.",services_text:"Nous combinons stratégie, créativité et performance pour transformer vos actions digitales en opportunités concrètes.",service1_title:"Social Media Advertising",service1_text:"Conception et pilotage de campagnes Meta, TikTok et LinkedIn Ads adaptées à votre marché et à vos objectifs.",service2_title:"Lead Generation",service2_text:"Mise en place de parcours pour attirer, capter et qualifier des prospects réellement intéressés par votre offre.",service3_title:"Création & contenu",service3_text:"Création de concepts, visuels et contenus publicitaires cohérents avec votre marque et votre audience.",service4_title:"Conversion WhatsApp",service4_text:"Optimisation du passage entre la publicité, la prise de contact et la conversation commerciale.",learn_more:"En savoir plus ↗",industries_tag:"Secteurs d'activité",industries_title:"Une stratégie adaptée à votre réalité métier.",industries_text:"Chaque secteur a ses propres enjeux. Nous adaptons les messages, les audiences et les parcours de conversion à votre activité.",industry1_title:"Restaurants & hôtellerie",industry1_text:"Développer les réservations, les commandes et la fidélisation de votre clientèle.",industry2_title:"Loisirs & Clubs de Billard",industry2_text:"Suivi des tables, alertes de tour, menus QR et campagnes locales pour remplir vos créneaux.",industry3_title:"Santé & cabinets",industry3_text:"Faciliter les demandes d'information et les prises de rendez-vous dans le respect de votre déontologie.",industry4_title:"Entreprises & B2B",industry4_text:"Renforcer votre visibilité, générer des contacts professionnels et soutenir votre prospection.",industry_link:"Parlons de votre activité ↗",why_tag:"Pourquoi GenoLead",why_title:"Le digital doit servir vos objectifs business.",why_text:"Notre approche part de vos enjeux commerciaux pour construire des actions digitales utiles, mesurables et cohérentes avec votre marque.",why1_title:"Stratégie personnalisée",why1_text:"Des recommandations alignées sur votre activité et vos priorités.",why2_title:"Ciblage pertinent",why2_text:"Des audiences pensées selon vos clients et votre zone de marché.",why3_title:"Suivi des performances",why3_text:"Des indicateurs clairs pour comprendre et améliorer les campagnes.",why4_title:"Optimisation continue",why4_text:"Des ajustements guidés par les données et les retours terrain.",method_tag:"Notre méthode",method_title:"Une démarche claire, de l'idée aux résultats.",method_text:"Un processus structuré pour avancer avec méthode, transparence et agilité.",step1_title:"Découverte & analyse",step1_text:"Comprendre votre offre, vos clients, votre marché et vos objectifs.",step2_title:"Stratégie & planification",step2_text:"Définir les canaux, les messages, les audiences et les indicateurs.",step3_title:"Lancement des campagnes",step3_text:"Déployer les actions et vérifier le bon fonctionnement du parcours.",step4_title:"Mesure & optimisation",step4_text:"Analyser les données et améliorer progressivement les performances.",case_tag:"Notre engagement",case_title:"Pas de promesses irréalistes. Une méthode, des objectifs et de la transparence.",case_text:"Chaque projet commence par un échange pour comprendre vos besoins et identifier les leviers les plus pertinents.",case_visual:"Une croissance construite sur la stratégie et la mesure.",case_note:"Les exemples de visuels sont illustratifs.",faq_tag:"Questions fréquentes",faq_title:"Vous souhaitez en savoir plus ?",faq_text:"Quelques réponses pour mieux comprendre notre accompagnement.",faq1_q:"Quels types d'entreprises accompagnez-vous ?",faq1_a:"Restauration, loisirs et clubs de billard, services, santé et B2B.",faq2_q:"Quel budget faut-il prévoir ?",faq2_a:"Le budget est défini après un diagnostic selon votre secteur et vos objectifs.",faq3_q:"En combien de temps peut-on lancer une campagne ?",faq3_a:"Selon la préparation des contenus et des accès publicitaires.",faq4_q:"Comment suivre les performances ?",faq4_a:"Indicateurs clairs : demandes reçues, coût par contact et conversions.",contact_tag:"Parlons de votre projet",contact_title:"Prêt à développer votre acquisition digitale ?",contact_text:"Présentez-nous votre activité et vos objectifs.",contact_whatsapp:"Contact WhatsApp direct disponible",form_name:"Nom complet *",form_company:"Entreprise",form_email:"Adresse e-mail *",form_phone:"Téléphone / WhatsApp",form_service:"Service souhaité",form_choose:"Choisir un service",form_message:"Parlez-nous de votre projet *",form_submit:"Envoyer ma demande ↗",form_hint:"Traitement confidentiel conformément au RGPD et à la Loi n° 09-08.",footer_text:"Stratégie digitale, acquisition et conversion au service de votre croissance.",copyright:"Tous droits réservés.",footer_note:"La performance commence par une bonne stratégie."},
+        en:{nav_home:"Home",nav_services:"Services",nav_industries:"Industries",nav_method:"Method",nav_results:"Approach",nav_contact:"Contact",nav_cta:"Let's talk",hero_tag:"Digital growth agency",hero_title:'Turn your digital presence into <span>business opportunities.</span>',hero_text:"GenoLead helps businesses and billiard clubs grow through targeted campaigns, QR/table solutions and high-converting journeys.",hero_cta:"Free consultation ↗",hero_secondary:"Explore services",hero_proof:"A strategy-led approach focused on performance and growth.",dash_title:"Performance overview",dash_status:"Illustration",dash_caption:"Digital acquisition management",dash_stat1:"Targeted campaigns",dash_stat2:"Qualified leads",dash_stat3:"Tracking",float_one:"Tailored strategy",float_one_sub:"Built around your goals",float_two:"Conversion",float_two_sub:"From click to contact",trust_title:"Digital growth levers to support your business",services_tag:"What we do",services_title:"The right levers to accelerate your growth.",services_text:"We combine strategy, creativity and performance.",service1_title:"Social Media Advertising",service1_text:"Meta, TikTok and LinkedIn Ads tailored to your market.",service2_title:"Lead Generation",service2_text:"Attract and qualify prospects genuinely interested in your offer.",service3_title:"Creative & Content",service3_text:"Concepts, visuals and ad content aligned with your brand.",service4_title:"WhatsApp Conversion",service4_text:"Smooth journey from ad click to sales chat.",learn_more:"Learn more ↗",industries_tag:"Industries",industries_title:"A strategy built around your business.",industries_text:"Adapted messaging, audiences and conversion paths.",industry1_title:"Restaurants & Hospitality",industry1_text:"Grow bookings, orders and customer loyalty.",industry2_title:"Leisure & Billiard Clubs",industry2_text:"Live table tracking, turn alerts, QR menus and local ads.",industry3_title:"Healthcare & Clinics",industry3_text:"Simplify enquiries and appointment bookings.",industry4_title:"Companies & B2B",industry4_text:"Boost visibility and generate qualified leads.",industry_link:"Discuss your business ↗",why_tag:"Why GenoLead",why_title:"Digital should support your business goals.",why_text:"Useful, measurable digital actions aligned with your brand.",why1_title:"Tailored strategy",why1_text:"Aligned with your priorities.",why2_title:"Relevant targeting",why2_text:"Audiences defined around your market.",why3_title:"Performance tracking",why3_text:"Clear indicators to improve campaigns.",why4_title:"Ongoing optimization",why4_text:"Guided by data and feedback.",method_tag:"Our method",method_title:"A clear process from ideas to outcomes.",method_text:"Structured, transparent and agile.",step1_title:"Discovery & analysis",step1_text:"Understand your offer and goals.",step2_title:"Strategy & planning",step2_text:"Define channels, audiences and KPIs.",step3_title:"Campaign launch",step3_text:"Deploy and check the journey.",step4_title:"Measurement & optimization",step4_text:"Analyze and continuously improve.",case_tag:"Our commitment",case_title:"No unrealistic promises. Just a clear method.",case_text:"Every project starts with a conversation.",case_visual:"Growth built on strategy and measurement.",case_note:"Visual examples are illustrative.",faq_tag:"FAQ",faq_title:"Want to know more?",faq_text:"A few answers about how we work.",faq1_q:"What types of businesses do you work with?",faq1_a:"Restaurants, billiard clubs, services, healthcare and B2B.",faq2_q:"What budget should I plan for?",faq2_a:"Defined after an initial assessment.",faq3_q:"How long does launch take?",faq3_a:"Depends on content and ad access readiness.",faq4_q:"How are results tracked?",faq4_a:"Enquiries, cost per contact and conversions.",contact_tag:"Let's talk",contact_title:"Ready to grow your digital acquisition?",contact_text:"Tell us about your business and goals.",contact_whatsapp:"Direct WhatsApp contact available",form_name:"Full name *",form_company:"Company",form_email:"Email address *",form_phone:"Phone / WhatsApp",form_service:"Service of interest",form_choose:"Choose a service",form_message:"Tell us about your project *",form_submit:"Send my enquiry ↗",form_hint:"Confidential processing in line with GDPR and Law 09-08.",footer_text:"Digital strategy, acquisition and conversion.",copyright:"All rights reserved.",footer_note:"Performance starts with a good strategy."},
+        ar:{nav_home:"الرئيسية",nav_services:"الخدمات",nav_industries:"القطاعات",nav_method:"منهجيتنا",nav_results:"نهجنا",nav_contact:"اتصل بنا",nav_cta:"لنتحدث",hero_tag:"وكالة للنمو الرقمي",hero_title:'حوّل حضورك الرقمي إلى <span>فرص تجارية.</span>',hero_text:"تواكب GenoLead الشركات وقاعات البلياردو عبر حملات موجهة وحلول QR ومسارات تحويل فعالة.",hero_cta:"اطلب تشخيصاً مجانياً ↗",hero_secondary:"اكتشف خدماتنا",hero_proof:"نهج يركز على الاستراتيجية والأداء والنمو.",dash_title:"نظرة عامة على الأداء",dash_status:"توضيحي",dash_caption:"إدارة الاستحواذ الرقمي",dash_stat1:"حملات موجهة",dash_stat2:"عملاء مؤهلون",dash_stat3:"تتبع مستمر",float_one:"استراتيجية مخصصة",float_one_sub:"وفق أهدافك",float_two:"التحويل",float_two_sub:"من النقر إلى التواصل",trust_title:"حلول رقمية لدعم نمو أعمالك",services_tag:"خبراتنا",services_title:"الأدوات المناسبة لتسريع نموك.",services_text:"نجمع بين الاستراتيجية والإبداع والأداء.",service1_title:"الإعلانات عبر الشبكات الاجتماعية",service1_text:"حملات Meta وTikTok وLinkedIn.",service2_title:"توليد العملاء المحتملين",service2_text:"جذب وتأهيل عملاء محتملين.",service3_title:"الإبداع وصناعة المحتوى",service3_text:"تصاميم ومحتوى إعلاني.",service4_title:"التحويل عبر واتساب",service4_text:"تجربة سلسة من الإعلان إلى التواصل.",learn_more:"المزيد ↗",industries_tag:"قطاعات النشاط",industries_title:"استراتيجية تناسب نشاطك.",industries_text:"تكييف الرسائل والجمهور حسب نشاطك.",industry1_title:"المطاعم والضيافة",industry1_text:"تطوير الحجوزات والطلبات.",industry2_title:"الترفيه وقاعات البلياردو",industry2_text:"تتبع الطاولات وتنبيهات الدور وقوائم QR.",industry3_title:"الصحة والعيادات",industry3_text:"تسهيل طلبات المواعيد.",industry4_title:"الشركات والأعمال B2B",industry4_text:"تعزيز الظهور وجذب عملاء محتملين.",industry_link:"لنتحدث عن نشاطك ↗",why_tag:"لماذا GenoLead",why_title:"التسويق الرقمي لخدمة أهدافك.",why_text:"إجراءات رقمية قابلة للقياس.",why1_title:"استراتيجية مخصصة",why1_text:"توصيات تتماشى مع أولوياتك.",why2_title:"استهداف مناسب",why2_text:"جمهور محدد وفق سوقك.",why3_title:"متابعة الأداء",why3_text:"مؤشرات واضحة.",why4_title:"تحسين مستمر",why4_text:"اعتماداً على البيانات.",method_tag:"منهجيتنا",method_title:"خطوات واضحة نحو النتائج.",method_text:"مسار منظم وشفاف.",step1_title:"التعرّف والتحليل",step1_text:"فهم عرضك وأهدافك.",step2_title:"الاستراتيجية",step2_text:"تحديد القنوات والمؤشرات.",step3_title:"الإطلاق",step3_text:"إطلاق الحملات.",step4_title:"القياس والتحسين",step4_text:"تحسين الأداء باستمرار.",case_tag:"التزامنا",case_title:"منهجية واضحة وشفافية.",case_text:"يبدأ كل مشروع بفهم احتياجاتك.",case_visual:"نمو مبني على الاستراتيجية والقياس.",case_note:"تصاميم توضيحية.",faq_tag:"أسئلة شائعة",faq_title:"هل تريد معرفة المزيد؟",faq_text:"إجابات حول طريقة عملنا.",faq1_q:"ما أنواع الشركات التي تعملون معها؟",faq1_a:"المطاعم وقاعات البلياردو والخدمات والصحة وB2B.",faq2_q:"ما الميزانية المطلوبة؟",faq2_a:"تُحدد بعد التشخيص.",faq3_q:"كم يستغرق الإطلاق؟",faq3_a:"حسب جاهزية المحتوى والحسابات.",faq4_q:"كيف تتم المتابعة؟",faq4_a:"عبر مؤشرات واضحة والتحويلات.",contact_tag:"لنتحدث عن مشروعك",contact_title:"هل أنت مستعد للنمو الرقمي؟",contact_text:"أخبرنا عن نشاطك وأهدافك.",contact_whatsapp:"التواصل عبر واتساب متاح",form_name:"الاسم الكامل *",form_company:"الشركة",form_email:"البريد الإلكتروني *",form_phone:"الهاتف / واتساب",form_service:"الخدمة المطلوبة",form_choose:"اختر خدمة",form_message:"حدثنا عن مشروعك *",form_submit:"إرسال الطلب ↗",form_hint:"معالجة سرية للبيانات.",footer_text:"استراتيجية رقمية واستقطاب وتحويل.",copyright:"جميع الحقوق محفوظة.",footer_note:"الأداء يبدأ باستراتيجية جيدة."}
+      };
+
+      const st = {wa:'212600000000',fb:'https://facebook.com',ig:'https://instagram.com',tk:'https://tiktok.com',leads:[],auth:false};
+      try { Object.assign(st, JSON.parse(localStorage.getItem('gl_pro_v2') || '{}')); } catch(e) {}
+
+      function waUrl(){ return 'https://wa.me/' + String(st.wa).replace(/\D/g,'') + '?text=' + encodeURIComponent('Bonjour GenoLead, je souhaite un diagnostic.'); }
+      function sync(){
+        document.getElementById('whatsappLink').href = waUrl();
+        document.getElementById('lkFb').href = st.fb;
+        document.getElementById('lkIg').href = st.ig;
+        document.getElementById('lkTk').href = st.tk;
+        document.getElementById('admWa').value = st.wa;
+        document.getElementById('admFb').value = st.fb;
+        document.getElementById('admIg').value = st.ig;
+        document.getElementById('admTk').value = st.tk;
+        document.getElementById('lCnt').textContent = st.leads.length;
+        document.getElementById('lList').innerHTML = st.leads.length ? st.leads.map(x => `<div style="padding:9px 0;border-bottom:1px solid var(--line)"><strong>${x.name}</strong> — ${x.service || '-'}<br>${x.email}<div style="font-size:.78rem;margin-top:3px">${x.message || ''}</div></div>`).join('') : 'Aucune demande.';
+      }
+      function save(){ try { localStorage.setItem('gl_pro_v2', JSON.stringify(st)); } catch(e) {} }
+
+      const languageSelect = document.getElementById('language');
+      function setLanguage(lang){
+        const dict = translations[lang] || translations.fr;
+        document.documentElement.lang = lang;
+        document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+          const key = el.dataset.i18n;
+          if (dict[key] !== undefined) el.innerHTML = dict[key];
+        });
+        languageSelect.value = lang;
+        try { localStorage.setItem('genolead-language', lang); } catch(e) {}
+      }
+      languageSelect.addEventListener('change', e => setLanguage(e.target.value));
+      let savedLanguage = 'fr';
+      try { savedLanguage = localStorage.getItem('genolead-language') || 'fr'; } catch(e) {}
+      setLanguage(savedLanguage);
+
+      function openAdm(o){
+        document.getElementById('pubView').classList.toggle('hd', o);
+        document.getElementById('admView').classList.toggle('hd', !o);
+        if (o) {
+          document.getElementById('admLogin').classList.toggle('hd', st.auth);
+          document.getElementById('admPanel').classList.toggle('hd', !st.auth);
+          document.getElementById('sbStat').textContent = sb ? 'Connecté au projet Supabase (qmmvtqofghhqvvvazgkk).' : 'Mode local uniquement.';
+        }
+      }
+      function checkRoute(){
+        const h = window.location.hash;
+        openAdm(h === '#/admin' || h === '#admin');
+      }
+      window.addEventListener('hashchange', checkRoute);
+
+      document.getElementById('logoHome').onclick = () => { window.location.hash = ''; openAdm(false); };
+      document.getElementById('exitAdmBtn').onclick = () => { window.location.hash = ''; openAdm(false); };
+
+      const menuToggle = document.getElementById('menuToggle');
+      const navLinks = document.getElementById('navLinks');
+      menuToggle.addEventListener('click', () => {
+        const open = navLinks.classList.toggle('open');
+        document.body.classList.toggle('menu-open', open);
+        menuToggle.setAttribute('aria-expanded', String(open));
+        menuToggle.textContent = open ? '×' : '☰';
+      });
+      navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+        navLinks.classList.remove('open'); document.body.classList.remove('menu-open');
+        menuToggle.setAttribute('aria-expanded','false'); menuToggle.textContent = '☰';
+      }));
+
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); }
+        });
+      }, {threshold:.12});
+      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+      document.getElementById('year').textContent = new Date().getFullYear();
+
+      document.getElementById('contactForm').addEventListener('submit', async function(e){
+        e.preventDefault();
+        const data = new FormData(this);
+        const item = {
+          name: data.get('name'),
+          company: data.get('company') || '',
+          email: data.get('email'),
+          phone: data.get('phone') || '',
+          service: data.get('service') || '',
+          message: data.get('message')
+        };
+        st.leads.unshift(item); save(); sync();
+        if (sb) { try { await sb.from('leads').insert([item]); } catch(err) {} }
+        this.reset();
+        document.getElementById('okMsg').classList.remove('hd');
+      });
+
+      document.getElementById('admLoginForm').onsubmit = function(e){
+        e.preventDefault();
+        if (document.getElementById('admPass').value === 'genolead2026') {
+          st.auth = true; document.getElementById('admErr').textContent = ''; openAdm(true);
+        } else {
+          document.getElementById('admErr').textContent = 'Mot de passe incorrect.';
+        }
+      };
+      document.getElementById('saveAdm').onclick = function(){
+        st.wa = document.getElementById('admWa').value || st.wa;
+        st.fb = document.getElementById('admFb').value || st.fb;
+        st.ig = document.getElementById('admIg').value || st.ig;
+        st.tk = document.getElementById('admTk').value || st.tk;
+        save(); sync();
+        document.getElementById('admOk').classList.remove('hd');
+      };
+
+      sync(); checkRoute();
+    })();
+  </script>
+</body>
+</html>
